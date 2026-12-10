@@ -1,0 +1,363 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function profileFieldsValid(d) {
+      return d.keys().hasOnly([
+          'name', 'phone', 'grade', 'email', 'parentPhone',
+          'governorate', 'center', 'createdAt', 'updatedAt'
+        ])
+        && d.keys().hasAll(['name', 'phone', 'grade', 'createdAt', 'updatedAt'])
+        && d.name is string
+        && d.name.size() >= 2
+        && d.name.size() <= 80
+        && d.phone is string
+        && d.grade in [
+          'رابعة ابتدائي', 'خامسة ابتدائي', 'سادسة ابتدائي',
+          'أولى إعدادي', 'ثانية إعدادي', 'ثالثة إعدادي',
+          'أولى ثانوي', 'ثانية ثانوي', 'ثالثة ثانوي'
+        ]
+        && (!('email' in d) || (d.email is string && d.email.size() <= 254 && d.email.matches('.+@.+')))
+        && (!('parentPhone' in d) || (d.parentPhone is string && d.parentPhone.matches('^\\+201[0125][0-9]{8}$')))
+        && (!('governorate' in d) || d.governorate in [
+          'القاهرة', 'الجيزة', 'الإسكندرية', 'الدقهلية', 'البحيرة', 'المنيا', 'أسيوط', 'سوهاج', 'قنا', 'الأقصر', 'أسوان', 'الشرقية', 'الغربية', 'كفر الشيخ', 'المنوفية', 'الفيوم', 'بني سويف', 'الإسماعيلية', 'بورسعيد', 'السويس', 'شمال سيناء', 'جنوب سيناء', 'البحر الأحمر', 'الوادي الجديد', 'مطروح', 'دمياط', 'القليوبية'
+        ])
+        && (!('center' in d) || (d.center is string && d.center.size() >= 2 && d.center.size() <= 80));
+    }
+
+    function validStudentProfile() {
+      return profileFieldsValid(request.resource.data)
+        && request.resource.data.phone.matches('^\\+201[0125][0-9]{8}$')
+        // The account's email is <digits>@students.geo-history.app, so the profile phone must be '+' followed by those digits.
+        && request.auth.token.email.split('@')[1] == 'students.geo-history.app'
+        && request.resource.data.phone == '+' + request.auth.token.email.split('@')[0];
+    }
+
+    function isTeacher() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/teachers/$(request.auth.uid))
+        && get(/databases/$(database)/documents/teachers/$(request.auth.uid)).data.active == true;
+    }
+
+    match /teachers/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || isTeacher());
+      allow write: if false;   // teachers are activated only from the Firebase Console
+    }
+
+    // A teacher who registers on the site leaves their details here. This gives NO access:
+    // access only starts when the owner adds a document with the same uid to /teachers (active = true).
+    match /teacherApplications/{uid} {
+      allow read: if isTeacher() || isOwner(uid);
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['name', 'phone', 'email', 'subject', 'workplace', 'createdAt'])
+        && request.resource.data.keys().hasAll(['name', 'phone', 'email', 'subject', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 80
+        && request.resource.data.phone is string
+        && request.resource.data.phone.matches('^\\+201[0125][0-9]{8}$')
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 254
+        && request.resource.data.email.matches('.+@.+')
+        && request.auth.token.email == request.resource.data.email
+        && request.resource.data.subject in ['جغرافيا', 'تاريخ', 'جغرافيا وتاريخ']
+        && (!('workplace' in request.resource.data)
+            || (request.resource.data.workplace is string && request.resource.data.workplace.size() <= 80))
+        && request.resource.data.createdAt == request.time;
+      allow update: if false;
+      allow delete: if isTeacher();
+    }
+
+    match /students/{uid} {
+      allow read: if isOwner(uid) || isTeacher();
+      allow create: if isOwner(uid)
+        && validStudentProfile()
+        && request.resource.data.keys().hasAll(['email', 'parentPhone', 'governorate', 'center'])
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if ((isOwner(uid) && validStudentProfile())
+          || (isTeacher() && profileFieldsValid(request.resource.data)))
+        && request.resource.data.phone == resource.data.phone
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    function isStudent() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/students/$(request.auth.uid));
+    }
+
+    function studentGrade() {
+      return get(/databases/$(database)/documents/students/$(request.auth.uid)).data.grade;
+    }
+
+    match /announcements/{id} {
+      allow read: if isTeacher()
+        || (isStudent() && (resource.data.grade == 'all' || resource.data.grade == studentGrade()));
+      allow create: if isTeacher()
+        && request.resource.data.keys().hasOnly(['title', 'body', 'grade', 'createdAt'])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 2 && request.resource.data.title.size() <= 100
+        && request.resource.data.body is string
+        && request.resource.data.body.size() >= 2 && request.resource.data.body.size() <= 2000
+        && request.resource.data.grade in ['all',
+          'رابعة ابتدائي', 'خامسة ابتدائي', 'سادسة ابتدائي',
+          'أولى إعدادي', 'ثانية إعدادي', 'ثالثة إعدادي',
+          'أولى ثانوي', 'ثانية ثانوي', 'ثالثة ثانوي']
+        && request.resource.data.createdAt == request.time;
+      allow update: if false;
+      allow delete: if isTeacher();
+    }
+
+    match /chats/{uid} {
+      allow read: if isOwner(uid) || isTeacher();
+      allow create: if isOwner(uid) && isStudent()
+        && request.resource.data.keys().hasOnly(['studentName', 'grade', 'lastMessage', 'lastAt', 'unreadForTeacher', 'unreadForStudent'])
+        && request.resource.data.studentName is string && request.resource.data.studentName.size() <= 80
+        && request.resource.data.grade == studentGrade()
+        && request.resource.data.lastMessage is string && request.resource.data.lastMessage.size() <= 1000
+        && request.resource.data.lastAt == request.time
+        && request.resource.data.unreadForTeacher == true
+        && request.resource.data.unreadForStudent == false;
+      allow update: if
+        (isOwner(uid) && isStudent() && (
+          (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastMessage', 'lastAt', 'unreadForTeacher', 'unreadForStudent', 'studentName', 'grade'])
+            && request.resource.data.lastMessage is string && request.resource.data.lastMessage.size() <= 1000
+            && request.resource.data.grade == studentGrade()
+            && request.resource.data.lastAt == request.time
+            && request.resource.data.unreadForTeacher == true
+            && request.resource.data.unreadForStudent == false)
+          ||
+          (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['unreadForStudent'])
+            && request.resource.data.unreadForStudent == false)
+        ))
+        ||
+        (isTeacher() && (
+          (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastMessage', 'lastAt', 'unreadForStudent', 'unreadForTeacher'])
+            && request.resource.data.lastMessage is string && request.resource.data.lastMessage.size() <= 1000
+            && request.resource.data.lastAt == request.time
+            && request.resource.data.unreadForStudent == true
+            && request.resource.data.unreadForTeacher == false)
+          ||
+          (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['unreadForTeacher'])
+            && request.resource.data.unreadForTeacher == false)
+        ));
+      allow delete: if false;
+
+      match /messages/{mid} {
+        allow read: if isOwner(uid) || isTeacher();
+        allow create: if ((isOwner(uid) && isStudent() && request.resource.data.from == 'student')
+            || (isTeacher() && request.resource.data.from == 'teacher'))
+          && request.resource.data.keys().hasOnly(['text', 'from', 'createdAt'])
+          && request.resource.data.text is string
+          && request.resource.data.text.size() >= 1 && request.resource.data.text.size() <= 1000
+          && request.resource.data.createdAt == request.time;
+        allow update, delete: if false;
+      }
+    }
+
+    match /studentNotes/{uid} {
+      allow read, write: if isTeacher();
+    }
+
+    // Lesson titles are public (guests see them locked). Video / PDF links live in lessonContent.
+    match /lessons/{id} {
+      allow read: if isTeacher() || resource.data.published == true;
+      allow create, update, delete: if isTeacher();
+    }
+
+    // A student can open a lesson's video / PDF only if their grade matches AND they have unlocked
+    // that lesson's month (m1 / m2 / m3) or the whole term. Unlocks are created only by redeeming a code.
+    function lessonUnlocked(lesson) {
+      return exists(/databases/$(database)/documents/unlocks/$(request.auth.uid + '_term'))
+        || ('month' in lesson
+            && exists(/databases/$(database)/documents/unlocks/$(request.auth.uid + '_m' + string(lesson.month))));
+    }
+
+    match /lessonContent/{id} {
+      allow read: if isTeacher()
+        || (isStudent()
+            && get(/databases/$(database)/documents/lessons/$(id)).data.grade == studentGrade()
+            && lessonUnlocked(get(/databases/$(database)/documents/lessons/$(id)).data));
+      allow write: if isTeacher();
+    }
+
+    match /exams/{id} {
+      allow read: if isTeacher()
+        || (isStudent() && resource.data.published == true && resource.data.grade == studentGrade());
+      allow create, update, delete: if isTeacher();
+    }
+
+    // Correct answers: a student can read them only after submitting their own attempt.
+    match /examKeys/{id} {
+      allow read: if isTeacher()
+        || (isStudent() && exists(/databases/$(database)/documents/examResults/$(request.auth.uid + '_' + id)));
+      allow write: if isTeacher();
+    }
+
+    // One attempt per student per exam. Scores are computed from answers + key, never trusted from the client.
+    match /examResults/{rid} {
+      allow read: if isTeacher() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow create: if isStudent()
+        && request.resource.data.keys().hasOnly(['uid', 'examId', 'answers', 'submittedAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.examId is string
+        && rid == request.auth.uid + '_' + request.resource.data.examId
+        && get(/databases/$(database)/documents/exams/$(request.resource.data.examId)).data.published == true
+        && get(/databases/$(database)/documents/exams/$(request.resource.data.examId)).data.grade == studentGrade()
+        && request.resource.data.answers is list
+        && request.resource.data.answers.size() == get(/databases/$(database)/documents/exams/$(request.resource.data.examId)).data.questions.size()
+        && request.resource.data.submittedAt == request.time;
+      allow update: if false;
+      allow delete: if isTeacher();
+    }
+
+    match /lessonProgress/{pid} {
+      allow read: if isTeacher() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow create: if isStudent()
+        && request.resource.data.keys().hasOnly(['uid', 'lessonId', 'doneAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.lessonId is string
+        && pid == request.auth.uid + '_' + request.resource.data.lessonId
+        && get(/databases/$(database)/documents/lessons/$(request.resource.data.lessonId)).data.published == true
+        && get(/databases/$(database)/documents/lessons/$(request.resource.data.lessonId)).data.grade == studentGrade()
+        && request.resource.data.doneAt == request.time;
+      allow update: if false;
+      allow delete: if isTeacher() || (request.auth != null && resource.data.uid == request.auth.uid);
+    }
+
+    function codeFormatValid(codeId) {
+      return codeId.matches('^GEO-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$');
+    }
+
+    function unlockPath(uid, pkg) {
+      return /databases/$(database)/documents/unlocks/$(uid + '_' + pkg);
+    }
+
+    // One document per code; the document id IS the code.
+    // Students can read a single code they already know (its grade / package / status) but cannot list codes.
+    match /activationCodes/{codeId} {
+      allow get: if isTeacher() || isStudent();
+      allow list: if isTeacher();
+
+      allow create: if isTeacher()
+        && codeFormatValid(codeId)
+        && request.resource.data.keys().hasOnly(['grade', 'pkg', 'status', 'batch', 'createdAt'])
+        && request.resource.data.keys().hasAll(['grade', 'pkg', 'status', 'createdAt'])
+        && request.resource.data.grade in [
+          'رابعة ابتدائي', 'خامسة ابتدائي', 'سادسة ابتدائي',
+          'أولى إعدادي', 'ثانية إعدادي', 'ثالثة إعدادي',
+          'أولى ثانوي', 'ثانية ثانوي', 'ثالثة ثانوي'
+        ]
+        && request.resource.data.pkg in ['m1', 'm2', 'm3', 'term']
+        && request.resource.data.status == 'unused'
+        && (!('batch' in request.resource.data)
+            || (request.resource.data.batch is string && request.resource.data.batch.size() <= 40))
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if
+        // A student redeems an unused code for their own grade, in the same batch that creates their unlock.
+        (isStudent()
+          && resource.data.status == 'unused'
+          && resource.data.grade == studentGrade()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'usedBy', 'usedAt'])
+          && request.resource.data.status == 'used'
+          && request.resource.data.usedBy == request.auth.uid
+          && request.resource.data.usedAt == request.time
+          && getAfter(unlockPath(request.auth.uid, resource.data.pkg)).data.code == codeId)
+        ||
+        // The teacher cancels a code that has not been used.
+        (isTeacher()
+          && resource.data.status == 'unused'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+          && request.resource.data.status == 'cancelled');
+
+      allow delete: if isTeacher() && resource.data.status != 'used';
+    }
+
+    // A student's unlocked packages. Created only together with redeeming a code (see activationCodes update).
+    match /unlocks/{unlockId} {
+      allow read: if isTeacher() || (request.auth != null && resource.data.uid == request.auth.uid);
+
+      allow create: if isStudent()
+        && request.resource.data.keys().hasOnly(['uid', 'pkg', 'code', 'grade', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.pkg in ['m1', 'm2', 'm3', 'term']
+        && unlockId == request.auth.uid + '_' + request.resource.data.pkg
+        && request.resource.data.code is string
+        && request.resource.data.grade == studentGrade()
+        && request.resource.data.createdAt == request.time
+        && get(/databases/$(database)/documents/activationCodes/$(request.resource.data.code)).data.status == 'unused'
+        && get(/databases/$(database)/documents/activationCodes/$(request.resource.data.code)).data.pkg == request.resource.data.pkg
+        && get(/databases/$(database)/documents/activationCodes/$(request.resource.data.code)).data.grade == studentGrade()
+        && getAfter(/databases/$(database)/documents/activationCodes/$(request.resource.data.code)).data.status == 'used'
+        && getAfter(/databases/$(database)/documents/activationCodes/$(request.resource.data.code)).data.usedBy == request.auth.uid;
+
+      allow update: if false;
+      allow delete: if isTeacher();   // the teacher can revoke a student's package
+    }
+
+    // Grade-scoped forum. Students post with first name only, no links; the teacher can reply and delete anything.
+    match /forumPosts/{pid} {
+      allow read: if isTeacher() || (isStudent() && resource.data.grade == studentGrade());
+      allow create: if isStudent()
+        && request.resource.data.keys().hasOnly(['uid', 'author', 'grade', 'text', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.grade == studentGrade()
+        && request.resource.data.author is string
+        && request.resource.data.author.size() >= 1 && request.resource.data.author.size() <= 30
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 3 && request.resource.data.text.size() <= 500
+        && !request.resource.data.text.matches('(?is).*(https?://|www\\.|\\.com|\\.net|\\.org).*')
+        && request.resource.data.createdAt == request.time;
+      allow update: if false;
+      allow delete: if isTeacher() || isOwner(resource.data.uid);
+
+      match /replies/{rid} {
+        allow read: if isTeacher()
+          || (isStudent() && get(/databases/$(database)/documents/forumPosts/$(pid)).data.grade == studentGrade());
+        allow create: if request.resource.data.keys().hasOnly(['uid', 'author', 'from', 'text', 'createdAt'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.author is string
+          && request.resource.data.author.size() >= 1 && request.resource.data.author.size() <= 30
+          && request.resource.data.text is string
+          && request.resource.data.text.size() >= 1 && request.resource.data.text.size() <= 500
+          && !request.resource.data.text.matches('(?is).*(https?://|www\\.|\\.com|\\.net|\\.org).*')
+          && request.resource.data.createdAt == request.time
+          && ((isStudent() && request.resource.data.from == 'student'
+                && get(/databases/$(database)/documents/forumPosts/$(pid)).data.grade == studentGrade())
+              || (isTeacher() && request.resource.data.from == 'teacher'));
+        allow update: if false;
+        allow delete: if isTeacher() || isOwner(resource.data.uid);
+      }
+    }
+
+    // Resume position + bookmarks, one document per student per lesson, private to the student.
+    match /watchState/{wid} {
+      allow read: if isTeacher() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow create, update: if isStudent()
+        && request.resource.data.keys().hasOnly(['uid', 'lessonId', 'pos', 'dur', 'bookmarks', 'updatedAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.lessonId is string
+        && wid == request.auth.uid + '_' + request.resource.data.lessonId
+        && request.resource.data.pos is number && request.resource.data.pos >= 0 && request.resource.data.pos <= 86400
+        && request.resource.data.dur is number && request.resource.data.dur >= 0 && request.resource.data.dur <= 86400
+        && request.resource.data.bookmarks is list && request.resource.data.bookmarks.size() <= 50
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isTeacher() || (request.auth != null && resource.data.uid == request.auth.uid);
+    }
+
+    match /courses/{courseId} {
+      allow read: if resource.data.status == 'active';
+      allow create, update, delete: if isTeacher();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,50 @@
+# Geo History / جغرافيا وتاريخ — https://geo-history-eg.web.app/
+#
+# Policy
+#   - AI SEARCH and user-directed retrieval crawlers: ALLOWED
+#   - AI MODEL-TRAINING crawlers: DISALLOWED
+#   - Each crawler has its own group, so allowing search never un-blocks training (and vice versa).
+#
+# IMPORTANT
+#   - A crawler that matches a named group IGNORES the "*" group. If you ever add a
+#     "Disallow:" line, repeat it inside EVERY group below, not only under "*".
+#   - robots.txt is a request to well-behaved bots, NOT a security control. Student data,
+#     exams and progress are protected only by Firebase Authentication and Firestore
+#     Security Rules. Private paths are deliberately not listed here (listing them would
+#     advertise them); protect them with auth + "noindex" instead.
+#   - OpenAI documents that ChatGPT-User fetches are user-initiated, so robots.txt
+#     rules may not apply to it. It is listed here for clarity.
+
+# ---- AI search / user-directed retrieval: ALLOWED ----
+
+# OpenAI — ChatGPT search results
+User-agent: OAI-SearchBot
+Allow: /
+
+# OpenAI — fetches a page when a ChatGPT user asks about it
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic — Claude search indexing
+User-agent: Claude-SearchBot
+Allow: /
+
+# Anthropic — fetches a page when a Claude user asks about it
+User-agent: Claude-User
+Allow: /
+
+# ---- AI model-training crawlers: DISALLOWED ----
+
+# OpenAI — generative-AI training
+User-agent: GPTBot
+Disallow: /
+
+# Anthropic — generative-AI training
+User-agent: ClaudeBot
+Disallow: /
+
+# ---- Everyone else (Googlebot, Bingbot, ...) ----
+User-agent: *
+Allow: /
+
+Sitemap: https://geo-history-eg.web.app/sitemap.xml
