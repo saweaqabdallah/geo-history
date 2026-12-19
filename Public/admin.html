@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة المدرّسة | جغرافيا وتاريخ</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=Tajawal:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --board:oklch(0.28 0.055 151);--board-deep:oklch(0.22 0.045 151);--chalk:oklch(0.97 0.018 93);
+  --gold:oklch(0.78 0.17 72);--earth:oklch(0.47 0.09 40);--bg:oklch(0.985 0.008 90);
+  --fg:oklch(0.23 0.035 153);--card:#fff;--primary:oklch(0.34 0.075 151);--primary-fg:oklch(0.98 0.01 90);
+  --secondary:oklch(0.94 0.025 91);--muted-fg:oklch(0.51 0.025 150);--accent:oklch(0.91 0.05 86);
+  --border:oklch(0.89 0.025 91);--destructive:oklch(0.577 0.245 27.325);--ring:oklch(0.58 0.09 150);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Tajawal",sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+h1,h2,h3,.display{font-family:"Reem Kufi",sans-serif}
+.wrap{max-width:80rem;margin:0 auto;padding:0 1rem}
+@media(min-width:640px){.wrap{padding:0 1.5rem}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;height:2.5rem;padding:0 1rem;border-radius:8px;font-weight:600;font-size:.9rem;transition:.15s;border:1px solid transparent;background:var(--primary);color:var(--primary-fg)}
+.btn:hover{opacity:.9}.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn.ghost{background:none;color:var(--fg)}.btn.ghost:hover{background:var(--accent)}
+.btn.outline{background:var(--bg);color:var(--fg);border-color:var(--border)}.btn.outline:hover{background:var(--accent)}
+.btn.gold{background:var(--gold);color:var(--board-deep);font-weight:700;height:3rem;padding:0 1.5rem;font-size:1rem}
+.btn.chalk{background:oklch(0.97 0.018 93 / .1);color:var(--chalk);border-color:oklch(0.97 0.018 93 / .3);height:3rem;padding:0 1.5rem;font-size:1rem}
+.btn.sm{height:2.25rem;padding:0 .75rem;font-size:.75rem}
+.btn.block{width:100%;height:3rem;font-size:1rem}
+.row{display:flex;flex-wrap:wrap;gap:.75rem}.hero .row{margin-top:2rem}
+.err{border-radius:6px;background:oklch(0.577 0.245 27.325 / .1);padding:.5rem .75rem;font-size:.9rem;line-height:1.7;color:var(--destructive)}
+[hidden]{display:none!important}
+.spin{display:inline-block;width:1rem;height:1rem;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* portal */
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.25rem}
+.tab{height:2.5rem;padding:0 1rem;border:1px solid var(--border);border-radius:8px;background:var(--bg);font-weight:600;font-size:.9rem;display:inline-flex;align-items:center;gap:.5rem}
+.tab.on{background:var(--primary);color:var(--primary-fg);border-color:var(--primary)}
+.badge{min-width:1.25rem;height:1.25rem;border-radius:999px;background:var(--gold);color:var(--board-deep);font-size:.72rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0 .35rem}
+.panel{margin-top:1.25rem}
+.list{display:grid;gap:.75rem}
+.ann{border:1px solid var(--border);background:var(--card);padding:1rem 1.25rem}
+.ann.new{border-color:var(--gold);box-shadow:inset -4px 0 0 var(--gold)}
+.ann h3{font-size:1.05rem;color:var(--board)}
+.ann p{margin-top:.5rem;font-size:.92rem;line-height:1.9;white-space:pre-wrap;word-break:break-word}
+.meta{margin-top:.6rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-size:.75rem;color:var(--muted-fg)}
+.chip{background:var(--accent);padding:.1rem .55rem;border-radius:999px;font-weight:700;color:var(--board)}
+.chip.gold{background:var(--gold);color:var(--board-deep)}
+.empty{padding:1.5rem;text-align:center;color:var(--muted-fg);font-size:.9rem;border:1px dashed var(--border);background:var(--card)}
+.chatbox{border:1px solid var(--border);background:var(--card);display:flex;flex-direction:column;overflow:hidden}
+.msgs{height:min(55vh,420px);overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.5rem;background:oklch(0.94 0.025 91 / .35)}
+.bub{max-width:82%;padding:.5rem .75rem;border-radius:12px;font-size:.92rem;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.bub.me{align-self:flex-start;background:var(--primary);color:var(--primary-fg)}
+.bub.other{align-self:flex-end;background:#fff;border:1px solid var(--border)}
+.bub small{display:block;margin-top:.25rem;font-size:.68rem;opacity:.7}
+.msgform{display:flex;gap:.5rem;padding:.75rem;border-top:1px solid var(--border)}
+.msgform textarea,.fld input,.fld select,.fld textarea{border:1px solid var(--border);border-radius:8px;padding:.5rem .75rem;font:inherit;font-size:.95rem;background:var(--bg);color:var(--fg);outline:none;width:100%}
+.msgform textarea{flex:1;resize:none}
+.msgform textarea:focus,.fld input:focus,.fld select:focus,.fld textarea:focus{box-shadow:0 0 0 2px var(--ring)}
+.fld{display:grid;gap:.4rem;font-size:.9rem;font-weight:600}
+.fld input,.fld select{height:2.75rem}
+.tform{display:grid;gap:.9rem;border:1px solid var(--border);background:var(--card);padding:1rem;margin-bottom:1rem}
+.inbox{display:grid;gap:1rem}@media(min-width:768px){.inbox{grid-template-columns:290px 1fr}}
+.chats{border:1px solid var(--border);background:var(--card);max-height:520px;overflow-y:auto}
+.crow{display:block;width:100%;text-align:start;padding:.75rem 1rem;border-bottom:1px solid var(--border)}
+.crow:hover,.crow.on{background:var(--accent)}
+.crow b{display:flex;justify-content:space-between;gap:.5rem;font-size:.92rem}
+.crow .pv{display:block;margin-top:.2rem;font-size:.78rem;color:var(--muted-fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{width:.6rem;height:.6rem;border-radius:50%;background:var(--gold);flex:none;margin-top:.35rem}
+.sinfo{padding:.75rem 1rem;border-bottom:1px solid var(--border);font-size:.82rem;line-height:1.9}
+.del{font-size:.75rem;font-weight:700;color:var(--destructive);margin-inline-start:auto}.del:hover{text-decoration:underline}
+.okmsg{font-size:.85rem;font-weight:600;color:var(--primary)}
+
+.top{background:var(--board);color:var(--chalk)}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 1rem}
+.brand{display:flex;align-items:center;gap:.75rem}.brand img{width:40px;height:40px;border-radius:50%}.brand b{font-family:"Reem Kufi";font-size:1.1rem}
+.top .btn.outline{background:transparent;color:var(--chalk);border-color:oklch(0.97 0.018 93 / .35)}
+.toolbar{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0;align-items:center}
+.toolbar input,.toolbar select{height:2.5rem;border:1px solid var(--border);border-radius:8px;padding:0 .75rem;background:var(--bg);font:inherit;color:var(--fg)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem}@media(min-width:768px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{border:1px solid var(--border);background:var(--card);padding:.9rem 1rem}.stat b{display:block;font-size:1.5rem;font-family:"Reem Kufi";color:var(--board)}.stat span{font-size:.8rem;color:var(--muted-fg)}
+.scroll{overflow-x:auto;border:1px solid var(--border);background:var(--card)}
+.tbl{width:100%;border-collapse:collapse;font-size:.85rem}
+.tbl th,.tbl td{padding:.6rem .75rem;border-bottom:1px solid var(--border);text-align:start;white-space:nowrap;vertical-align:middle}
+.tbl th{background:var(--secondary);font-weight:700}
+.tbl tr.click:hover{background:var(--accent);cursor:pointer}
+.bar{height:.5rem;background:var(--secondary);border-radius:999px;overflow:hidden;min-width:70px}.bar i{display:block;height:100%;background:var(--primary)}
+.mod{position:fixed;inset:0;z-index:50;display:none;background:rgba(0,0,0,.55);padding:1rem;overflow-y:auto}.mod.open{display:block}
+.mbox{max-width:46rem;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.25rem;position:relative}
+.mbox .x{position:absolute;top:.6rem;inset-inline-end:.6rem;font-size:1.2rem;width:2rem;height:2rem;opacity:.6}.mbox .x:hover{opacity:1}
+.grid2{display:grid;gap:.75rem}@media(min-width:640px){.grid2{grid-template-columns:1fr 1fr}}
+.qbox{border:1px solid var(--border);padding:.75rem;display:grid;gap:.6rem;background:var(--bg)}
+.qbox input,.qbox select{height:2.5rem;border:1px solid var(--border);border-radius:8px;padding:0 .75rem;font:inherit;background:#fff;width:100%}
+.sh{font-family:"Reem Kufi";font-size:1rem;color:var(--board);margin:1.25rem 0 .5rem;border-bottom:1px solid var(--border);padding-bottom:.35rem}
+.okc{color:#047857}
+.hint{line-height:1.7}
+#netBar{position:fixed;top:0;inset-inline:0;z-index:1000;padding:calc(.55rem + env(safe-area-inset-top,0px)) 1rem .55rem;text-align:center;font:700 .85rem/1.6 inherit;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+#netBar[hidden]{display:none}#netBar.bad{background:#b91c1c}#netBar.warn{background:#b45309}#netBar.ok{background:#15803d}#netBar.info{background:#1d4ed8}
+#netBar button{margin-inline-start:.6rem;padding:.15rem .75rem;border-radius:6px;background:#fff;color:#111;font-weight:800}
+.wa{border:0;cursor:pointer;position:fixed;bottom:1.25rem;left:1.25rem;z-index:30;width:56px;height:56px;border-radius:50%;background:#059669;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 10px 15px rgba(0,0,0,.25)}
+.wa[hidden],.chatpop[hidden],.chatpop [hidden]{display:none!important}
+.fabdot{position:absolute;top:-2px;inset-inline-end:-2px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--gold,#f59e0b);color:#111;border:2px solid #fff;font-size:.7rem;font-weight:800;display:grid;place-items:center}
+.chatpop{position:fixed;left:1.25rem;bottom:5.5rem;z-index:31;width:min(24rem,calc(100vw - 2rem));height:min(80vh,36rem);display:flex;flex-direction:column;border:1px solid var(--border);border-radius:14px;background:var(--card);box-shadow:0 20px 40px rgba(0,0,0,.25);overflow:hidden}
+.chatpop .cphead{display:flex;align-items:center;gap:.5rem;padding:.7rem .9rem;background:var(--board,#14532d);color:var(--chalk,#fff);font-weight:800}
+.chatpop .cphead span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chatpop .cphead button{color:inherit;font-size:1.1rem;line-height:1;padding:.2rem .5rem;border-radius:6px}.chatpop .cphead button:hover{background:rgba(255,255,255,.15)}
+.chatpop .chats{flex:1;max-height:none;border:0;border-radius:0}
+.chatpop .chatbox{display:flex;flex-direction:column;flex:1;min-height:0}
+.chatpop .sinfo{padding:.5rem .9rem;font-size:.8rem;line-height:1.7;border-bottom:1px solid var(--border);background:var(--bg)}
+.chatpop .msgs{flex:1;height:auto;min-height:8rem}
+.cd{font-family:ui-monospace,Consolas,monospace;font-weight:700;letter-spacing:.05em}
+.chip.bad{background:#fee2e2;color:var(--destructive)}
+.cdact{display:flex;gap:.75rem;align-items:center}
+.cdact button{font-size:.75rem;font-weight:700;color:var(--primary)}.cdact button:hover{text-decoration:underline}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap in">
+  <a class="brand" href="/" style="color:var(--chalk)"><img src="icon-192.png" width="40" height="40" alt=""><b>لوحة المدرّسة</b></a>
+  <div class="row" id="topActions" hidden><a class="btn outline sm" href="/?home=1">← الموقع</a><button class="btn gold sm" id="outBtn" style="height:2.25rem;font-size:.8rem">خروج</button></div>
+</div></header>
+
+<main class="wrap" style="padding-top:1.5rem;padding-bottom:4rem">
+
+  <section id="loginBox" hidden style="max-width:26rem;margin:3rem auto">
+    <form class="tform" id="loginForm">
+      <h2 class="display" style="font-size:1.4rem">دخول المدرّسة</h2>
+      <label class="fld">البريد الإلكتروني<input id="lEmail" type="email" dir="ltr" autocomplete="email"></label>
+      <label class="fld">كلمة المرور<input id="lPass" type="password" autocomplete="current-password"></label>
+      <p class="err" id="lErr" role="alert" hidden></p>
+      <button class="btn block" type="submit" id="lBtn">دخول</button>
+    </form>
+  </section>
+
+  <section id="deniedBox" hidden style="max-width:30rem;margin:3rem auto" class="empty">
+    <p>الحساب ده مش مفعّل كحساب مدرّسة.</p>
+    <p style="margin-top:.5rem;font-size:.8rem">لازم يتضاف مستند للحساب في مجموعة <b dir="ltr">teachers</b> في Firebase.</p>
+    <button class="btn outline" style="margin-top:1rem" id="deniedOut">تسجيل خروج</button>
+  </section>
+
+  <div id="app" hidden>
+    <div class="tabs" id="mainTabs">
+      <button class="tab on" data-tab="students">👥 الطلاب</button>
+      <button class="tab" data-tab="lessons">📚 الدروس</button>
+      <button class="tab" data-tab="exams">📝 الامتحانات</button>
+      <button class="tab" data-tab="codes">🔑 الأكواد</button>
+      <button class="tab" data-tab="teachers">👩‍🏫 المدرّسين</button>
+      <button class="tab" data-tab="forum">💬 المنتدى</button>
+      <button class="tab" data-tab="ann">📢 الإعلانات</button>
+    </div>
+    <p class="okmsg" id="loadMsg" style="margin-top:.75rem"></p>
+
+    <!-- STUDENTS -->
+    <div class="panel" data-panel="students">
+      <div class="stats">
+        <div class="stat"><b id="stStudents">0</b><span>طالب مسجّل</span></div>
+        <div class="stat"><b id="stLessons">0</b><span>درس منشور</span></div>
+        <div class="stat"><b id="stExams">0</b><span>امتحان</span></div>
+        <div class="stat"><b id="stSubs">0</b><span>امتحان تم حلّه</span></div>
+      </div>
+      <div class="toolbar">
+        <input id="sSearch" type="search" placeholder="ابحثي بالاسم أو الموبايل أو المركز..." style="flex:1;min-width:12rem">
+        <select id="sGrade"></select>
+        <button class="btn outline" id="refreshBtn">↻ تحديث</button>
+        <button class="btn outline" id="csvBtn">⬇ تصدير Excel</button>
+        <span class="okmsg" id="sCount"></span>
+      </div>
+      <div class="scroll"><table class="tbl"><thead><tr><th>الاسم</th><th>الصف</th><th>الموبايل</th><th>المحافظة / المركز</th><th>الدروس</th><th>الامتحانات</th><th>انضم</th></tr></thead><tbody id="sBody"></tbody></table></div>
+    </div>
+
+    <!-- LESSONS -->
+    <div class="panel" data-panel="lessons" hidden>
+      <div class="toolbar"><button class="btn" id="newLesson">＋ درس جديد</button><button class="btn outline" id="bulkToggle" type="button">＋ إضافة روابط كتير مرة واحدة</button><select id="lFilter"></select></div>
+      <div class="tform" id="liBox" hidden>
+        <h3 class="sh" style="margin:0">استيراد حصص من ملف</h3>
+        <p class="hint" style="font-size:.8rem;color:var(--muted-fg)">اختاري ملف <span dir="ltr">lessons-import.csv</span> (أعمدة: الصف، المادة، الشهر، العنوان، الرابط). الحصص الجديدة بتتضاف، والحصة الموجودة بنفس الفيديو ما بتتكررش، ولو رابطها فيه حرف غلط (I بدل l) بيتصلّح تلقائيًا.</p>
+        <div class="row" style="align-items:center"><input type="file" id="liFile" accept=".csv,text/csv"><label style="display:flex;gap:.4rem;align-items:center"><input type="checkbox" id="li_pub" checked style="width:auto"> نشر الحصص فورًا</label><button class="btn outline" type="button" id="liImport">استيراد الحصص</button><span class="okmsg" id="liMsg" hidden></span></div>
+      </div>
+      <form class="tform" id="bkForm" hidden>
+        <h3 class="sh" style="margin:0">إضافة حصص من روابط</h3>
+        <p class="hint" style="font-size:.8rem;color:var(--muted-fg)">اختاري الصف والمادة والشهر مرة واحدة، وحطي كل الروابط (رابط في كل سطر). لو عايزة عنوان لكل حصة اكتبيه قبل الرابط في نفس السطر، مثال: <span dir="ltr">الحصة الأولى - https://youtu.be/...</span>. من غير عنوان هتتسمّى «حصة ١، حصة ٢...» وتقدري تغيّريها بعدين من «تعديل».</p>
+        <div class="grid2">
+          <label class="fld">الصف<select id="bk_grade"></select></label>
+          <label class="fld">المادة<select id="bk_subject"></select></label>
+          <label class="fld">الشهر<select id="bk_month"><option value="1">الأول</option><option value="2">الثاني</option><option value="3">الثالث</option></select></label>
+          <label class="fld" style="justify-content:end"><span><input type="checkbox" id="bk_pub" checked style="width:auto"> نشر الحصص فورًا</span></label>
+        </div>
+        <label class="fld">الروابط<textarea id="bk_links" rows="8" dir="ltr" placeholder="https://youtu.be/...&#10;https://youtu.be/..."></textarea></label>
+        <p class="err" id="bk_err" role="alert" hidden></p>
+        <div class="row" style="align-items:center"><button class="btn" type="submit" id="bk_btn">إضافة الحصص</button><span class="okmsg" id="bk_ok" hidden></span></div>
+      </form>
+      <div class="scroll"><table class="tbl"><thead><tr><th>العنوان</th><th>الصف</th><th>المادة</th><th>الشهر</th><th>الترتيب</th><th>الحالة</th><th>خلّصوه</th><th></th></tr></thead><tbody id="lBody"></tbody></table></div>
+    </div>
+
+    <!-- EXAMS -->
+    <div class="panel" data-panel="exams" hidden>
+      <div class="toolbar"><button class="btn" id="newExam">＋ امتحان جديد</button><select id="eFilter"></select></div>
+      <div class="scroll"><table class="tbl"><thead><tr><th>العنوان</th><th>الصف</th><th>المادة</th><th>الأسئلة</th><th>الحالة</th><th>الحلول</th><th>المتوسط</th><th></th></tr></thead><tbody id="eBody"></tbody></table></div>
+    </div>
+
+    <!-- FORUM -->
+    <div class="panel" data-panel="forum" hidden>
+      <div class="toolbar"><select id="fmGrade"></select><button class="btn outline" type="button" id="fmRefresh">↻ تحديث</button><span class="okmsg" id="fmCount"></span></div>
+      <div class="list" id="fmList"></div>
+    </div>
+
+    <!-- TEACHERS -->
+    <div class="panel" data-panel="teachers" hidden>
+      <div class="stats">
+        <div class="stat"><b id="tcTotal">0</b><span>مدرّس سجّل بياناته</span></div>
+        <div class="stat"><b id="tcActive">0</b><span>مفعّل كمدرّس</span></div>
+        <div class="stat"><b id="tcPending">0</b><span>بانتظار التفعيل</span></div>
+      </div>
+      <p class="hint" style="font-size:.85rem;color:var(--muted-fg);margin:1rem 0 0">التسجيل بيحفظ بيانات المدرّس بس ومابيدّيهوش أي صلاحيات. لتفعيله كمدرّس (هيشوف بيانات كل الطلاب ويعدّل المحتوى) انسخي الـ UID، وفي Firebase Console ← Firestore أضيفي مستند في مجموعة <b dir="ltr">teachers</b> رقمه نفس الـ UID وفيه الحقل <b dir="ltr">active</b> نوعه boolean وقيمته <b dir="ltr">true</b>.</p>
+      <div class="toolbar">
+        <input id="tcSearch" type="search" placeholder="ابحثي بالاسم أو الموبايل أو الإيميل..." style="flex:1;min-width:12rem">
+        <button class="btn outline" type="button" id="tcRefresh">↻ تحديث</button>
+        <button class="btn outline" type="button" id="tcExport">⬇ تصدير Excel</button>
+        <span class="okmsg" id="tcCount"></span>
+      </div>
+      <div class="scroll"><table class="tbl"><thead><tr><th>الاسم</th><th>المادة</th><th>الموبايل</th><th>الإيميل</th><th>جهة العمل</th><th>سجّل</th><th>الحالة</th><th></th></tr></thead><tbody id="tcBody"></tbody></table></div>
+    </div>
+
+    <!-- ACTIVATION CODES -->
+    <div class="panel" data-panel="codes" hidden>
+      <div class="stats">
+        <div class="stat"><b id="cdUnused">0</b><span>كود متاح</span></div>
+        <div class="stat"><b id="cdUsed">0</b><span>كود مستخدم</span></div>
+        <div class="stat"><b id="cdCancelled">0</b><span>كود ملغي</span></div>
+        <div class="stat"><b id="cdTotal">0</b><span>إجمالي الأكواد</span></div>
+      </div>
+      <form class="tform" id="cdForm" style="margin-top:1rem">
+        <h3 class="sh" style="margin:0">إنشاء أكواد جديدة</h3>
+        <div class="grid2">
+          <label class="fld">الصف<select id="cdGrade"></select></label>
+          <label class="fld">الباقة<select id="cdPkg"></select></label>
+          <label class="fld">العدد (من ١ إلى ٣٠٠)<input id="cdCount" type="number" min="1" max="300" value="10" dir="ltr"></label>
+          <label class="fld">اسم الدفعة (اختياري)<input id="cdBatch" maxlength="40" placeholder="مثال: دفعة أكتوبر"></label>
+        </div>
+        <p class="err" id="cdErr" role="alert" hidden></p>
+        <div class="row" style="align-items:center"><button class="btn" type="submit" id="cdBtn">إنشاء الأكواد وتنزيل الملف</button><span class="okmsg" id="cdOk" hidden></span></div>
+      </form>
+      <div class="tform">
+        <h3 class="sh" style="margin:0">استيراد ملف أكواد جاهز</h3>
+        <p class="hint" style="font-size:.8rem;color:var(--muted-fg)">لو معاكي ملف أكواد (CSV بأعمدة: الصف، الباقة، الكود) اختاريه واضغطي استيراد. الأكواد مش بتشتغل للطلاب إلا بعد ما تتسجّل هنا. الأكواد الموجودة بالفعل بتتخطّى تلقائيًا.</p>
+        <div class="row" style="align-items:center"><input type="file" id="cdFile" accept=".csv,text/csv"><button class="btn outline" type="button" id="cdImport">استيراد الأكواد</button><span class="okmsg" id="cdImpMsg" hidden></span></div>
+      </div>
+      <div class="toolbar">
+        <input id="cdSearch" type="search" placeholder="ابحثي بالكود أو باسم الطالب..." style="flex:1;min-width:12rem">
+        <select id="cdFGrade"></select><select id="cdFPkg"></select>
+        <select id="cdFStatus"><option value="">كل الحالات</option><option value="unused">متاح</option><option value="used">مستخدم</option><option value="cancelled">ملغي</option></select>
+        <button class="btn outline" type="button" id="cdExport">⬇ تصدير الظاهر</button>
+        <span class="okmsg" id="cdCount2"></span>
+      </div>
+      <div class="scroll"><table class="tbl"><thead><tr><th>الكود</th><th>الصف</th><th>الباقة</th><th>الحالة</th><th>استخدمه</th><th>وقت الاستخدام</th><th></th></tr></thead><tbody id="cdBody"></tbody></table></div>
+    </div>
+
+    <!-- ANNOUNCEMENTS -->
+    <div class="panel" data-panel="ann" hidden>
+      <form class="tform" id="annForm">
+        <label class="fld">عنوان الإعلان<input id="aTitle" maxlength="100"></label>
+        <label class="fld">نص الإعلان<textarea id="aBody" rows="4" maxlength="2000"></textarea></label>
+        <label class="fld">يظهر لـ<select id="aGrade"></select></label>
+        <p class="err" id="aErr" role="alert" hidden></p>
+        <div class="row" style="align-items:center"><button class="btn" type="submit" id="aBtn">نشر الإعلان</button><span class="okmsg" id="aOk" hidden>تم النشر ✓</span></div>
+      </form>
+      <div class="list" id="tAnnList"></div>
+    </div>
+  </div>
+</main>
+
+<button class="wa" id="chatFab" type="button" aria-label="رسائل الطلاب" title="رسائل الطلاب" aria-expanded="false" aria-controls="chatPop" hidden><span id="fabIcon">💬</span><span class="fabdot" id="fabDot" hidden></span></button>
+<div class="chatpop" id="chatPop" role="dialog" aria-label="رسائل الطلاب" hidden>
+  <div class="cphead"><button type="button" id="cpBack" aria-label="رجوع" hidden>→</button><span id="cpTitle">💬 رسائل الطلاب</span><button type="button" id="chatClose" aria-label="إغلاق">✕</button></div>
+  <div class="chats" id="chatList"></div>
+  <div class="chatbox" id="convo" hidden>
+    <div class="sinfo" id="sinfo"></div>
+    <div class="msgs" id="tmsgs"></div>
+    <form class="msgform" id="replyForm"><textarea id="replyText" rows="2" maxlength="1000" placeholder="اكتبي ردك..."></textarea><button class="btn" type="submit" id="replyBtn">رد</button></form>
+  </div>
+</div>
+
+<!-- student modal -->
+<div class="mod" id="mStudent"><div class="mbox" id="mStudentBox"></div></div>
+
+<!-- lesson modal -->
+<div class="mod" id="mLesson"><div class="mbox">
+  <button class="x" data-close="mLesson" aria-label="إغلاق">✕</button>
+  <h2 class="display" id="lTitleH" style="font-size:1.3rem;margin-bottom:.75rem">درس</h2>
+  <div class="tform" style="border:0;padding:0;margin:0">
+    <label class="fld">عنوان الدرس<input id="fl_title" maxlength="120"></label>
+    <div class="grid2">
+      <label class="fld">الصف<select id="fl_grade"></select></label>
+      <label class="fld">المادة<select id="fl_subject"></select></label>
+    </div>
+    <div class="grid2">
+      <label class="fld">الشهر<select id="fl_month"><option value="1">الشهر الأول</option><option value="2">الشهر الثاني</option><option value="3">الشهر الثالث</option></select></label>
+      <label class="fld">ترتيب الظهور (رقم)<input id="fl_order" type="number" value="1" dir="ltr"></label>
+    </div>
+    <label class="fld">وصف مختصر<textarea id="fl_desc" rows="3" maxlength="600"></textarea><small style="color:var(--muted-fg)">فصول الفيديو: اكتبي كل فصل في سطر بالشكل <span dir="ltr">05:20 الدولة الوسطى</span> وهتظهر للطالب كأزرار تنقله للحظة دي.</small></label>
+    <label class="fld">رابط الفيديو (يوتيوب)<input id="fl_video" dir="ltr" placeholder="https://youtu.be/..."><span class="hint" style="font-weight:400;color:var(--muted-fg);font-size:.75rem">الرابط ده بيظهر للطلاب المسجّلين بس. الزوّار بيشوفوا عنوان الدرس مقفول 🔒</span></label>
+    <label class="fld">رابط ملف PDF (اختياري)<input id="fl_pdf" dir="ltr" placeholder="https://..."></label>
+    <label class="fld">ملفات PDF إضافية (اختياري)<textarea id="fl_pdfs" rows="3" dir="ltr" placeholder="ملخص الحصة | https://...&#10;واجب | https://..."></textarea><small style="color:var(--muted-fg)">سطر لكل ملف بالشكل: العنوان | الرابط. بتظهر للطالب تحت الفيديو.</small></label>
+    <label class="row" style="align-items:center;gap:.5rem;font-weight:600"><input type="checkbox" id="fl_pub" checked style="width:1.1rem;height:1.1rem"> منشور (يظهر للطلاب)</label>
+    <p class="err" id="fl_err" role="alert" hidden></p>
+    <div class="row"><button class="btn" id="fl_save">حفظ</button><button class="btn outline" data-close="mLesson">إلغاء</button></div>
+  </div>
+</div></div>
+
+<!-- exam modal -->
+<div class="mod" id="mExam"><div class="mbox">
+  <button class="x" data-close="mExam" aria-label="إغلاق">✕</button>
+  <h2 class="display" id="eTitleH" style="font-size:1.3rem;margin-bottom:.75rem">امتحان</h2>
+  <div class="tform" style="border:0;padding:0;margin:0">
+    <label class="fld">عنوان الامتحان<input id="fe_title" maxlength="120"></label>
+    <div class="grid2">
+      <label class="fld">الصف<select id="fe_grade"></select></label>
+      <label class="fld">المادة<select id="fe_subject"></select></label>
+    </div>
+    <label class="fld">يظهر تحت أي حصة؟ (اختياري)<select id="fe_lesson"></select></label>
+    <label class="row" style="align-items:center;gap:.5rem;font-weight:600"><input type="checkbox" id="fe_pub" checked style="width:1.1rem;height:1.1rem"> منشور (يظهر للطلاب)</label>
+    <p class="hint" style="font-size:.78rem;color:var(--muted-fg)">كل طالب بيحل الامتحان مرة واحدة، وإجابات الطلاب بتتقارن بالإجابات الصحيحة. لو غيّرتي الأسئلة بعد ما طلاب حلّوه، النتائج القديمة هتتحسب على الأسئلة الجديدة.</p>
+    <div id="qList" class="list"></div>
+    <button class="btn outline" type="button" id="addQ">＋ سؤال جديد</button>
+    <p class="err" id="fe_err" role="alert" hidden></p>
+    <div class="row"><button class="btn" id="fe_save">حفظ الامتحان</button><button class="btn outline" data-close="mExam">إلغاء</button></div>
+  </div>
+</div></div>
+
+<script>
+var __BUILD="2026-11-17.1";
+(function(){
+  var bar,hideT,upd=false,off=false,failed=false,lastErr=0,chk=0;
+  function mk(){if(!bar){bar=document.createElement("div");bar.id="netBar";bar.setAttribute("role","status");bar.setAttribute("aria-live","polite");bar.hidden=true;document.body.appendChild(bar);}return bar;}
+  function show(k,h,ms){clearTimeout(hideT);var b=mk();b.className=k;b.innerHTML=h;b.hidden=false;if(ms)hideT=setTimeout(refresh,ms);}
+  function refresh(){
+    if(failed)return show("bad","⚠ تعذّر تحميل الموقع بالكامل. اتأكد من النت أو اقفل إضافة حجب الإعلانات. <button type=\"button\" onclick=\"location.reload()\">إعادة تحميل</button>");
+    if(off)return show("bad","📵 مفيش اتصال بالنت. اللي كتبته هيفضل عندك، وكمّل لما النت يرجع.");
+    if(upd)return show("info","✨ فيه نسخة جديدة من الموقع. <button type=\"button\" onclick=\"location.reload()\">تحديث</button>");
+    mk().hidden=true;
+  }
+  window.__toast=function(t,ms){show("warn",t,ms||5000);};
+  addEventListener("offline",function(){off=true;refresh();});
+  addEventListener("online",function(){off=false;show("ok","✓ رجع الاتصال",3000);checkVersion(true);});
+  if(!navigator.onLine){off=true;refresh();}
+  var c=navigator.connection;if(c&&!off&&(c.saveData||/2g/.test(c.effectiveType||"")))show("warn","🐢 الإنترنت ضعيف، التحميل ممكن يتأخر.",6000);
+  /* the main script never started: blocked, offline or an ad blocker */
+  setTimeout(function(){document.documentElement.classList.remove("boot");},6000);
+  setTimeout(function(){if(!window.__appReady){failed=true;refresh();}},10000);
+  /* ignore double clicks / double submits */
+  document.addEventListener("submit",function(e){var f=e.target,n=Date.now();if(f.__t&&n-f.__t<1200){e.preventDefault();e.stopImmediatePropagation();return;}f.__t=n;},true);
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".btn,[data-fp],[data-dash],[data-cdact],[data-fm],[data-tact],[data-act]");if(!b||(b.type==="submit"&&b.form))return;var n=Date.now();if(b.__c&&n-b.__c<500){e.preventDefault();e.stopImmediatePropagation();return;}b.__c=n;},true);
+  /* unexpected errors: never fail silently, never spam */
+  function oops(){var n=Date.now();if(n-lastErr<8000)return;lastErr=n;show("warn","⚠ حصلت مشكلة صغيرة. لو حاجة مش شغالة حدّث الصفحة.",6000);}
+  addEventListener("error",function(e){var t=e.target;if(t&&t!==window){if(t.tagName==="IMG")t.style.visibility="hidden";return;}oops();},true);
+  addEventListener("unhandledrejection",function(e){var r=e.reason||{};if(r.code==="unavailable"||/offline|network|Failed to fetch/i.test(String(r.message||"")))return;oops();});
+  /* a new version was published: ask for a refresh instead of showing old pages */
+  function checkVersion(force){
+    if(!navigator.onLine||(!force&&Date.now()-chk<60000))return;chk=Date.now();
+    fetch(location.pathname,{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){var m=t.match(/__BUILD="([^"]+)"/);if(m&&m[1]!==__BUILD){upd=true;refresh();}}).catch(function(){});
+  }
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)checkVersion();});
+  setInterval(checkVersion,600000);setTimeout(checkVersion,15000);
+})();
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, collection, query, orderBy, limit, onSnapshot, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore.js";
+window.__appReady = true;
+
+const app = initializeApp({
+  apiKey: "AIzaSyBSs1VkfiFxBpUBV-0MuVbYK2ZQ_yhmJuo",
+  authDomain: "geo-history-eg.firebaseapp.com",
+  projectId: "geo-history-eg",
+  storageBucket: "geo-history-eg.firebasestorage.app",
+  messagingSenderId: "859935069359",
+  appId: "1:859935069359:web:eee0010266401f26a0f05a",
+  measurementId: "G-997L506KBX"
+});
+const auth = getAuth(app), db = getFirestore(app);
+
+const grades = ["رابعة ابتدائي","خامسة ابتدائي","سادسة ابتدائي","أولى إعدادي","ثانية إعدادي","ثالثة إعدادي"];
+const governorates = ["القاهرة", "الجيزة", "الإسكندرية", "الدقهلية", "البحيرة", "المنيا", "أسيوط", "سوهاج", "قنا", "الأقصر", "أسوان", "الشرقية", "الغربية", "كفر الشيخ", "المنوفية", "الفيوم", "بني سويف", "الإسماعيلية", "بورسعيد", "السويس", "شمال سيناء", "جنوب سيناء", "البحر الأحمر", "الوادي الجديد", "مطروح", "دمياط", "القليوبية"];
+const subjects = ["جغرافيا","تاريخ"];
+const PKGS = [["m1","الشهر الأول"],["m2","الشهر الثاني"],["m3","الشهر الثالث"],["term","الترم كامل"]];
+const pkgName = Object.fromEntries(PKGS), pkgIdByName = Object.fromEntries(PKGS.map(([i, n]) => [n, i]));
+const ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", CODE_RE = /^GEO-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/;
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const fmt = (ts) => ts && ts.toDate ? ts.toDate().toLocaleString("ar-EG", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) : "الآن";
+const fmtD = (ts) => ts && ts.toDate ? ts.toDate().toLocaleDateString("ar-EG", { day: "numeric", month: "short", year: "numeric" }) : "—";
+const tsMs = (ts) => ts && ts.toMillis ? ts.toMillis() : 0;
+const opts = (arr, first) => (first ? `<option value="">${first}</option>` : "") + arr.map((x) => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
+const byOrder = (a, b) => (Number(a.order) || 0) - (Number(b.order) || 0) || String(a.title).localeCompare(String(b.title), "ar");
+const httpsOrEmpty = (u) => !u || /^https:\/\//i.test(u);
+function normalizePhone(v){ const d = String(v || "").replace(/\D/g, ""); return /^01[0125]\d{8}$/.test(d) ? "+2" + d : null; }
+
+/* ---------- state ---------- */
+let S = [], L = [], E = [], K = {}, P = [], R = [], C = [], U = [];
+let progByUid = new Map(), resByUid = new Map(), unsubs = [];
+
+function reindex(){
+  progByUid = new Map(); P.forEach((p) => { if (!progByUid.has(p.uid)) progByUid.set(p.uid, new Set()); progByUid.get(p.uid).add(p.lessonId); });
+  resByUid = new Map(); R.forEach((r) => { if (!resByUid.has(r.uid)) resByUid.set(r.uid, []); resByUid.get(r.uid).push(r); });
+}
+function scoreOf(r){
+  const k = K[r.examId]; if (!k || !k.length) return null;
+  let right = 0; k.forEach((a, i) => { if (r.answers && r.answers[i] === a) right++; });
+  return { right, total: k.length, pct: Math.round((right / k.length) * 100) };
+}
+function lessonInfo(s){
+  const ls = L.filter((l) => l.grade === s.grade && l.published !== false), set = progByUid.get(s.id) || new Set();
+  const done = ls.filter((l) => set.has(l.id)).length;
+  return { done, total: ls.length, pct: ls.length ? Math.round((done / ls.length) * 100) : 0 };
+}
+function examInfo(s){
+  const sc = (resByUid.get(s.id) || []).map(scoreOf).filter(Boolean);
+  return { n: sc.length, avg: sc.length ? Math.round(sc.reduce((a, x) => a + x.pct, 0) / sc.length) : 0 };
+}
+
+/* ---------- tabs ---------- */
+function bindTabs(rootId){
+  const root = $(rootId), scope = root.parentElement;
+  root.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => {
+    root.querySelectorAll(".tab").forEach((x) => x.classList.toggle("on", x === b));
+    scope.querySelectorAll(":scope > [data-panel]").forEach((p) => { p.hidden = p.dataset.panel !== b.dataset.tab; });
+  }));
+}
+bindTabs("mainTabs");
+document.addEventListener("click", (e) => { const c = e.target.closest("[data-close]"); if (c) $(c.dataset.close).classList.remove("open"); });
+document.querySelectorAll(".mod").forEach((m) => m.addEventListener("mousedown", (e) => { if (e.target === m) m.classList.remove("open"); }));
+
+/* ---------- auth ---------- */
+function show(which){ $("chatFab").hidden = which !== "app"; if (which !== "app") setChat(false); $("loginBox").hidden = which !== "login"; $("deniedBox").hidden = which !== "denied"; $("app").hidden = which !== "app"; $("topActions").hidden = which === "login"; }
+$("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault(); $("lErr").hidden = true;
+  const em = $("lEmail").value.trim().toLowerCase(), pw = $("lPass").value;
+  if (!em || !pw) { $("lErr").textContent = "اكتبي الإيميل وكلمة المرور."; $("lErr").hidden = false; return; }
+  $("lBtn").disabled = true;
+  try { await signInWithEmailAndPassword(auth, em, pw); }
+  catch (err) { const c = String(err && err.code || ""); $("lErr").textContent = (!navigator.onLine || /network|timeout|internal/.test(c)) ? "مفيش اتصال ثابت بالنت. حاولي تاني." : "الإيميل أو كلمة المرور غير صحيحة."; $("lErr").hidden = false; }
+  finally { $("lBtn").disabled = false; }
+});
+$("outBtn").addEventListener("click", () => signOut(auth));
+$("deniedOut").addEventListener("click", () => signOut(auth));
+onAuthStateChanged(auth, async (u) => {
+  unsubs.forEach((f) => { try { f(); } catch {} }); unsubs = [];
+  if (!u) return show("login");
+  let ok = false;
+  try { const t = await getDoc(doc(db, "teachers", u.uid)); ok = t.exists() && t.data().active === true; } catch {}
+  if (!ok) return show("denied");
+  show("app"); start();
+});
+
+/* ---------- load everything ---------- */
+async function loadAll(){
+  $("loadMsg").textContent = "جاري تحميل البيانات...";
+  try {
+    const names = ["students", "lessons", "exams", "examKeys", "lessonProgress", "examResults", "lessonContent", "activationCodes", "unlocks"];
+    const snaps = await Promise.all(names.map((n) => getDocs(collection(db, n))));
+    const arr = snaps.map((s) => s.docs.map((d) => ({ id: d.id, ...d.data() })));
+    const LC = {}; arr[6].forEach((c) => { LC[c.id] = c; });
+    S = arr[0]; L = arr[1].map((l) => ({ ...l, videoUrl: LC[l.id]?.videoUrl || l.videoUrl || "", pdfUrl: LC[l.id]?.pdfUrl || l.pdfUrl || "" })); E = arr[2]; K = {}; arr[3].forEach((k) => { K[k.id] = k.answers || []; }); P = arr[4]; R = arr[5]; C = arr[7]; U = arr[8];
+    $("loadMsg").textContent = "";
+  } catch { $("loadMsg").textContent = "تعذّر تحميل البيانات. اتأكدي إن الحساب مفعّل كمدرّسة وإن قواعد Firestore اتنشرت."; }
+  reindex(); drawAll();
+  await loadTeachers();
+  loadForum();
+}
+function drawAll(){ drawStudents(); drawLessons(); drawExams(); drawCodes(); }
+
+/* ---------- students ---------- */
+$("sGrade").innerHTML = opts(grades, "كل الصفوف"); $("lFilter").innerHTML = opts(grades, "كل الصفوف"); $("eFilter").innerHTML = opts(grades, "كل الصفوف");
+$("aGrade").innerHTML = '<option value="all">كل الطلاب</option>' + opts(grades);
+["sSearch", "sGrade"].forEach((id) => $(id).addEventListener("input", drawStudents));
+$("lFilter").addEventListener("input", drawLessons); $("eFilter").addEventListener("input", drawExams);
+$("refreshBtn").addEventListener("click", loadAll);
+function filteredStudents(){
+  const q = ($("sSearch").value || "").trim().toLowerCase(), g = $("sGrade").value;
+  return S.filter((s) => (!g || s.grade === g) && (!q || [s.name, s.phone, s.parentPhone, s.email, s.center, s.governorate].join(" ").toLowerCase().includes(q)))
+    .sort((a, b) => tsMs(b.createdAt) - tsMs(a.createdAt));
+}
+function drawStudents(){
+  $("stStudents").textContent = S.length; $("stLessons").textContent = L.filter((l) => l.published !== false).length;
+  $("stExams").textContent = E.length; $("stSubs").textContent = R.length;
+  const rows = filteredStudents(); $("sCount").textContent = rows.length + " طالب";
+  $("sBody").innerHTML = rows.length ? rows.map((s) => {
+    const li = lessonInfo(s), ex = examInfo(s), place = [s.governorate, s.center].filter(Boolean).join(" - ");
+    return `<tr class="click" data-sid="${esc(s.id)}"><td><b>${esc(s.name)}</b></td><td>${esc(s.grade)}</td><td dir="ltr">${esc(s.phone)}</td><td>${esc(place)}</td>
+      <td><div class="bar"><i style="width:${li.pct}%"></i></div><small>${li.done}/${li.total}</small></td>
+      <td>${ex.n ? `<span dir="ltr">${ex.avg}%</span> · ${ex.n}` : "—"}</td><td>${fmtD(s.createdAt)}</td></tr>`;
+  }).join("") : '<tr><td colspan="7" style="text-align:center;color:var(--muted-fg)">لا يوجد طلاب.</td></tr>';
+}
+$("sBody").addEventListener("click", (e) => { const tr = e.target.closest("[data-sid]"); if (tr) openStudent(tr.dataset.sid); });
+$("csvBtn").addEventListener("click", () => {
+  const head = ["الاسم", "الصف", "الموبايل", "موبايل ولي الأمر", "المحافظة", "المركز", "الإيميل", "دروس خلّصها", "إجمالي الدروس", "امتحانات حلّها", "متوسط الامتحانات %"];
+  const rows = filteredStudents().map((s) => { const li = lessonInfo(s), ex = examInfo(s); return [s.name, s.grade, s.phone, s.parentPhone, s.governorate, s.center, s.email, li.done, li.total, ex.n, ex.n ? ex.avg : ""]; });
+  const csv = [head, ...rows].map((r) => r.map((c) => '"' + String(c ?? "").replace(/"/g, '""') + '"').join(",")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
+  a.download = "students.csv"; document.body.appendChild(a); a.click(); a.remove();
+});
+
+async function openStudent(uid){
+  const s = S.find((x) => x.id === uid); if (!s) return;
+  let note = ""; try { const n = await getDoc(doc(db, "studentNotes", uid)); note = n.exists() ? n.data().text || "" : ""; } catch {}
+  const set = progByUid.get(uid) || new Set(), results = resByUid.get(uid) || [];
+  const ls = L.filter((l) => l.grade === s.grade).sort(byOrder), es = E.filter((x) => x.grade === s.grade);
+  const li = lessonInfo(s), ex = examInfo(s);
+  $("mStudentBox").innerHTML = `
+    <button class="x" data-close="mStudent" aria-label="إغلاق">✕</button>
+    <h2 class="display" style="font-size:1.3rem">${esc(s.name)}</h2>
+    <p class="meta"><span class="chip">${esc(s.grade)}</span><span dir="ltr">${esc(s.phone)}</span><span dir="ltr">${esc(s.email || "")}</span><span>انضم ${fmtD(s.createdAt)}</span></p>
+    <div class="stats" style="grid-template-columns:repeat(3,1fr);margin:.75rem 0"><div class="stat"><b>${li.done}/${li.total}</b><span>دروس</span></div><div class="stat"><b>${ex.n}</b><span>امتحانات</span></div><div class="stat"><b dir="ltr">${ex.n ? ex.avg + "%" : "—"}</b><span>متوسط الدرجات</span></div></div>
+    <h3 class="sh">الباقات المفعّلة</h3>
+    <div class="scroll"><table class="tbl"><tbody>${(() => { const mine = U.filter((u) => u.uid === uid); return mine.length ? mine.map((u) => `<tr><td><b>${esc(pkgName[u.pkg] || u.pkg)}</b></td><td class="cd" dir="ltr">${esc(u.code || "")}</td><td>${fmt(u.createdAt)}</td><td><button class="del" data-act="revokeUnlock" data-uid="${esc(uid)}" data-pkg="${esc(u.pkg)}">إلغاء التفعيل</button></td></tr>`).join("") : '<tr><td style="color:var(--muted-fg)">لا توجد باقات مفعّلة. الطالب مش هيقدر يفتح أي حصة.</td></tr>'; })()}</tbody></table></div>
+    <h3 class="sh">تعديل البيانات</h3>
+    <div class="tform" style="margin:0">
+      <div class="grid2">
+        <label class="fld">الاسم<input id="m_name" value="${esc(s.name)}" maxlength="80"></label>
+        <label class="fld">الصف<select id="m_grade">${opts(grades)}</select></label>
+        <label class="fld">موبايل ولي الأمر<input id="m_pp" dir="ltr" value="${esc((s.parentPhone || "").replace("+2", ""))}" maxlength="11"></label>
+        <label class="fld">المحافظة<select id="m_gov">${opts(governorates, "—")}</select></label>
+        <label class="fld">المركز<input id="m_center" value="${esc(s.center || "")}" maxlength="80"></label>
+      </div>
+      <p class="err" id="m_err" role="alert" hidden></p>
+      <div class="row" style="align-items:center"><button class="btn" data-act="saveStudent" data-uid="${esc(uid)}">حفظ البيانات</button><span class="okmsg" id="m_ok" hidden>تم الحفظ ✓</span></div>
+    </div>
+    <h3 class="sh">ملاحظاتك (ما بتظهرش للطالب)</h3>
+    <div class="tform" style="margin:0"><textarea id="m_note" rows="3" maxlength="2000" style="border:1px solid var(--border);border-radius:8px;padding:.5rem .75rem;font:inherit;width:100%">${esc(note)}</textarea>
+      <div class="row" style="align-items:center"><button class="btn outline" data-act="saveNote" data-uid="${esc(uid)}">حفظ الملاحظة</button><span class="okmsg" id="n_ok" hidden>تم الحفظ ✓</span></div></div>
+    <h3 class="sh">الدروس</h3>
+    <div class="scroll"><table class="tbl"><tbody>${ls.length ? ls.map((l) => `<tr><td>${esc(l.title)}${l.published === false ? ' <span class="chip">مسودة</span>' : ""}</td><td>${esc(l.subject || "")}</td><td>${set.has(l.id) ? '<b class="okc">✓ خلّصه</b>' : '<span style="color:var(--muted-fg)">لسه</span>'}</td></tr>`).join("") : '<tr><td style="color:var(--muted-fg)">لا توجد دروس لهذا الصف.</td></tr>'}</tbody></table></div>
+    <h3 class="sh">الامتحانات</h3>
+    <div class="scroll"><table class="tbl"><tbody>${es.length ? es.map((x) => {
+      const r = results.find((y) => y.examId === x.id), sc = r && scoreOf(r);
+      return `<tr><td>${esc(x.title)}</td><td>${r ? (sc ? `<b>${sc.right}/${sc.total}</b> <span dir="ltr">${sc.pct}%</span> · ${fmt(r.submittedAt)}` : "تم التسليم") : '<span style="color:var(--muted-fg)">لم يحلّ</span>'}</td><td>${r ? `<button class="del" data-act="resetExam" data-uid="${esc(uid)}" data-exam="${esc(x.id)}">السماح بإعادة الحل</button>` : ""}</td></tr>`;
+    }).join("") : '<tr><td style="color:var(--muted-fg)">لا توجد امتحانات لهذا الصف.</td></tr>'}</tbody></table></div>`;
+  $("m_grade").value = s.grade; $("m_gov").value = s.governorate || "";
+  $("mStudent").classList.add("open");
+}
+$("mStudentBox").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const uid = b.dataset.uid, s = S.find((x) => x.id === uid);
+  if (b.dataset.act === "saveStudent") {
+    $("m_err").hidden = true;
+    const name = $("m_name").value.trim(), center = $("m_center").value.trim(), ppRaw = $("m_pp").value.trim();
+    const pp = ppRaw ? normalizePhone(ppRaw) : "";
+    if (name.length < 2) { $("m_err").textContent = "اكتبي اسم الطالب."; $("m_err").hidden = false; return; }
+    if (ppRaw && !pp) { $("m_err").textContent = "رقم ولي الأمر غير صحيح."; $("m_err").hidden = false; return; }
+    const data = { name, grade: $("m_grade").value, updatedAt: serverTimestamp() };
+    if (pp) data.parentPhone = pp;
+    if ($("m_gov").value) data.governorate = $("m_gov").value;
+    if (center.length >= 2) data.center = center;
+    b.disabled = true;
+    try { await updateDoc(doc(db, "students", uid), data); delete data.updatedAt; Object.assign(s, data); $("m_ok").hidden = false; drawAll(); }
+    catch { $("m_err").textContent = "ماقدرناش نحفظ. راجعي البيانات وإن القواعد اتنشرت."; $("m_err").hidden = false; }
+    finally { b.disabled = false; }
+  } else if (b.dataset.act === "saveNote") {
+    try { await setDoc(doc(db, "studentNotes", uid), { text: $("m_note").value.trim(), updatedAt: serverTimestamp() }); $("n_ok").hidden = false; } catch { alert("ماقدرناش نحفظ الملاحظة."); }
+  } else if (b.dataset.act === "revokeUnlock") {
+    if (!confirm("إلغاء تفعيل الباقة دي للطالب؟ الكود هيفضل متسجّل كمستخدم.")) return;
+    try { await deleteDoc(doc(db, "unlocks", uid + "_" + b.dataset.pkg)); U = U.filter((x) => x.id !== uid + "_" + b.dataset.pkg); drawCodes(); openStudent(uid); } catch { alert("ماقدرناش نلغي التفعيل."); }
+  } else if (b.dataset.act === "resetExam") {
+    if (!confirm("حذف نتيجة الطالب في الامتحان ده علشان يحله تاني؟")) return;
+    try { await deleteDoc(doc(db, "examResults", uid + "_" + b.dataset.exam)); await loadAll(); openStudent(uid); } catch { alert("ماقدرناش نحذف النتيجة."); }
+  }
+});
+
+/* ---------- activation codes ---------- */
+$("cdGrade").innerHTML = opts(grades);
+$("cdPkg").innerHTML = PKGS.map(([i, n]) => `<option value="${i}">${n}</option>`).join("");
+$("cdFGrade").innerHTML = opts(grades, "كل الصفوف");
+$("cdFPkg").innerHTML = '<option value="">كل الباقات</option>' + PKGS.map(([i, n]) => `<option value="${i}">${n}</option>`).join("");
+const stLabel = { unused: "متاح", used: "مستخدم", cancelled: "ملغي" };
+function newCode(){
+  const b = crypto.getRandomValues(new Uint8Array(8)), c = [...b].map((x) => ALPHA[x & 31]).join("");
+  return "GEO-" + c.slice(0, 4) + "-" + c.slice(4);
+}
+function downloadCsv(name, head, rows){
+  const csv = [head, ...rows].map((r) => r.map((c) => '"' + String(c ?? "").replace(/"/g, '""') + '"').join(",")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
+  a.download = name; document.body.appendChild(a); a.click(); a.remove();
+}
+function parseCsv(t){
+  t = t.replace(/^\ufeff/, ""); const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (q) { if (ch === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ",") { row.push(f); f = ""; }
+    else if (ch === "\n" || ch === "\r") { if (ch === "\r" && t[i + 1] === "\n") i++; row.push(f); f = ""; if (row.some((x) => x.trim())) rows.push(row); row = []; }
+    else f += ch;
+  }
+  if (f || row.length) { row.push(f); if (row.some((x) => x.trim())) rows.push(row); }
+  return rows;
+}
+async function writeCodes(list, batchName){
+  for (let i = 0; i < list.length; i += 400) {
+    const b = writeBatch(db);
+    list.slice(i, i + 400).forEach((x) => b.set(doc(db, "activationCodes", x.code), { grade: x.grade, pkg: x.pkg, status: "unused", ...(batchName ? { batch: batchName } : {}), createdAt: serverTimestamp() }));
+    await b.commit();
+  }
+}
+async function loadCodes(){
+  try {
+    const [a, b] = await Promise.all([getDocs(collection(db, "activationCodes")), getDocs(collection(db, "unlocks"))]);
+    C = a.docs.map((d) => ({ id: d.id, ...d.data() })); U = b.docs.map((d) => ({ id: d.id, ...d.data() }));
+  } catch {}
+  drawCodes();
+}
+function filteredCodes(){
+  const g = $("cdFGrade").value, p = $("cdFPkg").value, st = $("cdFStatus").value, q = $("cdSearch").value.trim().toUpperCase();
+  const sm = new Map(S.map((x) => [x.id, x]));
+  return C.filter((c) => (!g || c.grade === g) && (!p || c.pkg === p) && (!st || c.status === st)
+      && (!q || c.id.includes(q) || String(sm.get(c.usedBy)?.name || "").toUpperCase().includes(q) || String(sm.get(c.usedBy)?.phone || "").includes(q)))
+    .sort((a, b) => grades.indexOf(a.grade) - grades.indexOf(b.grade) || PKGS.findIndex((x) => x[0] === a.pkg) - PKGS.findIndex((x) => x[0] === b.pkg) || a.id.localeCompare(b.id));
+}
+function drawCodes(){
+  const n = (st) => C.filter((c) => c.status === st).length;
+  $("cdUnused").textContent = n("unused"); $("cdUsed").textContent = n("used"); $("cdCancelled").textContent = n("cancelled"); $("cdTotal").textContent = C.length;
+  const rows = filteredCodes(), shown = rows.slice(0, 400), sm = new Map(S.map((x) => [x.id, x]));
+  $("cdCount2").textContent = rows.length > shown.length ? `يعرض ${shown.length} من ${rows.length} — استخدمي الفلاتر` : rows.length + " كود";
+  $("cdBody").innerHTML = shown.length ? shown.map((c) => {
+    const st = sm.get(c.usedBy), chip = c.status === "used" ? '<span class="chip gold">مستخدم</span>' : c.status === "cancelled" ? '<span class="chip bad">ملغي</span>' : '<span class="chip">متاح</span>';
+    const who = c.status === "used" ? (st ? `${esc(st.name)} <small dir="ltr">${esc(st.phone)}</small>` : "طالب محذوف") : "—";
+    const acts = [c.status === "unused" ? `<button data-cdact="copy" data-code="${esc(c.id)}">نسخ</button><button data-cdact="cancel" data-code="${esc(c.id)}">إلغاء</button>` : "",
+      c.status !== "used" ? `<button class="del" data-cdact="del" data-code="${esc(c.id)}" style="margin:0">حذف</button>` : ""].join("");
+    return `<tr><td class="cd" dir="ltr">${esc(c.id)}</td><td>${esc(c.grade)}</td><td>${esc(pkgName[c.pkg] || c.pkg)}</td><td>${chip}</td><td>${who}</td><td>${c.status === "used" ? fmt(c.usedAt) : "—"}</td><td><div class="cdact">${acts}</div></td></tr>`;
+  }).join("") : '<tr><td colspan="7" style="text-align:center;color:var(--muted-fg)">لا توجد أكواد.</td></tr>';
+}
+["cdSearch", "cdFGrade", "cdFPkg", "cdFStatus"].forEach((id) => $(id).addEventListener("input", drawCodes));
+$("cdForm").addEventListener("submit", async (e) => {
+  e.preventDefault(); $("cdErr").hidden = true; $("cdOk").hidden = true;
+  const grade = $("cdGrade").value, pkg = $("cdPkg").value, n = Math.floor(Number($("cdCount").value)), batch = $("cdBatch").value.trim().slice(0, 40);
+  if (!(n >= 1 && n <= 300)) { $("cdErr").textContent = "اكتبي عدد من ١ إلى ٣٠٠."; $("cdErr").hidden = false; return; }
+  const have = new Set(C.map((c) => c.id)), fresh = [];
+  while (fresh.length < n) { const c = newCode(); if (!have.has(c)) { have.add(c); fresh.push({ code: c, grade, pkg }); } }
+  $("cdBtn").disabled = true;
+  try {
+    await writeCodes(fresh, batch);
+    downloadCsv(`codes-${grade}-${pkgName[pkg]}.csv`, ["الصف", "الباقة", "الكود"], fresh.map((x) => [x.grade, pkgName[x.pkg], x.code]));
+    $("cdOk").textContent = `تم إنشاء ${n} كود ✓ وتنزيل الملف`; $("cdOk").hidden = false; await loadCodes();
+  } catch { $("cdErr").textContent = "ماقدرناش نحفظ الأكواد. اتأكدي إن قواعد Firestore الجديدة اتنشرت وجربي تاني."; $("cdErr").hidden = false; }
+  finally { $("cdBtn").disabled = false; }
+});
+$("cdImport").addEventListener("click", async () => {
+  const f = $("cdFile").files[0], msg = (t) => { $("cdImpMsg").textContent = t; $("cdImpMsg").hidden = false; };
+  if (!f) return msg("اختاري الملف الأول.");
+  let rows; try { rows = parseCsv(await f.text()); } catch { return msg("ماقدرناش نقرأ الملف."); }
+  const have = new Set(C.map((c) => c.id)), seen = new Set(), list = []; let dup = 0, bad = 0;
+  rows.forEach((r) => {
+    const grade = String(r[0] || "").trim(), pkg = pkgIdByName[String(r[1] || "").trim()], code = String(r[2] || "").trim().toUpperCase();
+    if (!CODE_RE.test(code)) { if (!/^GEO-/i.test(code)) return; bad++; return; }   // header row / junk lines are ignored
+    if (!grades.includes(grade) || !pkg) { bad++; return; }
+    if (have.has(code) || seen.has(code)) { dup++; return; }
+    seen.add(code); list.push({ code, grade, pkg });
+  });
+  if (!list.length) return msg(`مفيش أكواد جديدة للاستيراد (موجودة بالفعل: ${dup}، غير صالحة: ${bad}).`);
+  if (!confirm(`هيتم استيراد ${list.length} كود (موجودة بالفعل: ${dup}، غير صالحة: ${bad}). متابعة؟`)) return;
+  $("cdImport").disabled = true; msg("جاري الاستيراد...");
+  try { await writeCodes(list, "ملف مستورد"); msg(`تم استيراد ${list.length} كود ✓`); $("cdFile").value = ""; await loadCodes(); }
+  catch { msg("حصل خطأ أثناء الاستيراد. ممكن يكون جزء من الأكواد اتسجّل، اضغطي استيراد تاني وهيتخطّى اللي اتسجّل."); await loadCodes(); }
+  finally { $("cdImport").disabled = false; }
+});
+$("cdExport").addEventListener("click", () => {
+  const sm = new Map(S.map((x) => [x.id, x]));
+  downloadCsv("activation-codes-export.csv", ["الصف", "الباقة", "الكود", "الحالة", "استخدمه", "الموبايل", "وقت الاستخدام"],
+    filteredCodes().map((c) => { const st = sm.get(c.usedBy); return [c.grade, pkgName[c.pkg] || c.pkg, c.id, stLabel[c.status] || c.status, st?.name || "", st?.phone || "", c.status === "used" ? fmt(c.usedAt) : ""]; }));
+});
+$("cdBody").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-cdact]"); if (!b) return;
+  const code = b.dataset.code, c = C.find((x) => x.id === code); if (!c) return;
+  if (b.dataset.cdact === "copy") {
+    try { await navigator.clipboard.writeText(code); b.textContent = "تم ✓"; setTimeout(() => { b.textContent = "نسخ"; }, 1200); } catch { prompt("انسخي الكود:", code); }
+  } else if (b.dataset.cdact === "cancel") {
+    if (!confirm("إلغاء الكود ده؟ مش هيشتغل مع أي طالب.")) return;
+    try { await updateDoc(doc(db, "activationCodes", code), { status: "cancelled" }); c.status = "cancelled"; drawCodes(); } catch { alert("ماقدرناش نلغي الكود (ممكن يكون اتستخدم الآن). حدّثي الصفحة."); }
+  } else if (b.dataset.cdact === "del") {
+    if (!confirm("حذف الكود نهائيًا؟")) return;
+    try { await deleteDoc(doc(db, "activationCodes", code)); C = C.filter((x) => x.id !== code); drawCodes(); } catch { alert("ماقدرناش نحذف الكود."); }
+  }
+});
+
+/* ---------- lessons ---------- */
+$("fl_grade").innerHTML = opts(grades); $("fl_subject").innerHTML = opts(subjects);
+let editingLesson = null;
+function drawLessons(){
+  const g = $("lFilter").value, rows = L.filter((l) => !g || l.grade === g).sort((a, b) => grades.indexOf(a.grade) - grades.indexOf(b.grade) || byOrder(a, b));
+  $("lBody").innerHTML = rows.length ? rows.map((l) => {
+    const n = P.filter((p) => p.lessonId === l.id).length, tot = S.filter((s) => s.grade === l.grade).length;
+    return `<tr><td><b>${esc(l.title)}</b></td><td>${esc(l.grade)}</td><td>${esc(l.subject || "")}</td><td>${esc({ 1: "الأول", 2: "الثاني", 3: "الثالث" }[l.month] || "—")}</td><td>${esc(l.order ?? "")}</td>
+      <td>${l.published === false ? '<span class="chip">مسودة</span>' : '<span class="chip gold">منشور</span>'}</td><td>${n}/${tot}</td>
+      <td><button class="del" style="color:var(--primary)" data-edit="${esc(l.id)}">تعديل</button> <button class="del" data-del="${esc(l.id)}">حذف</button></td></tr>`;
+  }).join("") : '<tr><td colspan="8" style="text-align:center;color:var(--muted-fg)">لا توجد دروس بعد. اضغطي «درس جديد».</td></tr>';
+}
+function openLesson(id){
+  editingLesson = id || null; const l = id ? L.find((x) => x.id === id) : null; $("fl_err").hidden = true;
+  $("lTitleH").textContent = l ? "تعديل الدرس" : "درس جديد";
+  $("fl_title").value = l?.title || ""; $("fl_grade").value = l?.grade || ($("lFilter").value || grades[6]); $("fl_subject").value = l?.subject || subjects[0];
+  $("fl_month").value = String(l?.month || 1); $("fl_order").value = l?.order ?? (L.length + 1); $("fl_desc").value = l?.description || ""; $("fl_video").value = l?.videoUrl || ""; $("fl_pdf").value = l?.pdfUrl || ""; $("fl_pdfs").value = (Array.isArray(l?.pdfs) ? l.pdfs : []).map((f) => (f.title || "ملف") + " | " + f.url).join("\n");
+  $("fl_pub").checked = l ? l.published !== false : true; $("mLesson").classList.add("open");
+}
+$("newLesson").addEventListener("click", () => openLesson());
+$("lBody").addEventListener("click", async (e) => {
+  const ed = e.target.closest("[data-edit]"), de = e.target.closest("[data-del]");
+  if (ed) openLesson(ed.dataset.edit);
+  if (de && confirm("حذف الدرس ده؟")) { try { const b = writeBatch(db); b.delete(doc(db, "lessons", de.dataset.del)); b.delete(doc(db, "lessonContent", de.dataset.del)); await b.commit(); await loadAll(); } catch { alert("ماقدرناش نحذف الدرس."); } }
+});
+$("fl_save").addEventListener("click", async () => {
+  const err = (t) => { $("fl_err").textContent = t; $("fl_err").hidden = false; };
+  $("fl_err").hidden = true;
+  const title = $("fl_title").value.trim(), video = $("fl_video").value.trim(), pdf = $("fl_pdf").value.trim();
+  if (title.length < 2) return err("اكتبي عنوان الدرس.");
+  if (!httpsOrEmpty(video) || !httpsOrEmpty(pdf)) return err("الروابط لازم تبدأ بـ https://");
+  const pdfs = []; let badPdf = false;
+  $("fl_pdfs").value.split(/\r?\n/).map((x) => x.trim()).filter(Boolean).forEach((ln, i) => {
+    const k = ln.lastIndexOf("|"), title = (k > 0 ? ln.slice(0, k) : "ملف " + (i + 1)).trim().slice(0, 80), url = (k > 0 ? ln.slice(k + 1) : ln).trim();
+    if (!/^https:\/\//i.test(url)) badPdf = true; else pdfs.push({ title: title || "ملف " + (i + 1), url });
+  });
+  if (badPdf) return err("كل رابط PDF لازم يبدأ بـ https://");
+  if (pdfs.length > 12) return err("الحد الأقصى ١٢ ملف PDF للدرس.");
+  const old = editingLesson ? L.find((x) => x.id === editingLesson) : null;
+  // public record (titles only) + protected record (video / pdf links, readable by logged-in students only)
+  const data = { title, grade: $("fl_grade").value, subject: $("fl_subject").value, month: Number($("fl_month").value) || 1, order: Number($("fl_order").value) || 0, description: $("fl_desc").value.trim(), published: $("fl_pub").checked, createdAt: old?.createdAt || serverTimestamp(), updatedAt: serverTimestamp() };
+  const id = editingLesson || doc(collection(db, "lessons")).id;
+  $("fl_save").disabled = true;
+  try {
+    const bt = writeBatch(db);
+    bt.set(doc(db, "lessons", id), data);
+    bt.set(doc(db, "lessonContent", id), { videoUrl: video, pdfUrl: pdf, pdfs });
+    await bt.commit();
+    $("mLesson").classList.remove("open"); await loadAll();
+  } catch { err("ماقدرناش نحفظ الدرس."); }
+  finally { $("fl_save").disabled = false; }
+});
+
+/* ---------- forum moderation ---------- */
+let FP = [], FR = {}, fmOpen = new Set();
+$("fmGrade").innerHTML = opts(grades, "كل الصفوف");
+async function loadForum(){
+  try { const a = await getDocs(collection(db, "forumPosts")); FP = a.docs.map((d) => ({ id: d.id, ...d.data() })).sort((x, y) => tsMs(y.createdAt) - tsMs(x.createdAt)); } catch {}
+  drawForum();
+}
+async function loadReplies(id){
+  try { const a = await getDocs(query(collection(db, "forumPosts", id, "replies"), orderBy("createdAt"))); FR[id] = a.docs.map((d) => ({ id: d.id, ...d.data() })); } catch { FR[id] = []; }
+}
+function drawForum(){
+  const g = $("fmGrade").value, rows = FP.filter((p) => !g || p.grade === g).slice(0, 100);
+  $("fmCount").textContent = rows.length + " موضوع";
+  $("fmList").innerHTML = rows.length ? rows.map((p) => `<article class="ann"><div class="meta"><b>${esc(p.author)}</b><span class="chip">${esc(p.grade)}</span><span>${fmt(p.createdAt)}</span><button class="del" data-fm="delp" data-id="${esc(p.id)}" style="margin:0">حذف</button></div>
+    <p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(p.text)}</p><button class="btn sm outline" data-fm="toggle" data-id="${esc(p.id)}">💬 ${fmOpen.has(p.id) ? "إخفاء الردود" : "الردود / رد"}</button>
+    ${fmOpen.has(p.id) ? `<div style="margin-top:.75rem;display:grid;gap:.5rem">${(FR[p.id] || []).map((r) => `<div style="padding:.6rem .8rem;border-radius:8px;background:${r.from === "teacher" ? "var(--accent)" : "var(--secondary)"}"><b>${r.from === "teacher" ? "👩‍🏫 " : ""}${esc(r.author)}</b> <small>${fmt(r.createdAt)}</small> <button data-fm="delr" data-id="${esc(p.id)}" data-rid="${esc(r.id)}" style="color:var(--destructive);font-size:.75rem">حذف</button><p style="margin:.25rem 0 0;white-space:pre-wrap;overflow-wrap:anywhere">${esc(r.text)}</p></div>`).join("")}
+      <div class="row"><input data-rt="${esc(p.id)}" maxlength="500" placeholder="ردي هنا..." style="flex:1;min-width:10rem"><button class="btn sm" data-fm="reply" data-id="${esc(p.id)}">رد</button></div></div>` : ""}</article>`).join("") : '<div class="empty">لا توجد مواضيع.</div>';
+}
+$("fmGrade").addEventListener("input", drawForum); $("fmRefresh").addEventListener("click", loadForum);
+$("fmList").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-fm]"); if (!b) return; const id = b.dataset.id, a = b.dataset.fm;
+  if (a === "toggle") { if (fmOpen.has(id)) fmOpen.delete(id); else { fmOpen.add(id); await loadReplies(id); } drawForum(); }
+  else if (a === "reply") {
+    const inp = document.querySelector(`[data-rt="${CSS.escape(id)}"]`), text = (inp?.value || "").trim(); if (!text) return;
+    try { await addDoc(collection(db, "forumPosts", id, "replies"), { uid: auth.currentUser.uid, author: "المدرّسة", from: "teacher", text, createdAt: serverTimestamp() }); await loadReplies(id); drawForum(); } catch { alert("ماقدرناش نبعت الرد."); }
+  } else if (a === "delr") { if (confirm("حذف الرد؟")) { try { await deleteDoc(doc(db, "forumPosts", id, "replies", b.dataset.rid)); await loadReplies(id); drawForum(); } catch { alert("ماقدرناش نحذف."); } } }
+  else if (a === "delp") { if (confirm("حذف الموضوع بكل ردوده؟")) { try { for (const r of (FR[id] || (await loadReplies(id), FR[id]))) await deleteDoc(doc(db, "forumPosts", id, "replies", r.id)); await deleteDoc(doc(db, "forumPosts", id)); FP = FP.filter((x) => x.id !== id); drawForum(); } catch { alert("ماقدرناش نحذف."); } } }
+});
+
+/* ---------- teachers who registered ---------- */
+let T = [], TA = {};
+async function loadTeachers(){
+  try {
+    const [a, b] = await Promise.all([getDocs(collection(db, "teacherApplications")), getDocs(collection(db, "teachers"))]);
+    T = a.docs.map((d) => ({ id: d.id, ...d.data() })); TA = {}; b.docs.forEach((d) => { TA[d.id] = d.data().active === true; });
+  } catch {}
+  drawTeachers();
+}
+function filteredTeachers(){
+  const q = $("tcSearch").value.trim().toLowerCase();
+  return T.filter((t) => !q || [t.name, t.phone, t.email, t.workplace, t.subject].some((v) => String(v || "").toLowerCase().includes(q)))
+    .sort((x, y) => (y.createdAt?.toMillis?.() || 0) - (x.createdAt?.toMillis?.() || 0));
+}
+function drawTeachers(){
+  const active = T.filter((t) => TA[t.id]).length;
+  $("tcTotal").textContent = T.length; $("tcActive").textContent = active; $("tcPending").textContent = T.length - active;
+  const rows = filteredTeachers(); $("tcCount").textContent = rows.length + " مدرّس";
+  $("tcBody").innerHTML = rows.length ? rows.map((t) => `<tr><td><b>${esc(t.name)}</b></td><td>${esc(t.subject)}</td><td dir="ltr">${esc(String(t.phone || "").replace(/^\+2/, ""))}</td><td dir="ltr">${esc(t.email)}</td><td>${esc(t.workplace || "—")}</td><td>${fmt(t.createdAt)}</td><td>${TA[t.id] ? '<span class="chip gold">مفعّل ✓</span>' : '<span class="chip">بانتظار التفعيل</span>'}</td><td><div class="cdact"><button data-tact="copy" data-id="${esc(t.id)}">نسخ UID</button><button class="del" data-tact="del" data-id="${esc(t.id)}" style="margin:0">حذف</button></div></td></tr>`).join("")
+    : '<tr><td colspan="8" style="text-align:center;color:var(--muted-fg)">لسه مفيش مدرّسين سجّلوا.</td></tr>';
+}
+$("tcSearch").addEventListener("input", drawTeachers);
+$("tcRefresh").addEventListener("click", loadTeachers);
+$("tcExport").addEventListener("click", () => downloadCsv("teachers.csv", ["الاسم", "المادة", "الموبايل", "الإيميل", "جهة العمل", "الحالة", "UID"],
+  filteredTeachers().map((t) => [t.name, t.subject, String(t.phone || "").replace(/^\+2/, ""), t.email, t.workplace || "", TA[t.id] ? "مفعّل" : "بانتظار التفعيل", t.id])));
+$("tcBody").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-tact]"); if (!b) return; const id = b.dataset.id;
+  if (b.dataset.tact === "copy") { try { await navigator.clipboard.writeText(id); b.textContent = "تم ✓"; setTimeout(() => { b.textContent = "نسخ UID"; }, 1200); } catch { prompt("انسخي الـ UID:", id); } }
+  else if (confirm("حذف بيانات المدرّس دي؟ (مش بتحذف حسابه ولا بتلغي تفعيله)")) {
+    try { await deleteDoc(doc(db, "teacherApplications", id)); T = T.filter((x) => x.id !== id); drawTeachers(); } catch { alert("ماقدرناش نحذف."); }
+  }
+});
+
+/* ---------- bulk add lessons from links ---------- */
+$("bk_grade").innerHTML = opts(grades); $("bk_subject").innerHTML = opts(subjects); $("bk_grade").value = grades[5];
+$("bulkToggle").addEventListener("click", () => { const h = !$("bkForm").hidden; $("bkForm").hidden = h; $("liBox").hidden = h; });
+const ytId = (u) => { try { const x = new URL(u); return x.hostname === "youtu.be" ? x.pathname.slice(1) : (x.searchParams.get("v") || ""); } catch { return ""; } };
+const cleanUrl = (u) => { try { const x = new URL(u); if (/(^|\.)youtube\.com$|^youtu\.be$/.test(x.hostname)) { x.searchParams.delete("si"); x.searchParams.delete("feature"); } return x.toString(); } catch { return u; } };
+$("bkForm").addEventListener("submit", async (e) => {
+  e.preventDefault(); $("bk_err").hidden = true; $("bk_ok").hidden = true;
+  const grade = $("bk_grade").value, subject = $("bk_subject").value, month = Number($("bk_month").value) || 1, pub = $("bk_pub").checked;
+  const items = [];
+  $("bk_links").value.split(/\r?\n/).forEach((line) => {
+    const m = line.match(/https:\/\/\S+/); if (!m) return;
+    const title = line.slice(0, m.index).replace(/^\s*\d+\s*[.)\-–:]\s*/, "").replace(/[\s\-–|:]+$/, "").trim();
+    items.push({ url: cleanUrl(m[0].replace(/[)\],.؛،]+$/, "")), title });
+  });
+  if (!items.length) { $("bk_err").textContent = "ماحطّيتيش أي رابط يبدأ بـ https://"; $("bk_err").hidden = false; return; }
+  const have = new Set(L.map((l) => ytId(l.videoUrl)).filter(Boolean)), seen = new Set(), fresh = []; let dup = 0;
+  items.forEach((it) => { const id = ytId(it.url); if (id && (have.has(id) || seen.has(id))) { dup++; return; } if (id) seen.add(id); fresh.push(it); });
+  if (!fresh.length) { $("bk_err").textContent = `كل الروابط دي موجودة بالفعل (${dup}).`; $("bk_err").hidden = false; return; }
+  const same = L.filter((l) => l.grade === grade && l.subject === subject && Number(l.month) === month);
+  let n = same.length, ord = Math.max(0, ...L.filter((l) => l.grade === grade && l.subject === subject).map((l) => Number(l.order) || 0));
+  if (!confirm(`هتتضاف ${fresh.length} حصة لـ «${grade}» - ${subject} - الشهر ${{ 1: "الأول", 2: "الثاني", 3: "الثالث" }[month]}${dup ? ` (اتخطّى ${dup} مكرر)` : ""}. متابعة؟`)) return;
+  $("bk_btn").disabled = true;
+  try {
+    for (let i = 0; i < fresh.length; i += 200) {
+      const b = writeBatch(db);
+      fresh.slice(i, i + 200).forEach((it) => {
+        n++; ord++; const id = doc(collection(db, "lessons")).id;
+        b.set(doc(db, "lessons", id), { title: it.title || `حصة ${n}`, grade, subject, month, order: ord, description: "", published: pub, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+        b.set(doc(db, "lessonContent", id), { videoUrl: it.url, pdfUrl: "" });
+      });
+      await b.commit();
+    }
+    $("bk_links").value = ""; $("bk_ok").textContent = `تمت إضافة ${fresh.length} حصة ✓`; $("bk_ok").hidden = false; $("lFilter").value = grade; await loadAll();
+  } catch { $("bk_err").textContent = "ماقدرناش نحفظ الحصص. حدّثي الصفحة وتأكدي من الدروس اللي اتضافت قبل ما تعيدي."; $("bk_err").hidden = false; }
+  finally { $("bk_btn").disabled = false; }
+});
+
+/* ---------- import lessons from CSV ---------- */
+const normYt = (id) => String(id || "").replace(/[Il]/g, "i");   // capital I and lowercase l look the same, so they are treated as one letter
+function planImport(rows, lessons){
+  const exist = new Map(); lessons.forEach((l) => { const id = ytId(l.videoUrl); if (id) exist.set(normYt(id), l); });
+  const maxOrd = {}; lessons.forEach((l) => { const k = l.grade + "|" + l.subject; maxOrd[k] = Math.max(maxOrd[k] || 0, Number(l.order) || 0); });
+  const plan = { add: [], fix: [], same: 0, bad: 0 }, seen = new Set();
+  rows.forEach((r) => {
+    const [grade, subject, month, title, raw] = r.map((x) => String(x || "").trim());
+    if (grade === "الصف") return;                                           // header row
+    const url = cleanUrl(raw), id = ytId(url), mo = Number(month);
+    if (!grades.includes(grade) || !subjects.includes(subject) || ![1, 2, 3].includes(mo) || !title || id.length !== 11) { plan.bad++; return; }
+    const key = normYt(id); if (seen.has(key)) { plan.same++; return; } seen.add(key);
+    const ex = exist.get(key);
+    if (ex) { if (ytId(ex.videoUrl) !== id) plan.fix.push({ id: ex.id, url }); else plan.same++; return; }
+    const k = grade + "|" + subject; maxOrd[k] = (maxOrd[k] || 0) + 1;
+    plan.add.push({ grade, subject, month: mo, title, url, order: maxOrd[k] });
+  });
+  return plan;
+}
+$("liImport").addEventListener("click", async () => {
+  const f = $("liFile").files[0], msg = (t) => { $("liMsg").textContent = t; $("liMsg").hidden = false; };
+  if (!f) return msg("اختاري الملف الأول.");
+  let rows; try { rows = parseCsv(await f.text()); } catch { return msg("ماقدرناش نقرأ الملف."); }
+  const plan = planImport(rows, L);
+  if (!plan.add.length && !plan.fix.length) return msg(`مفيش جديد للاستيراد (موجود بالفعل: ${plan.same}، غير صالح: ${plan.bad}).`);
+  if (!confirm(`هتتضاف ${plan.add.length} حصة جديدة، وهيتصلّح رابط ${plan.fix.length} حصة موجودة، وهيتخطّى ${plan.same} موجودة بالفعل${plan.bad ? `، و${plan.bad} سطر غير صالح` : ""}. متابعة؟`)) return;
+  $("liImport").disabled = true; msg("جاري الاستيراد...");
+  const pub = $("li_pub").checked, ops = [];
+  plan.add.forEach((it) => ops.push((b) => {
+    const id = doc(collection(db, "lessons")).id;
+    b.set(doc(db, "lessons", id), { title: it.title, grade: it.grade, subject: it.subject, month: it.month, order: it.order, description: "", published: pub, createdAt: serverTimestamp(), updatedAt: serverTimestamp() });
+    b.set(doc(db, "lessonContent", id), { videoUrl: it.url, pdfUrl: "" });
+  }));
+  plan.fix.forEach((it) => ops.push((b) => b.set(doc(db, "lessonContent", it.id), { videoUrl: it.url }, { merge: true })));
+  try {
+    for (let i = 0; i < ops.length; i += 200) { const b = writeBatch(db); ops.slice(i, i + 200).forEach((o) => o(b)); await b.commit(); }
+    msg(`تم ✓ اتضافت ${plan.add.length} حصة واتصلّح ${plan.fix.length} رابط`); $("liFile").value = ""; await loadAll();
+  } catch { msg("حصل خطأ أثناء الاستيراد. حدّثي الصفحة وشوفي إيه اللي اتضاف قبل ما تعيدي. الحصص الموجودة بتتخطّى تلقائيًا."); }
+  finally { $("liImport").disabled = false; }
+});
+
+/* ---------- exams ---------- */
+$("fe_grade").innerHTML = opts(grades); $("fe_subject").innerHTML = opts(subjects);
+let editingExam = null;
+function drawExams(){
+  const g = $("eFilter").value, rows = E.filter((x) => !g || x.grade === g).sort((a, b) => grades.indexOf(a.grade) - grades.indexOf(b.grade) || tsMs(b.createdAt) - tsMs(a.createdAt));
+  $("eBody").innerHTML = rows.length ? rows.map((x) => {
+    const rs = R.filter((r) => r.examId === x.id), sc = rs.map(scoreOf).filter(Boolean), avg = sc.length ? Math.round(sc.reduce((a, y) => a + y.pct, 0) / sc.length) + "%" : "—";
+    return `<tr><td><b>${esc(x.title)}</b></td><td>${esc(x.grade)}</td><td>${esc(x.subject || "")}</td><td>${(x.questions || []).length}</td>
+      <td>${x.published === false ? '<span class="chip">مسودة</span>' : '<span class="chip gold">منشور</span>'}</td><td>${rs.length}</td><td>${avg}</td>
+      <td><button class="del" style="color:var(--primary)" data-edit="${esc(x.id)}">تعديل</button> <button class="del" data-del="${esc(x.id)}">حذف</button></td></tr>`;
+  }).join("") : '<tr><td colspan="8" style="text-align:center;color:var(--muted-fg)">لا توجد امتحانات بعد. اضغطي «امتحان جديد».</td></tr>';
+}
+function qBlock(q, ans){
+  const d = document.createElement("div"); d.className = "qbox"; d.dataset.q = "1";
+  const o = q?.options || [];
+  d.innerHTML = `<div class="row" style="justify-content:space-between;align-items:center"><b>سؤال <span class="qn"></span></b><button type="button" class="del" data-rmq>حذف السؤال</button></div>
+    <input class="q-text" placeholder="نص السؤال" maxlength="500" value="${esc(q?.q || "")}">
+    <div class="grid2">${[0, 1, 2, 3].map((i) => `<label class="fld">الاختيار ${i + 1}<input class="q-opt" maxlength="200" value="${esc(o[i] || "")}"></label>`).join("")}</div>
+    <label class="fld">الإجابة الصحيحة<select class="q-ans">${[0, 1, 2, 3].map((i) => `<option value="${i}">الاختيار ${i + 1}</option>`).join("")}</select></label>`;
+  d.querySelector(".q-ans").value = String(ans ?? 0);
+  return d;
+}
+function renumber(){ [...$("qList").children].forEach((c, i) => { c.querySelector(".qn").textContent = i + 1; }); }
+$("addQ").addEventListener("click", () => { $("qList").appendChild(qBlock()); renumber(); });
+$("qList").addEventListener("click", (e) => { if (e.target.closest("[data-rmq]")) { e.target.closest(".qbox").remove(); renumber(); } });
+function fillExamLessons(sel){
+  const g = $("fe_grade").value, sj = $("fe_subject").value, arr = L.filter((l) => l.grade === g && l.subject === sj).sort((a, b) => (Number(a.month) || 0) - (Number(b.month) || 0) || (Number(a.order) || 0) - (Number(b.order) || 0));
+  $("fe_lesson").innerHTML = '<option value="">— بدون ربط (يظهر في تبويب الامتحانات بس) —</option>' + arr.map((l) => `<option value="${esc(l.id)}">الشهر ${esc(l.month)} · ${esc(l.title)}</option>`).join("");
+  $("fe_lesson").value = arr.some((l) => l.id === sel) ? sel : "";
+}
+$("fe_grade").addEventListener("input", () => fillExamLessons()); $("fe_subject").addEventListener("input", () => fillExamLessons());
+function openExam(id){
+  editingExam = id || null; const x = id ? E.find((y) => y.id === id) : null; $("fe_err").hidden = true;
+  $("eTitleH").textContent = x ? "تعديل الامتحان" : "امتحان جديد";
+  $("fe_title").value = x?.title || ""; $("fe_grade").value = x?.grade || ($("eFilter").value || grades[6]); $("fe_subject").value = x?.subject || subjects[0]; fillExamLessons(x?.lessonId);
+  $("fe_pub").checked = x ? x.published !== false : true; $("qList").innerHTML = "";
+  const qs = x?.questions || [], ks = K[id] || [];
+  (qs.length ? qs : [null]).forEach((q, i) => $("qList").appendChild(qBlock(q, ks[i])));
+  renumber(); $("mExam").classList.add("open");
+}
+$("newExam").addEventListener("click", () => openExam());
+$("eBody").addEventListener("click", async (e) => {
+  const ed = e.target.closest("[data-edit]"), de = e.target.closest("[data-del]");
+  if (ed) openExam(ed.dataset.edit);
+  if (de && confirm("حذف الامتحان ده؟ (نتايج الطلاب هتفضل محفوظة بس ما هتتحسبش)")) {
+    try { const b = writeBatch(db); b.delete(doc(db, "exams", de.dataset.del)); b.delete(doc(db, "examKeys", de.dataset.del)); await b.commit(); await loadAll(); } catch { alert("ماقدرناش نحذف الامتحان."); }
+  }
+});
+$("fe_save").addEventListener("click", async () => {
+  const err = (t) => { $("fe_err").textContent = t; $("fe_err").hidden = false; };
+  $("fe_err").hidden = true;
+  const title = $("fe_title").value.trim(); if (title.length < 2) return err("اكتبي عنوان الامتحان.");
+  const blocks = [...$("qList").children]; if (!blocks.length) return err("أضيفي سؤال واحد على الأقل.");
+  const questions = [], answers = [];
+  for (let i = 0; i < blocks.length; i++) {
+    const b = blocks[i], q = b.querySelector(".q-text").value.trim(), o = [...b.querySelectorAll(".q-opt")].map((x) => x.value.trim()), a = Number(b.querySelector(".q-ans").value);
+    if (!q) return err(`اكتبي نص السؤال ${i + 1}.`);
+    if (!o[0] || !o[1]) return err(`السؤال ${i + 1} محتاج اختيارين على الأقل.`);
+    let last = o.length; while (last > 0 && !o[last - 1]) last--;
+    const trimmed = o.slice(0, last); if (trimmed.some((x) => !x)) return err(`السؤال ${i + 1}: ما تسيبيش اختيار فاضي بين الاختيارات.`);
+    if (a >= trimmed.length) return err(`السؤال ${i + 1}: الإجابة الصحيحة لازم تكون اختيار مكتوب.`);
+    questions.push({ q, options: trimmed }); answers.push(a);
+  }
+  const id = editingExam || doc(collection(db, "exams")).id;
+  const data = { title, grade: $("fe_grade").value, subject: $("fe_subject").value, lessonId: $("fe_lesson").value || "", published: $("fe_pub").checked, questions, updatedAt: serverTimestamp() };
+  if (!editingExam) data.createdAt = serverTimestamp();
+  $("fe_save").disabled = true;
+  try {
+    const b = writeBatch(db); b.set(doc(db, "exams", id), data, { merge: true }); b.set(doc(db, "examKeys", id), { answers }); await b.commit();
+    $("mExam").classList.remove("open"); await loadAll();
+  } catch { err("ماقدرناش نحفظ الامتحان."); }
+  finally { $("fe_save").disabled = false; }
+});
+
+/* ---------- announcements + inbox (live) ---------- */
+function drawMsgs(el, arr){
+  el.innerHTML = arr.length ? arr.map((m) => `<div class="bub ${m.from === "teacher" ? "me" : "other"}">${esc(m.text || "")}<small>${fmt(m.createdAt)}</small></div>`).join("") : '<div class="empty">لا توجد رسائل.</div>';
+  el.scrollTop = el.scrollHeight;
+}
+let convUnsub = null, selectedChat = null, chatsCache = [];
+function start(){
+  loadAll();
+  unsubs.push(onSnapshot(query(collection(db, "announcements"), orderBy("createdAt", "desc"), limit(100)), (snap) => {
+    const arr = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    $("tAnnList").innerHTML = arr.length ? arr.map((a) => `<article class="ann"><h3>${esc(a.title)}</h3><p>${esc(a.body)}</p><div class="meta"><span class="chip">${a.grade === "all" ? "لكل الطلاب" : esc(a.grade)}</span><span>${fmt(a.createdAt)}</span><button class="del" data-delann="${esc(a.id)}">حذف</button></div></article>`).join("") : '<div class="empty">لسه ما نشرتيش أي إعلان.</div>';
+  }, () => {}));
+  unsubs.push(onSnapshot(query(collection(db, "chats"), orderBy("lastAt", "desc"), limit(200)), (snap) => {
+    chatsCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    const n = chatsCache.filter((c) => c.unreadForTeacher).length; $("fabDot").hidden = !n; $("fabDot").textContent = n;
+    drawInbox(); if (selectedChat) markRead(selectedChat);
+  }, () => {}));
+}
+function drawInbox(){
+  $("chatList").innerHTML = chatsCache.length ? chatsCache.map((c) => `<button class="crow${c.id === selectedChat ? " on" : ""}" data-chat="${esc(c.id)}"><b><span>${esc(c.studentName || "طالب")}</span>${c.unreadForTeacher ? '<i class="dot"></i>' : ""}</b><span class="pv">${esc(c.grade || "")} · ${esc(c.lastMessage || "")}</span></button>`).join("") : '<div class="empty" style="border:0">لا توجد رسائل بعد.</div>';
+}
+function markRead(uid){ const c = chatsCache.find((x) => x.id === uid); if (c && c.unreadForTeacher) updateDoc(doc(db, "chats", uid), { unreadForTeacher: false }).catch(() => {}); }
+function openChat(uid){
+  convUnsub && convUnsub(); selectedChat = uid; $("chatList").hidden = true; $("convo").hidden = false; $("cpBack").hidden = false; $("sinfo").textContent = "...";
+  $("cpTitle").textContent = (chatsCache.find((x) => x.id === uid) || {}).studentName || "محادثة";
+  const s = S.find((x) => x.id === uid);
+  const showInfo = (d) => { $("sinfo").innerHTML = `<b>${esc(d.name || "طالب")}</b> — ${esc(d.grade || "")}<br>📱 <span dir="ltr">${esc(d.phone || "")}</span> · ولي الأمر: <span dir="ltr">${esc(d.parentPhone || "—")}</span><br>${esc(d.governorate || "")} - ${esc(d.center || "")}`; };
+  if (s) showInfo(s); else getDoc(doc(db, "students", uid)).then((x) => { if (selectedChat === uid && x.exists()) showInfo(x.data()); }).catch(() => {});
+  convUnsub = onSnapshot(query(collection(db, "chats", uid, "messages"), orderBy("createdAt", "desc"), limit(100)), (snap) => { drawMsgs($("tmsgs"), snap.docs.map((d) => d.data()).reverse()); markRead(uid); }, () => {});
+  unsubs.push(convUnsub); drawInbox();
+}
+$("chatList").addEventListener("click", (e) => { const b = e.target.closest("[data-chat]"); if (b) openChat(b.dataset.chat); });
+async function sendReply(){
+  const text = $("replyText").value.trim(); if (!text || !selectedChat) return;
+  if (!navigator.onLine) { alert("مفيش اتصال بالنت. ردك لسه مكتوب، ابعتيه لما النت يرجع."); return; }
+  $("replyBtn").disabled = true;
+  try {
+    const b = writeBatch(db);
+    b.update(doc(db, "chats", selectedChat), { lastMessage: text.slice(0, 200), lastAt: serverTimestamp(), unreadForStudent: true, unreadForTeacher: false });
+    b.set(doc(collection(db, "chats", selectedChat, "messages")), { text, from: "teacher", createdAt: serverTimestamp() });
+    await b.commit(); $("replyText").value = "";
+  } catch { alert("ماقدرناش نبعت الرد."); }
+  finally { $("replyBtn").disabled = false; }
+}
+function showChatList(){
+  convUnsub && convUnsub(); convUnsub = null; selectedChat = null;
+  $("convo").hidden = true; $("chatList").hidden = false; $("cpBack").hidden = true; $("cpTitle").textContent = "💬 رسائل الطلاب"; drawInbox();
+}
+function setChat(open){
+  $("chatPop").hidden = !open; $("chatFab").setAttribute("aria-expanded", String(open)); $("fabIcon").textContent = open ? "✕" : "💬";
+  if (open) showChatList(); else { convUnsub && convUnsub(); convUnsub = null; selectedChat = null; }
+}
+$("chatFab").addEventListener("click", () => setChat($("chatPop").hidden));
+$("chatClose").addEventListener("click", () => setChat(false));
+$("cpBack").addEventListener("click", showChatList);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("chatPop").hidden) setChat(false); });
+$("replyForm").addEventListener("submit", (e) => { e.preventDefault(); sendReply(); });
+$("replyText").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendReply(); } });
+$("annForm").addEventListener("submit", async (e) => {
+  e.preventDefault(); $("aErr").hidden = true; $("aOk").hidden = true;
+  const title = $("aTitle").value.trim(), body = $("aBody").value.trim();
+  if (title.length < 2 || body.length < 2) { $("aErr").textContent = "اكتبي عنوان ونص الإعلان."; $("aErr").hidden = false; return; }
+  $("aBtn").disabled = true;
+  try { await addDoc(collection(db, "announcements"), { title, body, grade: $("aGrade").value, createdAt: serverTimestamp() }); $("aTitle").value = ""; $("aBody").value = ""; $("aOk").hidden = false; setTimeout(() => { $("aOk").hidden = true; }, 3000); }
+  catch { $("aErr").textContent = "ماقدرناش ننشر الإعلان."; $("aErr").hidden = false; }
+  finally { $("aBtn").disabled = false; }
+});
+$("tAnnList").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-delann]"); if (!b) return;
+  if (confirm("حذف الإعلان ده؟")) { try { await deleteDoc(doc(db, "announcements", b.dataset.delann)); } catch { alert("ماقدرناش نحذف الإعلان."); } }
+});
+</script>
+</body>
+</html>

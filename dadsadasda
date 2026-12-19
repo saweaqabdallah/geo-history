@@ -1,0 +1,196 @@
+warning: in the working copy of 'Public/landing.html', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git a/Public/landing.html b/Public/landing.html[m
+[1mindex 907d181..fd5e77a 100644[m
+[1m--- a/Public/landing.html[m
+[1m+++ b/Public/landing.html[m
+[36m@@ -48,7 +48,7 @@[m [ma{color:inherit;text-decoration:none}[m
+ .fl{display:inline-block;animation:flo 6s ease-in-out infinite}[m
+ @keyframes flo{50%{transform:translateY(-14px)}}[m
+ .h1w{display:inline-block;transform-style:preserve-3d;will-change:transform;cursor:default;touch-action:manipulation}[m
+[31m-.h1::before{content:attr(data-t);position:absolute;inset:0;pointer-events:none;color:transparent;[m
+[32m+[m[32m.h1::before{content:attr(data-t);position:absolute;inset:0;pointer-events:none;color:transparent;will-change:transform; /* الإضاءة المتحركة طبقة مستقلة: ما تعيدش رسم ظلال العنوان الكبيرة كل فريم */[m
+ background:radial-gradient(circle 38% at var(--lx,50%) var(--ly,30%),rgba(255,255,255,.95),rgba(185,206,219,.0) 70%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}[m
+ .h1w.hov .h1{text-shadow:0 1px 0 #b7cbda,0 2px 0 #96b0c4,0 3px 0 #7595ad,0 4px 0 #587a94,0 5px 0 #3d5f79,0 6px 0 #26435c,0 7px 0 #1c3249,0 16px 28px rgba(0,0,0,.55),0 0 56px rgba(211,181,138,.5)}[m
+ .h1{transition:text-shadow .3s}[m
+[36m@@ -59,32 +59,31 @@[m [mtext-shadow:0 1px 0 #9fb7c8,0 2px 0 #7f9bb0,0 3px 0 #5f7e96,0 4px 0 #46647c,0 5p[m
+ .lead{font-size:clamp(1.05rem,2.4vw,1.5rem);max-width:34rem;margin:1.8rem auto 2.2rem;color:var(--ice)}[m
+ .hint{position:absolute;bottom:1.5rem;inset-inline:0;z-index:2;text-align:center;font-size:.85rem;color:var(--ice);opacity:.85}[m
+ .hint i{display:block;width:1px;height:34px;margin:.5rem auto 0;background:linear-gradient(var(--ice),transparent)}[m
+[31m-.rise{animation:rise 1s .2s backwards}[m
+[31m-.rise.d2{animation-delay:.6s}.rise.d3{animation-delay:1s}[m
+[31m-@keyframes rise{from{opacity:0;transform:translateY(18px)}}[m
+ /* --- تفاعلات الشاشة الأولى --- */[m
+ .spot{position:absolute;left:-150px;top:-150px;width:300px;height:300px;z-index:1;pointer-events:none;border-radius:50%;background:radial-gradient(circle closest-side,rgba(185,206,219,.16),rgba(185,206,219,.05) 55%,transparent 100%);will-change:transform;transform:translate3d(50vw,40vh,0)}[m
+ .void::after{content:"";position:absolute;z-index:0;left:-25%;right:-25%;bottom:-46vh;height:62vh;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(96,170,240,.5),rgba(30,90,150,.22) 55%,transparent 75%);animation:glow 5s ease-in-out infinite alternate}[m
+ @keyframes glow{from{opacity:.65}to{opacity:1}}[m
+[31m-.tin{display:inline-block;animation:tin 1.4s cubic-bezier(.2,.8,.2,1) backwards}[m
+[32m+[m[32m.tin{display:inline-block}[m
+[32m+[m[32m/* دخول الفراغ التلقائي: JS بيضيف .arm (جاهز) وبعدها .go مرة واحدة لما مرحلة الفراغ تدخل الشاشة. مفيش ربط بالسكرول ومبيتعادش لو رجعت لفوق */[m
+[32m+[m[32m.void.arm:not(.go) .tin,.void.arm:not(.go) .lead .w,.void.arm:not(.go) .orb-pop{opacity:0}[m
+[32m+[m[32m.void.go .tin{animation:tin 1.4s cubic-bezier(.2,.8,.2,1) backwards}[m
+ @keyframes tin{from{opacity:0;transform:translateY(26px) scale(.93);filter:blur(12px)}}[m
+[31m-.lite .tin{animation-name:tinl;animation-duration:.9s}[m
+[32m+[m[32m.lite .void.go .tin{animation-name:tinl;animation-duration:.9s}[m
+ @keyframes tinl{from{opacity:0;transform:translateY(20px)}}[m
+[31m-.lead .w{display:inline-block;transition:transform .4s cubic-bezier(.22,1,.36,1),color .3s,text-shadow .3s;animation:rise .8s calc(.7s + var(--i,0)*.08s) backwards}[m
+[32m+[m[32m@keyframes rise{from{opacity:0;transform:translateY(18px)}}[m
+[32m+[m[32m.lead .w{display:inline-block;transition:transform .4s cubic-bezier(.22,1,.36,1),color .3s,text-shadow .3s}[m
+[32m+[m[32m.void.go .lead .w{animation:rise .8s calc(.75s + var(--i,0)*.08s) backwards}[m
+ .lead .w:hover{transform:translateY(-4px);color:var(--sand);text-shadow:0 6px 18px rgba(211,181,138,.45)}[m
+[31m-.mag{display:inline-block}[m
+[31m-#start{position:relative}[m
+[31m-#start::before{content:"";position:absolute;inset:-5px;border-radius:999px;border:1px solid rgba(211,181,138,.6);pointer-events:none;animation:ring 2.8s ease-out infinite}[m
+[31m-@keyframes ring{0%{transform:scale(.96);opacity:.9}70%,100%{transform:scale(1.2,1.5);opacity:0}}[m
+ .ar{display:inline-block;transition:transform .4s cubic-bezier(.22,1,.36,1)}.btn:hover .ar{transform:translateX(-7px)}[m
+ .hint i{transform-origin:top;animation:drip 2.2s ease-in-out infinite}[m
+ @keyframes drip{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}[m
+ .orbs{position:absolute;inset:0;z-index:3;pointer-events:none}[m
+ .orb{position:absolute;margin-top:-1.4rem;pointer-events:auto;background:none;border:0;color:inherit;font:inherit;cursor:pointer;will-change:transform;text-align:start}[m
+ .orb:hover,.orb.open,.orb:focus-visible{z-index:5}[m
+[31m-.orb-pop{display:block;transition:transform .45s cubic-bezier(.22,1,.36,1);animation:pop .8s calc(1.3s + var(--i,0)*.13s) backwards cubic-bezier(.2,1.4,.4,1)}[m
+[31m-.orb:hover .orb-pop,.orb:focus-visible .orb-pop,.orb.open .orb-pop{transform:scale(1.08)}[m
+[32m+[m[32m.orb-pop{display:block;transition:transform .45s cubic-bezier(.22,1,.36,1)}[m
+[32m+[m[32m.void.go .orb-pop{animation:pop .85s calc(1.25s + var(--i,0)*.17s) backwards cubic-bezier(.2,1.4,.4,1)}[m
+ @keyframes pop{from{opacity:0;transform:scale(.3)}}[m
+[32m+[m[32m.orb:hover .orb-pop,.orb:focus-visible .orb-pop,.orb.open .orb-pop{transform:scale(1.08)}[m
+ .orb-in{display:flex;align-items:center;gap:.55rem;padding:.55rem 1.1rem .55rem 1.2rem;border-radius:999px;font-size:.95rem;font-weight:500;color:var(--white);white-space:nowrap;transition:border-color .3s,box-shadow .3s;animation:orbfloat var(--d,5.5s) ease-in-out var(--dl,0s) infinite alternate}[m
+ .orb-in svg{width:1.25rem;height:1.25rem;flex:none;fill:none;stroke:var(--sand);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}[m
+ .orb:hover .orb-in,.orb:focus-visible .orb-in,.orb.open .orb-in{border-color:rgba(211,181,138,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 28px rgba(211,181,138,.5)}[m
+[36m@@ -156,35 +155,40 @@[m [mopacity:0;visibility:hidden;transform:translate(-50%,8px);transition:opacity .35[m
+ .links a{opacity:.8;padding:.4rem .6rem}.links a:hover{opacity:1;color:var(--sand)}[m
+ .copy{font-size:.8rem;opacity:.55;margin-top:1.5rem}[m
+ @media(max-width:820px){.track{height:380vh}.uw-track{height:320vh}}[m
+[31m-#lands{--zw:180vh;height:calc(900vh + var(--zw))} /* + مسار إضافي: نثبت على آخر مشهد جليد ونقرّب فيه */[m
+[31m-@media(max-width:820px){#lands{height:calc(500vh + var(--zw))}}[m
+[32m+[m[32m/* الهيرو برّه الشاشة (أو بعد ما خلص): نوقف أنيميشنات اللف اللانهائية بدل ما تفضل تشتغل على عناصر مخفية */[m
+[32m+[m[32m.void.off,.void.off *,.void.off::after{animation-play-state:paused!important}[m
+[32m+[m[32m#lands{--zw:180vh;--hold:45vh;height:calc(900vh + var(--zw) + var(--hold))} /* + مسار إضافي: نثبت على آخر مشهد جليد ونقرّب فيه */[m
+[32m+[m[32m@media(max-width:820px){#lands{--hold:35vh;height:calc(500vh + var(--zw) + var(--hold))}}[m
+ /* خفيف / تقليل الحركة */[m
+[31m-.lite .rise{animation:none}[m
+[31m-.lite .rise{opacity:1;transform:none}[m
+[31m-@media(prefers-reduced-motion:reduce){.void::after,.tin,.lead .w,#start::before,.hint i,.orb-pop,.orb-in{animation:none}.fl{animation:none}.rise{animation:none;opacity:1;transform:none}.btn,.phrase,.uw,.still,.ostill{transition:none}}[m
+[32m+[m[32m/* بوّابات المشاهد: تجميد السكرول لحظات (~٠٫٦ث) بعد إيقاف حركة سريعة جدًا عند بداية مشهد. gutter ثابت عشان ما يحصلش قفزة تخطيط لما شريط التمرير يختفي */[m
+[32m+[m[32mhtml{scrollbar-gutter:stable}[m
+[32m+[m[32m/* لا نغيّر overflow على html أثناء بوابات السرعة؛ ده كان بيكسر إعادة رسم المشاهد الـsticky */[m
+[32m+[m[32m@media(prefers-reduced-motion:reduce){.void::after,.void.go .tin,.lite .void.go .tin,.void.go .lead .w,.hint i,.void.go .orb-pop,.orb-in{animation:none}.fl{animation:none}.btn,.phrase,.uw,.still,.ostill{transition:none}.void.arm:not(.go) .tin,.void.arm:not(.go) .lead .w,.void.arm:not(.go) .orb-pop{opacity:1}#lands{--hold:0vh}}[m
+ /* ===== المرحلة ٢: الرحلة التاريخية (فيديو يتحكم فيه السكرول) ===== */[m
+ /* --ov: الجزء اللي بيتداخل مع آخر مسار المحيط (الغطاء الكحلي يبلع المحيط)، --rv: "فجر" الكشف عن أول لقطة، --vd: مسار الفيديو نفسه، --ex: تثبيت آخر إطار ثم خروج ناعم للفوتر. لازم تساوي HA/HR/HX في الـJS */[m
+[31m-#hist{--ov:85vh;--rv:70vh;--vd:640vh;--ex:90vh;position:relative;z-index:3;margin-top:calc(-100vh - var(--ov));height:calc(100vh + var(--ov) + var(--rv) + var(--vd) + var(--ex))}[m
+[31m-@media(max-width:820px){#hist{--vd:360vh}}[m
+[32m+[m[32m#hist{--ov:85vh;--delay:170vh;--rv:70vh;--vd:906vh;--ex:90vh;position:relative;z-index:3;margin-top:calc(-100vh - var(--ov));height:calc(100vh + var(--ov) + var(--delay) + var(--rv) + var(--vd) + var(--ex))}[m
+[32m+[m[32m@media(max-width:820px){#hist{--vd:509vh}}[m
+ #hstage{visibility:hidden;opacity:1;pointer-events:none}[m
+[31m-#hvideo,.hstill{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--navy);display:block}[m
+[31m-@media(min-aspect-ratio:17/10) and (max-aspect-ratio:186/100){#hvideo,.hstill{object-fit:cover}}[m
+[32m+[m[32m#hist video,.hstill{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--navy);display:block}[m
+[32m+[m[32m@media(min-aspect-ratio:17/10) and (max-aspect-ratio:186/100){#hist video,.hstill{object-fit:cover}}[m
+ .hstills{position:absolute;inset:0;display:none}[m
+ .hstill{opacity:0;transition:opacity .35s}.hstill:first-child{opacity:1}[m
+[31m-#hstage.stl #hvideo{display:none}#hstage.stl .hstills{display:block}[m
+[31m-@media(max-aspect-ratio:1/1){#hvideo,.hstill{object-position:50% 38%}}[m
+[32m+[m[32m#hstage.stl video{display:none}#hstage.stl .hstills,#hstage.sf .hstills{display:block}[m
+[32m+[m[32m/* المقاطع الجديدة (الثورة الصناعية / العصر الحديث) فوق الفيديو الأصلي، بتظهر بالتدريج (dissolve) من الـJS. .sf = صور ثابتة احتياطية لو مقطع فشل تحميله */[m
+[32m+[m[32m#hvideo2,#hvideo3{opacity:0;visibility:hidden}[m
+[32m+[m[32m@media(max-aspect-ratio:1/1){#hist video,.hstill{object-position:50% 38%}}[m
+ #hstage::after{background:linear-gradient(rgba(7,20,38,.4),transparent 26%,transparent 72%,rgba(7,20,38,.45))}[m
+ .h-fade{position:absolute;inset:0;z-index:5;background:var(--navy);pointer-events:none;will-change:opacity}[m
+ .h-title{position:absolute;z-index:6;inset:0;display:grid;place-content:center;text-align:center;padding:1rem;opacity:0;pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.55);will-change:opacity,transform}[m
+ .h-title h2{font-family:var(--display);font-size:clamp(2rem,6vw,4rem);line-height:1.3}[m
+ .h-title p{color:var(--sand);font-size:clamp(1rem,2.2vw,1.25rem)}[m
+[31m-#hstage.buf .load{opacity:.9}[m
+[32m+[m[32m#hstage.buf .load,#hstage.buf2 .load{opacity:.9}[m
+ .tl{position:absolute;z-index:6;inset-block:17% 15%;inset-inline-start:clamp(.9rem,3.2vw,2.6rem);width:12rem;opacity:0;visibility:hidden;pointer-events:none;will-change:opacity}[m
+ .tl::before{content:"";position:absolute;inset:-2.5rem -1.5rem;z-index:-1;background:radial-gradient(ellipse closest-side at 50% 50%,rgba(7,20,38,.72),rgba(7,20,38,.42) 55%,rgba(7,20,38,0))}[m
+ .tl-bar,.tl-fill{position:absolute;inset-block:0;inset-inline-start:5px;width:2px;border-radius:2px}[m
+ .tl-bar{background:rgba(244,246,248,.25)}[m
+ .tl-fill{background:linear-gradient(var(--bronze),var(--sand));transform-origin:top;transform:scaleY(0);will-change:transform}[m
+[31m-.tl ol{list-style:none;position:relative;height:100%;display:grid;grid-template-rows:repeat(6,1fr)}[m
+[32m+[m[32m.tl ol{list-style:none;position:relative;height:100%;display:grid;grid-template-rows:repeat(8,1fr)}[m
+ .tl li{position:relative;color:var(--white);opacity:.62;transition:opacity .5s,color .5s}[m
+ .tl li::before{content:"";position:absolute;top:-6px;inset-inline-start:0;width:12px;height:12px;border-radius:50%;background:var(--navy);border:2px solid rgba(244,246,248,.7);transition:background .4s,border-color .4s,box-shadow .4s}[m
+ .tl .tt{position:absolute;top:-.75em;inset-inline-start:1.7rem;white-space:nowrap;font-size:.95rem;font-weight:500;line-height:1.5;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 12px rgba(0,0,0,.6)}[m
+[36m@@ -193,52 +197,16 @@[m [mopacity:0;visibility:hidden;transform:translate(-50%,8px);transition:opacity .35[m
+ .tl li.on::before{background:var(--sand);border-color:var(--sand);box-shadow:0 0 0 5px rgba(211,181,138,.22),0 0 14px rgba(211,181,138,.6)}[m
+ @media(max-width:820px){.tl{width:auto;inset-block:24% 22%}.tl li:not(.on) .tt{opacity:0}.tl .tt{font-size:.82rem}}[m
+ @media(prefers-reduced-motion:reduce){.hstill,.tl li,.tl li::before{transition:none}}[m
+[31m-/* ===== المرحلة ٣: من المشرق إلى مغرب الشمس (سكرول فقط — CSS + SVG بلا مكتبات) ===== */[m
+[31m-#sunset{--sd:700vh;position:relative;height:calc(100vh + var(--sd))}[m
+[31m-@media(max-width:820px){#sunset{--sd:500vh}}[m
+[31m-#sstage{background:#071426}#sstage::after{content:none}[m
+[31m-#sstage .sk{position:absolute;inset:0;opacity:0;will-change:opacity}.s-stars,.s-shade,.s-scrim,.s-hot,.s-halo{will-change:opacity}#sstage .sk0{opacity:1}[m
+[31m-.sk0{background:linear-gradient(#071426 0%,#0b2240 34%,#173f63 54%,#5d5f73 66%,#c88b5e 74%,#f2b878 82%,#f2b878 100%)}[m
+[31m-.sk1{background:linear-gradient(#1d5a86 0%,#3f87b0 34%,#86b9cc 56%,#e9d095 70%,#f6dca0 100%)}[m
+[31m-.sk2{background:linear-gradient(#27639a 0%,#4f94bd 30%,#c9c390 58%,#f0c46a 72%,#ecb55a 100%)}[m
+[31m-.sk3{background:linear-gradient(#304a7d 0%,#775d86 30%,#d98d57 58%,#f6a63e 72%,#e0832c 100%)}[m
+[31m-.sk4{background:linear-gradient(#0d1d3b 0%,#2b2c5c 28%,#7a3b5a 50%,#d0613b 68%,#f08a3a 74%,#6a2e2a 100%)}[m
+[31m-.sk5{background:linear-gradient(#071426,#0a1b34 60%,#071426)}[m
+[31m-.s-stars{position:absolute;inset:0 0 40%;opacity:.9;background:[m
+[31m- radial-gradient(1.5px 1.5px at 8% 14%,#fff,transparent),radial-gradient(1px 1px at 17% 32%,#fff,transparent),radial-gradient(1.5px 1.5px at 26% 9%,#fff,transparent),radial-gradient(1px 1px at 34% 24%,#fff,transparent),[m
+[31m- radial-gradient(1.5px 1.5px at 43% 15%,#fff,transparent),radial-gradient(1px 1px at 52% 6%,#fff,transparent),radial-gradient(1.5px 1.5px at 61% 28%,#fff,transparent),radial-gradient(1px 1px at 69% 12%,#fff,transparent),[m
+[31m- radial-gradient(1.5px 1.5px at 77% 22%,#fff,transparent),radial-gradient(1px 1px at 85% 8%,#fff,transparent),radial-gradient(1.5px 1.5px at 92% 30%,#fff,transparent),radial-gradient(1px 1px at 13% 46%,#fff,transparent),[m
+[31m- radial-gradient(1px 1px at 48% 40%,#fff,transparent),radial-gradient(1px 1px at 73% 44%,#fff,transparent)}[m
+[31m-.s-sun,.s-rim{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}[m
+[31m-.s-sun i,.s-rim i{position:absolute;border-radius:50%;display:block}[m
+[31m-.s-halo{width:70vmin;height:70vmin;left:-35vmin;top:-35vmin;background:radial-gradient(circle,rgba(255,226,160,.7),rgba(255,190,100,.34) 24%,rgba(255,160,70,.12) 46%,transparent 66%)}[m
+[31m-.s-disc,.s-hot{width:19vmin;height:19vmin;left:-9.5vmin;top:-9.5vmin}[m
+[31m-.s-disc{background:radial-gradient(circle,#fffbe8,#fff1bd 55%,#ffd983)}[m
+[31m-.s-hot{background:radial-gradient(circle,#ffe6b0,#ff9a3c 62%,#e8581f);opacity:0}[m
+[31m-.s-rim i{width:80vmin;height:80vmin;left:-40vmin;top:-40vmin;background:radial-gradient(circle,rgba(255,170,80,.4),rgba(255,150,60,.16) 35%,transparent 62%)}[m
+[31m-.s-rim{opacity:0}[m
+[31m-.land{position:absolute;left:-6%;width:112%;bottom:0;display:block;will-change:transform}[m
+[31m-#sfar{height:40vh;color:#35607f}#smid{bottom:9vh;height:min(36vh,calc(112vw*.1806));overflow:visible;color:#1f4260}#snear{height:26vh;color:#0b1f33}[m
+[31m-@media(max-width:820px){#smid{width:260%;left:-80%;height:auto}.s-rim{display:none}}[m
+[31m-.s-shade{position:absolute;inset:auto 0 0;height:46vh;pointer-events:none;opacity:0;background:linear-gradient(rgba(7,20,38,0),rgba(7,20,38,.9))}[m
+[31m-.s-scrim{position:absolute;inset:18vh 0 14vh;pointer-events:none;background:radial-gradient(ellipse 70% 34% at 50% 48%,rgba(7,20,38,.5),rgba(7,20,38,0) 72%)}[m
+[31m-.s-tx,.s-fin{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:10vh 1rem 0;pointer-events:none}[m
+[31m-.s-fin{padding:0 1rem 6vh}.s-tx.low{padding:30vh 1rem 6vh}[m
+[31m-.s-tx>*,.s-title,.s-fin>div>*{font-family:var(--display);color:var(--white);text-shadow:0 2px 16px rgba(7,20,38,.7),0 0 3px rgba(7,20,38,.55)}[m
+[31m-.s-tx>*,.s-title,.s-fin>div{opacity:0}[m
+[31m-.s-title{position:absolute;inset:0;display:grid;place-items:center;padding:0 1rem 6vh;font-size:clamp(2.2rem,6.2vw,5rem);font-weight:700;line-height:1.7;will-change:opacity,transform}[m
+[31m-.s-title span{display:block;max-width:14em}[m
+[31m-.s-tx p,.s-and{font-weight:500;font-size:clamp(1.4rem,3.3vw,2.45rem);line-height:2.05;max-width:min(88vw,36rem);will-change:opacity,transform}[m
+[31m-.s-fin>div{display:grid;gap:1rem;justify-items:center}[m
+[31m-.s-brand{font-weight:700;line-height:1.5}.s-brand .b{display:block;font-size:clamp(2.6rem,8vw,5.4rem);color:var(--sand)}[m
+[31m-.s-brand .dash{display:block;width:3.2rem;height:2px;margin:.6rem auto;background:var(--bronze);font-size:0;color:transparent}[m
+[31m-.s-brand .t{display:block;font-size:clamp(1.2rem,2.7vw,1.9rem);font-weight:500;max-width:min(88vw,30rem);margin-inline:auto}[m
+[31m-.s-fin .btn{opacity:1;text-shadow:none}[m
+[31m-.s-fin{pointer-events:none}[m
+[31m-@media(prefers-reduced-motion:reduce){.land{will-change:auto}}[m
+[32m+[m[32m/* ===== فيديو المنصة: يحل محل مشهد الغروب (مسار مثبّت؛ الفيديو يتحكم فيه السكرول بالكامل، بلا تشغيل تلقائي) ===== */[m
+[32m+[m[32m#platform{--pd:500vh;position:relative;height:calc(100vh + var(--pd));isolation:isolate;contain:paint} /* --pd = مسار التثبيت (دخول + تقدّم الفيديو + ثبات + خروج)؛ isolation/contain: مفيش حاجة من المشهد تطلع فوق اللي بعده */[m
+[32m+[m[32m@media(max-width:820px){#platform{--pd:420vh}}[m
+[32m+[m[32m#pstage{background:var(--navy);z-index:0;visibility:hidden}#pstage::after{content:none} /* بيتظهر بالـJS بس وقت ما يكون في الشاشة فعلًا */[m
+[32m+[m[32m#pvideo{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;background:var(--navy);opacity:0;will-change:opacity} /* contain: النسبة الأصلية ١٦:٩ محفوظة، بلا مط ولا قص */[m
+[32m+[m[32m@media(min-aspect-ratio:174/100) and (max-aspect-ratio:182/100){#pvideo{object-fit:cover}} /* الشاشات القريبة جدًا من ١٦:٩ بس: قص ≤٢٫٤٪ من الحواف بدل شريط كحلي رفيع (نفس أسلوب باقي المشاهد). لإلغائه احذف السطر ده */[m
+ /* ===== هيرو الخريطة المخفية: كشّاف + كشف تلقائي (CSS + صورتين WebP، بلا مكتبات) ===== */[m
+[31m-.cine{--cx:78vh;position:relative;height:calc(100svh + var(--cx));background:#071426}[m
+[31m-@media(max-width:820px){.cine{--cx:58vh}}[m
+[32m+[m[32m.cine{--cx:190vh;position:relative;height:calc(100svh + var(--cx));background:#071426} /* --cx = مسار الكشف المثبّت (~١٢٠vh) + مسار الخروج للفراغ (~٧٠vh)، النسبة ثابتة في الـJS (CN_RF) */[m
+[32m+[m[32m@media(max-width:820px){.cine{--cx:160vh}}[m
+[32m+[m[32m.cine:not(.cj){--cx:70vh} /* تقليل الحركة: مفيش كشّاف، خريطة مضاءة + خروج فقط */[m
+ .cs{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#071426}[m
+ .cwrap{position:absolute;inset:0;z-index:1;will-change:transform,opacity;transform-origin:56% 40%}[m
+ .cbox{position:absolute;left:50%;top:50%;width:max(100%,calc(100svh*1.9884));aspect-ratio:1.9884;transform:translate(-50%,-50%)}[m
+[36m@@ -257,6 +225,12 @@[m [mopacity:0;visibility:hidden;transform:translate(-50%,8px);transition:opacity .35[m
+ .cscrim{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;will-change:opacity;background:radial-gradient(ellipse 64% 52% at 50% 50%,rgba(7,20,38,.84),rgba(7,20,38,.58) 58%,rgba(7,20,38,0))}[m
+ .cexit{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 110%,#0b2238 0%,var(--navy) 62%)}[m
+ .cglow{position:absolute;left:-25%;right:-25%;bottom:-46vh;height:62vh;border-radius:50%;background:radial-gradient(closest-side,rgba(96,170,240,.5),rgba(30,90,150,.22) 55%,transparent 75%);will-change:transform}[m
+[32m+[m[32m/* يذوّب حافة الوهج السفلية ليتطابق قاع المشهد مع قمة الفراغ التالي: مفيش خط فاصل ولا فجوة */[m
+[32m+[m[32m.cseam{position:absolute;left:0;right:0;bottom:0;height:38vh;pointer-events:none;opacity:0;background:linear-gradient(to top,#071426 6%,rgba(7,20,38,0))}[m
+[32m+[m[32m/* نجوم الانتقال: ٣ طبقات (بعيدة دقيقة / متوسطة / قليلة ألمع) بتظهر تدريجيًا مع اختفاء الخريطة. بلاطات مرسومة مرة واحدة، والحركة transform فقط */[m
+[32m+[m[32m.cstars{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden;display:none}[m
+[32m+[m[32m.cstars.on{display:block}[m
+[32m+[m[32m.cst{position:absolute;left:0;right:0;top:-14vh;bottom:-14vh;display:block;opacity:0;background-repeat:repeat;will-change:transform,opacity}[m
+ .cui{position:absolute;z-index:6;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:5rem 1.2rem 3rem;gap:1.1rem;will-change:opacity,transform}[m
+ .cui>*{opacity:0;transform:translate3d(0,14px,0);transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1)}[m
+ .cui.rev>*{opacity:1;transform:none}.cui.rev>:nth-child(2){transition-delay:.45s}.cui.rev>:nth-child(3){transition-delay:1.05s}.cui.rev>:nth-child(4){transition-delay:1.65s}[m
+[36m@@ -266,16 +240,41 @@[m [mopacity:0;visibility:hidden;transform:translate(-50%,8px);transition:opacity .35[m
+ .cbrand::before,.cbrand::after{content:"";width:2.6rem;height:1px;background:linear-gradient(90deg,transparent,var(--bronze))}.cbrand::after{transform:scaleX(-1)}[m
+ .ch{font-family:var(--display);font-weight:700;font-size:clamp(2.3rem,6.2vw,5rem);line-height:1.6;max-width:16em;color:#F6EEDA;text-shadow:0 3px 22px rgba(7,20,38,.85),0 0 3px rgba(7,20,38,.6)}[m
+ .csub{font-size:clamp(1.05rem,2.2vw,1.4rem);max-width:34rem;color:var(--ice);text-shadow:0 2px 14px rgba(7,20,38,.9)}[m
+[31m-#cstart{font-size:clamp(1.05rem,1.8vw,1.2rem);padding:.85rem 2.2rem;margin-top:.4rem;background:rgba(211,181,138,.2);border-color:rgba(211,181,138,.75);color:#F6EEDA}[m
+[31m-#cstart:hover{background:rgba(211,181,138,.34)}[m
+[32m+[m[32m/* شريط التعليمات + زر المتابعة */[m
+[32m+[m[32m.cbar{position:absolute;z-index:7;inset-inline:0;bottom:calc(1.3rem + env(safe-area-inset-bottom,0px));display:grid;justify-items:center;gap:.9rem;padding:0 1rem;pointer-events:none;will-change:opacity}[m
+[32m+[m[32m.cinst{margin:0;text-align:center;font-family:var(--display);font-weight:500;font-size:clamp(1.1rem,2.6vw,1.5rem);line-height:1.5;colo

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Geo History sitemap — VERIFIED public URLs only.
+
+  Verified from the page's own content (fetched 2026-12-09, tool reported a stored copy): https://geo-history-eg.web.app/
+  declares itself canonical and carries meta robots "index, follow". Re-check HTTP 200 live after deploying (see DEPLOY-AND-VERIFY.md).
+
+  Deliberately NOT listed:
+   - "#home", "#courses", "#steps", "#footer": URL fragments are sections of the same page,
+     not separate documents, and crawlers ignore them.
+   - landing.html: currently a draft marked noindex.
+   - Anything behind login (student/teacher accounts, lessons, exams, results, progress, admin),
+     API endpoints, and test/preview routes.
+  Add a <url> here only after confirming it returns 200, is public, and is indexable.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://geo-history-eg.web.app/</loc>
+  </url>
+</urlset>

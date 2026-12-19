@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جغرافيا وتاريخ | اكتشف العالم وعِش التاريخ</title>
+<meta name="description" content="اكتشف عالم الجغرافيا والتاريخ من خلال تجربة تعليمية تفاعلية تجمع بين الاستكشاف والمعرفة والدروس والاختبارات.">
+<!-- مسودة: شيل السطر ده لما الصفحة تبقى الرئيسية -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#071426">
+<!-- عند نشرها كصفحة رئيسية: شيل noindex وضيف <link rel="canonical"> و og:url بالرابط النهائي (مش مضافين دلوقتي عشان الرابط لسه مش متحدد) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="جغرافيا وتاريخ | اكتشف العالم وعِش التاريخ">
+<meta property="og:description" content="اكتشف عالم الجغرافيا والتاريخ من خلال تجربة تعليمية تفاعلية تجمع بين الاستكشاف والمعرفة والدروس والاختبارات.">
+<meta property="og:image" content="https://geo-history-eg.web.app/og-image.jpg">
+<meta property="og:image:alt" content="شعار جغرافيا وتاريخ - ميس دنيا نور">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+:root{--navy:#071426;--ocean:#103653;--green:#244C43;--bronze:#927044;--sand:#D3B58A;--ice:#B9CEDB;--white:#F4F6F8;
+--display:"Reem Kufi","Tajawal",sans-serif;--body:"Tajawal",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--navy)}
+body{font-family:var(--body);color:var(--white);background:var(--navy);line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+.skip{position:fixed;top:-60px;inset-inline-start:1rem;z-index:100;background:var(--sand);color:var(--navy);padding:.5rem 1rem;border-radius:8px;font-weight:700}
+.skip:focus{top:1rem}
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:.8rem clamp(1rem,4vw,2.5rem);padding-top:calc(.8rem + env(safe-area-inset-top,0px))}
+.brand{position:relative;font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:.02em;transition:text-shadow .3s}
+.brand::after{content:"";position:absolute;inset-inline:0;bottom:-3px;height:2px;background:linear-gradient(90deg,transparent,var(--sand),transparent);transform:scaleX(0);transition:transform .35s}
+.brand:hover{text-shadow:0 0 18px rgba(211,181,138,.6)}.brand:hover::after{transform:scaleX(1)}
+.glass{background:linear-gradient(135deg,rgba(244,246,248,.16),rgba(244,246,248,.05));border:1px solid rgba(244,246,248,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 30px rgba(0,0,0,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:700 1rem var(--body);padding:.75rem 1.6rem;border-radius:999px;color:var(--white);cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 14px 34px rgba(0,0,0,.4),0 0 24px rgba(211,181,138,.35)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn.sm{padding:.5rem 1.1rem;font-size:.9rem}
+/* hero */
+#stars{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.void{position:absolute;inset:0;z-index:4;display:grid;place-items:center;text-align:center;overflow:hidden;background:radial-gradient(120% 90% at 50% 110%,#0b2238 0%,var(--navy) 62%);will-change:opacity}
+.void #stars{will-change:transform}
+.hero-in{will-change:transform,opacity}
+.hero-in{position:relative;z-index:2;padding:6rem 1.2rem 5rem;perspective:900px}
+.fl{display:inline-block;animation:flo 6s ease-in-out infinite}
+@keyframes flo{50%{transform:translateY(-14px)}}
+.h1w{display:inline-block;transform-style:preserve-3d;will-change:transform;cursor:default;touch-action:manipulation}
+.h1::before{content:attr(data-t);position:absolute;inset:0;pointer-events:none;color:transparent;will-change:transform; /* الإضاءة المتحركة طبقة مستقلة: ما تعيدش رسم ظلال العنوان الكبيرة كل فريم */
+background:radial-gradient(circle 38% at var(--lx,50%) var(--ly,30%),rgba(255,255,255,.95),rgba(185,206,219,.0) 70%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}
+.h1w.hov .h1{text-shadow:0 1px 0 #b7cbda,0 2px 0 #96b0c4,0 3px 0 #7595ad,0 4px 0 #587a94,0 5px 0 #3d5f79,0 6px 0 #26435c,0 7px 0 #1c3249,0 16px 28px rgba(0,0,0,.55),0 0 56px rgba(211,181,138,.5)}
+.h1{transition:text-shadow .3s}
+.h1{position:relative;font-family:var(--display);font-weight:700;font-size:clamp(3.4rem,13vw,9.5rem);line-height:1.15;color:rgba(244,246,248,.92);
+text-shadow:0 1px 0 #9fb7c8,0 2px 0 #7f9bb0,0 3px 0 #5f7e96,0 4px 0 #46647c,0 5px 0 #2f4a62,0 6px 0 #1c3249,0 12px 22px rgba(0,0,0,.5),0 0 38px rgba(185,206,219,.35)}
+.h1::after{content:attr(data-t);position:absolute;inset:100% 0 auto;transform:scaleY(-1);opacity:.14;pointer-events:none;
+-webkit-mask-image:linear-gradient(transparent 30%,#000);mask-image:linear-gradient(transparent 30%,#000);text-shadow:none}
+.lead{font-size:clamp(1.05rem,2.4vw,1.5rem);max-width:34rem;margin:1.8rem auto 2.2rem;color:var(--ice)}
+.hint{position:absolute;bottom:1.5rem;inset-inline:0;z-index:2;text-align:center;font-size:.85rem;color:var(--ice);opacity:.85}
+.hint i{display:block;width:1px;height:34px;margin:.5rem auto 0;background:linear-gradient(var(--ice),transparent)}
+/* --- تفاعلات الشاشة الأولى --- */
+.spot{position:absolute;left:-150px;top:-150px;width:300px;height:300px;z-index:1;pointer-events:none;border-radius:50%;background:radial-gradient(circle closest-side,rgba(185,206,219,.16),rgba(185,206,219,.05) 55%,transparent 100%);will-change:transform;transform:translate3d(50vw,40vh,0)}
+.void::after{content:"";position:absolute;z-index:0;left:-25%;right:-25%;bottom:-46vh;height:62vh;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(96,170,240,.5),rgba(30,90,150,.22) 55%,transparent 75%);animation:glow 5s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.65}to{opacity:1}}
+.tin{display:inline-block}
+/* دخول الفراغ التلقائي: JS بيضيف .arm (جاهز) وبعدها .go مرة واحدة لما مرحلة الفراغ تدخل الشاشة. مفيش ربط بالسكرول ومبيتعادش لو رجعت لفوق */
+.void.arm:not(.go) .tin,.void.arm:not(.go) .lead .w,.void.arm:not(.go) .orb-pop{opacity:0}
+.void.go .tin{animation:tin 1.4s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes tin{from{opacity:0;transform:translateY(26px) scale(.93);filter:blur(12px)}}
+.lite .void.go .tin{animation-name:tinl;animation-duration:.9s}
+@keyframes tinl{from{opacity:0;transform:translateY(20px)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.lead .w{display:inline-block;transition:transform .4s cubic-bezier(.22,1,.36,1),color .3s,text-shadow .3s}
+.void.go .lead .w{animation:rise .8s calc(.75s + var(--i,0)*.08s) backwards}
+.lead .w:hover{transform:translateY(-4px);color:var(--sand);text-shadow:0 6px 18px rgba(211,181,138,.45)}
+.ar{display:inline-block;transition:transform .4s cubic-bezier(.22,1,.36,1)}.btn:hover .ar{transform:translateX(-7px)}
+.hint i{transform-origin:top;animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.orbs{position:absolute;inset:0;z-index:3;pointer-events:none}
+.orb{position:absolute;margin-top:-1.4rem;pointer-events:auto;background:none;border:0;color:inherit;font:inherit;cursor:pointer;will-change:transform;text-align:start}
+.orb:hover,.orb.open,.orb:focus-visible{z-index:5}
+.orb-pop{display:block;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.void.go .orb-pop{animation:pop .85s calc(1.25s + var(--i,0)*.17s) backwards cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{opacity:0;transform:scale(.3)}}
+.orb:hover .orb-pop,.orb:focus-visible .orb-pop,.orb.open .orb-pop{transform:scale(1.08)}
+.orb-in{display:flex;align-items:center;gap:.55rem;padding:.55rem 1.1rem .55rem 1.2rem;border-radius:999px;font-size:.95rem;font-weight:500;color:var(--white);white-space:nowrap;transition:border-color .3s,box-shadow .3s;animation:orbfloat var(--d,5.5s) ease-in-out var(--dl,0s) infinite alternate}
+.orb-in svg{width:1.25rem;height:1.25rem;flex:none;fill:none;stroke:var(--sand);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.orb:hover .orb-in,.orb:focus-visible .orb-in,.orb.open .orb-in{border-color:rgba(211,181,138,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 28px rgba(211,181,138,.5)}
+@keyframes orbfloat{to{transform:translateY(-10px)}}
+.tip{position:absolute;top:calc(100% + .7rem);left:50%;width:15rem;max-width:80vw;padding:.8rem 1rem;border-radius:16px;font-size:.88rem;line-height:1.7;color:var(--white);white-space:normal;
+background:linear-gradient(rgba(7,20,38,.9),rgba(16,54,83,.82));border:1px solid rgba(211,181,138,.35);box-shadow:0 14px 34px rgba(0,0,0,.45);
+opacity:0;visibility:hidden;transform:translate(-50%,8px);transition:opacity .35s cubic-bezier(.22,1,.36,1),transform .35s cubic-bezier(.22,1,.36,1),visibility .35s;pointer-events:none}
+.orb.up .tip{top:auto;bottom:calc(100% + .7rem);transform:translate(-50%,-8px)}
+.orb.a-start .tip{left:0;transform:translate(0,8px)}.orb.a-end .tip{left:auto;right:0;transform:translate(0,8px)}
+.orb.up.a-start .tip,.orb.up.a-end .tip{transform:translate(0,-8px)}
+.orb:hover .tip,.orb:focus-visible .tip,.orb.open .tip{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.orb.a-start:hover .tip,.orb.a-start:focus-visible .tip,.orb.a-start.open .tip,.orb.a-end:hover .tip,.orb.a-end:focus-visible .tip,.orb.a-end.open .tip{transform:none}
+.orb.o1{left:6%;top:17%}.orb.o2{right:6%;top:14%}.orb.o3{left:5%;top:70%}.orb.o4{right:5%;top:68%}.orb.o5{left:60%;top:82%}
+@media(max-width:820px){
+ .orb-in{padding:.45rem .8rem .45rem .9rem;font-size:.8rem;gap:.4rem}.orb-in svg{width:1.05rem;height:1.05rem}.tip{width:13rem;font-size:.82rem}
+ .orb.o1{left:4%;top:12%}.orb.o2{right:4%;top:17%}.orb.o3{left:4%;top:76%}.orb.o4{right:4%;top:68%}.orb.o5{left:auto;right:4%;top:82%}}
+/* tracks */
+.track{position:relative;height:520vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--navy)}
+.intro{position:absolute;z-index:6;inset:0 0 auto;padding:5.5rem 1rem 0;text-align:center;pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.intro h2,.uw h2{font-family:var(--display);font-size:clamp(2rem,6vw,4rem);line-height:1.3}
+.intro p,.uw p.sub{color:var(--white);opacity:.9;font-size:clamp(1rem,2.2vw,1.25rem)}
+#video,.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--navy)}
+#video{z-index:1;display:block}
+.stills{position:absolute;inset:0;z-index:1;display:none}
+.still{opacity:0;transition:opacity .5s}
+.still:first-child{opacity:1}
+.stage.stl #video{display:none}.stage.stl .stills{display:block}
+@media(max-aspect-ratio:1/1){#video,.still{object-fit:contain}}
+.intro{will-change:opacity}
+.stage::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(rgba(7,20,38,.45),transparent 28%,transparent 70%,rgba(7,20,38,.5))}
+.phrase{position:absolute;z-index:6;inset-inline:0;bottom:22%;text-align:center;font-family:var(--display);font-size:clamp(1.6rem,4.6vw,3rem);opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s;text-shadow:0 3px 22px rgba(0,0,0,.65);pointer-events:none}
+.phrase.on{opacity:1;transform:none}
+.env{will-change:opacity;position:absolute;z-index:6;bottom:1.6rem;inset-inline:0;display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;padding:0 1rem}
+.env span{font-size:.8rem;padding:.25rem .8rem;border-radius:999px;opacity:.45;transition:opacity .4s}
+.env span.on{opacity:1;background:rgba(211,181,138,.28)}
+.load{position:absolute;z-index:7;top:5rem;inset-inline-start:1rem;font-size:.8rem;opacity:0;transition:opacity .3s}
+.stage.buf .load{opacity:.9}
+/* underwater */
+.uw-track{height:420vh}
+/* المحيط يبدأ التثبيت (native sticky) وسط التقريب، فوق الجليد: لا انزلاق ولا حافة */
+#sea{margin-top:calc(-100vh - 108vh);height:calc(420vh + 108vh)}
+@media(max-width:820px){#sea{height:calc(320vh + 108vh)}}
+#ustage{visibility:hidden;opacity:0}
+#lstage.zout .env{opacity:0!important;transition:opacity .5s}
+#main{overflow-x:clip} /* زوم مشهد الأراضي وقت الانتقال ما يعملش تمرير أفقي */
+/* المحيط: الفيديو هو المشهد نفسه (بدون تأثيرات فوقه) */
+#ovideo,.ostill{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--navy);display:block}
+@media(min-aspect-ratio:17/10) and (max-aspect-ratio:186/100){#ovideo,.ostill{object-fit:cover}}
+.ostills{position:absolute;inset:0;display:none}
+.ostill{opacity:0;transition:opacity .35s}.ostill:first-child{opacity:1}
+@media(max-aspect-ratio:1/1){#ovideo,.ostill{object-position:50% 14%}#sea .uw{place-content:end center;padding-bottom:2.2rem}} /* على الموبايل: الفيديو فوق والنص تحته */
+#ustage.stl #ovideo{display:none}#ustage.stl .ostills{display:block}
+.o-out{position:absolute;inset-inline:0;z-index:3;pointer-events:none;will-change:opacity}
+.o-out{bottom:0;height:34%;opacity:0;background:linear-gradient(rgba(7,20,38,0),rgba(7,20,38,.55) 65%,var(--navy))}
+#ustage::after{display:none} /* بدون تعتيم فوق لقطات المحيط */
+.uw h2,.uw p.sub,.uw .fact{text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.uw::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 62% 58% at 50% 50%,rgba(7,20,38,.42),rgba(7,20,38,0) 78%)} /* هالة خفيفة خلف النص فقط وقت ظهوره، للقراءة */
+.uw{position:absolute;z-index:5;inset:0;display:grid;place-content:center;text-align:center;padding:1rem;opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s}
+.uw.on{opacity:1;transform:none}
+.oceans{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin:1.6rem auto 1.4rem;max-width:44rem;list-style:none}
+.oceans li{padding:.5rem 1rem;border-radius:14px;font-size:.92rem}
+.oceans b{display:block;font-family:var(--display)}
+.fact{font-size:.95rem;color:var(--ice);margin-bottom:1.4rem}
+/* footer */
+.end{padding:4rem 1.2rem 3rem;text-align:center;background:linear-gradient(var(--navy),#04101d)}
+.end h2{font-family:var(--display);font-size:clamp(1.6rem,4vw,2.6rem);margin-bottom:1.5rem}
+.links{display:flex;gap:1.2rem;justify-content:center;margin-top:2rem;flex-wrap:wrap}
+.links a{opacity:.8;padding:.4rem .6rem}.links a:hover{opacity:1;color:var(--sand)}
+.copy{font-size:.8rem;opacity:.55;margin-top:1.5rem}
+@media(max-width:820px){.track{height:380vh}.uw-track{height:320vh}}
+/* الهيرو برّه الشاشة (أو بعد ما خلص): نوقف أنيميشنات اللف اللانهائية بدل ما تفضل تشتغل على عناصر مخفية */
+.void.off,.void.off *,.void.off::after{animation-play-state:paused!important}
+#lands{--zw:180vh;--hold:45vh;height:calc(900vh + var(--zw) + var(--hold))} /* + مسار إضافي: نثبت على آخر مشهد جليد ونقرّب فيه */
+@media(max-width:820px){#lands{--hold:35vh;height:calc(500vh + var(--zw) + var(--hold))}}
+/* خفيف / تقليل الحركة */
+/* بوّابات المشاهد: تجميد السكرول لحظات (~٠٫٦ث) بعد إيقاف حركة سريعة جدًا عند بداية مشهد. gutter ثابت عشان ما يحصلش قفزة تخطيط لما شريط التمرير يختفي */
+html{scrollbar-gutter:stable}
+/* لا نغيّر overflow على html أثناء بوابات السرعة؛ ده كان بيكسر إعادة رسم المشاهد الـsticky */
+@media(prefers-reduced-motion:reduce){.void::after,.void.go .tin,.lite .void.go .tin,.void.go .lead .w,.hint i,.void.go .orb-pop,.orb-in{animation:none}.fl{animation:none}.btn,.phrase,.uw,.still,.ostill{transition:none}.void.arm:not(.go) .tin,.void.arm:not(.go) .lead .w,.void.arm:not(.go) .orb-pop{opacity:1}#lands{--hold:0vh}}
+/* ===== المرحلة ٢: الرحلة التاريخية (فيديو يتحكم فيه السكرول) ===== */
+/* --ov: الجزء اللي بيتداخل مع آخر مسار المحيط (الغطاء الكحلي يبلع المحيط)، --rv: "فجر" الكشف عن أول لقطة، --vd: مسار الفيديو نفسه، --ex: تثبيت آخر إطار ثم خروج ناعم للفوتر. لازم تساوي HA/HR/HX في الـJS */
+#hist{--ov:85vh;--delay:170vh;--rv:70vh;--vd:906vh;--ex:90vh;position:relative;z-index:3;margin-top:calc(-100vh - var(--ov));height:calc(100vh + var(--ov) + var(--delay) + var(--rv) + var(--vd) + var(--ex))}
+@media(max-width:820px){#hist{--vd:509vh}}
+#hstage{visibility:hidden;opacity:1;pointer-events:none}
+#hist video,.hstill{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--navy);display:block}
+@media(min-aspect-ratio:17/10) and (max-aspect-ratio:186/100){#hist video,.hstill{object-fit:cover}}
+.hstills{position:absolute;inset:0;display:none}
+.hstill{opacity:0;transition:opacity .35s}.hstill:first-child{opacity:1}
+#hstage.stl video{display:none}#hstage.stl .hstills,#hstage.sf .hstills{display:block}
+/* المقاطع الجديدة (الثورة الصناعية / العصر الحديث) فوق الفيديو الأصلي، بتظهر بالتدريج (dissolve) من الـJS. .sf = صور ثابتة احتياطية لو مقطع فشل تحميله */
+#hvideo2,#hvideo3{opacity:0;visibility:hidden}
+@media(max-aspect-ratio:1/1){#hist video,.hstill{object-position:50% 38%}}
+#hstage::after{background:linear-gradient(rgba(7,20,38,.4),transparent 26%,transparent 72%,rgba(7,20,38,.45))}
+.h-fade{position:absolute;inset:0;z-index:5;background:var(--navy);pointer-events:none;will-change:opacity}
+.h-title{position:absolute;z-index:6;inset:0;display:grid;place-content:center;text-align:center;padding:1rem;opacity:0;pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.55);will-change:opacity,transform}
+.h-title h2{font-family:var(--display);font-size:clamp(2rem,6vw,4rem);line-height:1.3}
+.h-title p{color:var(--sand);font-size:clamp(1rem,2.2vw,1.25rem)}
+#hstage.buf .load,#hstage.buf2 .load{opacity:.9}
+.tl{position:absolute;z-index:6;inset-block:17% 15%;inset-inline-start:clamp(.9rem,3.2vw,2.6rem);width:12rem;opacity:0;visibility:hidden;pointer-events:none;will-change:opacity}
+.tl::before{content:"";position:absolute;inset:-2.5rem -1.5rem;z-index:-1;background:radial-gradient(ellipse closest-side at 50% 50%,rgba(7,20,38,.72),rgba(7,20,38,.42) 55%,rgba(7,20,38,0))}
+.tl-bar,.tl-fill{position:absolute;inset-block:0;inset-inline-start:5px;width:2px;border-radius:2px}
+.tl-bar{background:rgba(244,246,248,.25)}
+.tl-fill{background:linear-gradient(var(--bronze),var(--sand));transform-origin:top;transform:scaleY(0);will-change:transform}
+.tl ol{list-style:none;position:relative;height:100%;display:grid;grid-template-rows:repeat(8,1fr)}
+.tl li{position:relative;color:var(--white);opacity:.62;transition:opacity .5s,color .5s}
+.tl li::before{content:"";position:absolute;top:-6px;inset-inline-start:0;width:12px;height:12px;border-radius:50%;background:var(--navy);border:2px solid rgba(244,246,248,.7);transition:background .4s,border-color .4s,box-shadow .4s}
+.tl .tt{position:absolute;top:-.75em;inset-inline-start:1.7rem;white-space:nowrap;font-size:.95rem;font-weight:500;line-height:1.5;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 12px rgba(0,0,0,.6)}
+.tl li.done{opacity:.8}.tl li.done::before{background:var(--bronze);border-color:var(--bronze)}
+.tl li.on{opacity:1;color:var(--sand)}.tl li.on .tt{font-weight:700}
+.tl li.on::before{background:var(--sand);border-color:var(--sand);box-shadow:0 0 0 5px rgba(211,181,138,.22),0 0 14px rgba(211,181,138,.6)}
+@media(max-width:820px){.tl{width:auto;inset-block:24% 22%}.tl li:not(.on) .tt{opacity:0}.tl .tt{font-size:.82rem}}
+@media(prefers-reduced-motion:reduce){.hstill,.tl li,.tl li::before{transition:none}}
+/* ===== فيديو المنصة: يحل محل مشهد الغروب (مسار مثبّت؛ الفيديو يتحكم فيه السكرول بالكامل، بلا تشغيل تلقائي) ===== */
+#platform{--pd:500vh;position:relative;height:calc(100vh + var(--pd));isolation:isolate;contain:paint} /* --pd = مسار التثبيت (دخول + تقدّم الفيديو + ثبات + خروج)؛ isolation/contain: مفيش حاجة من المشهد تطلع فوق اللي بعده */
+@media(max-width:820px){#platform{--pd:420vh}}
+#pstage{background:var(--navy);z-index:0;visibility:hidden}#pstage::after{content:none} /* بيتظهر بالـJS بس وقت ما يكون في الشاشة فعلًا */
+#pvideo{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;background:var(--navy);opacity:0;will-change:opacity} /* contain: النسبة الأصلية ١٦:٩ محفوظة، بلا مط ولا قص */
+@media(min-aspect-ratio:174/100) and (max-aspect-ratio:182/100){#pvideo{object-fit:cover}} /* الشاشات القريبة جدًا من ١٦:٩ بس: قص ≤٢٫٤٪ من الحواف بدل شريط كحلي رفيع (نفس أسلوب باقي المشاهد). لإلغائه احذف السطر ده */
+/* ===== هيرو الخريطة المخفية: كشّاف + كشف تلقائي (CSS + صورتين WebP، بلا مكتبات) ===== */
+.cine{--cx:190vh;position:relative;height:calc(100svh + var(--cx));background:#071426} /* --cx = مسار الكشف المثبّت (~١٢٠vh) + مسار الخروج للفراغ (~٧٠vh)، النسبة ثابتة في الـJS (CN_RF) */
+@media(max-width:820px){.cine{--cx:160vh}}
+.cine:not(.cj){--cx:70vh} /* تقليل الحركة: مفيش كشّاف، خريطة مضاءة + خروج فقط */
+.cs{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#071426}
+.cwrap{position:absolute;inset:0;z-index:1;will-change:transform,opacity;transform-origin:56% 40%}
+.cbox{position:absolute;left:50%;top:50%;width:max(100%,calc(100svh*1.9884));aspect-ratio:1.9884;transform:translate(-50%,-50%)}
+.cmap{position:absolute;inset:0}.cmap img{display:block;width:100%;height:100%}
+.cl::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 70% at 50% 46%,rgba(255,228,176,.16),rgba(255,214,150,.05) 60%,transparent)}
+.cine.cj .cd{opacity:.1}.cine.cj .cl{opacity:0}.cl,.cd{will-change:opacity}
+.cspot{position:absolute;left:0;top:0;z-index:2;overflow:hidden;pointer-events:none;will-change:transform;display:none;
+ -webkit-mask-image:radial-gradient(circle closest-side,#000 0,rgba(0,0,0,.94) 20%,rgba(0,0,0,.6) 48%,rgba(0,0,0,.2) 76%,transparent 100%);
+ mask-image:radial-gradient(circle closest-side,#000 0,rgba(0,0,0,.94) 20%,rgba(0,0,0,.6) 48%,rgba(0,0,0,.2) 76%,transparent 100%)}
+.cine.cj .cspot{display:block}
+.cspot::after{content:"";position:absolute;inset:0;background:radial-gradient(circle closest-side,rgba(255,226,170,.26),rgba(255,206,140,.1) 55%,transparent 100%)}
+.cin{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.clbls span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;color:#E9DDBF;text-shadow:0 1px 3px rgba(7,20,38,.9);pointer-events:none}
+.cl-o{font-family:var(--display);font-size:calc(var(--mw,1400px)*.0118);opacity:.8}.cl-c{font-family:var(--body);font-weight:700;font-size:calc(var(--mw,1400px)*.0095);opacity:.62}.cl-l{font-family:var(--body);font-size:calc(var(--mw,1400px)*.0066);opacity:.5}
+.cvig{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse 88% 88% at 50% 50%,transparent 58%,rgba(7,20,38,.7))}
+.cscrim{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;will-change:opacity;background:radial-gradient(ellipse 64% 52% at 50% 50%,rgba(7,20,38,.84),rgba(7,20,38,.58) 58%,rgba(7,20,38,0))}
+.cexit{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 110%,#0b2238 0%,var(--navy) 62%)}
+.cglow{position:absolute;left:-25%;right:-25%;bottom:-46vh;height:62vh;border-radius:50%;background:radial-gradient(closest-side,rgba(96,170,240,.5),rgba(30,90,150,.22) 55%,transparent 75%);will-change:transform}
+/* يذوّب حافة الوهج السفلية ليتطابق قاع المشهد مع قمة الفراغ التالي: مفيش خط فاصل ولا فجوة */
+.cseam{position:absolute;left:0;right:0;bottom:0;height:38vh;pointer-events:none;opacity:0;background:linear-gradient(to top,#071426 6%,rgba(7,20,38,0))}
+/* نجوم الانتقال: ٣ طبقات (بعيدة دقيقة / متوسطة / قليلة ألمع) بتظهر تدريجيًا مع اختفاء الخريطة. بلاطات مرسومة مرة واحدة، والحركة transform فقط */
+.cstars{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden;display:none}
+.cstars.on{display:block}
+.cst{position:absolute;left:0;right:0;top:-14vh;bottom:-14vh;display:block;opacity:0;background-repeat:repeat;will-change:transform,opacity}
+.cui{position:absolute;z-index:6;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:5rem 1.2rem 3rem;gap:1.1rem;will-change:opacity,transform}
+.cui>*{opacity:0;transform:translate3d(0,14px,0);transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+.cui.rev>*{opacity:1;transform:none}.cui.rev>:nth-child(2){transition-delay:.45s}.cui.rev>:nth-child(3){transition-delay:1.05s}.cui.rev>:nth-child(4){transition-delay:1.65s}
+.cui.quick>*{transition-duration:.3s;transition-delay:0s!important}
+.cine:not(.cj) .cui>*{opacity:1;transform:none;transition:none}
+.cbrand{font-family:var(--display);font-weight:700;font-size:clamp(1rem,2vw,1.3rem);color:var(--sand);display:flex;align-items:center;gap:.9rem;text-shadow:0 2px 12px rgba(7,20,38,.8)}
+.cbrand::before,.cbrand::after{content:"";width:2.6rem;height:1px;background:linear-gradient(90deg,transparent,var(--bronze))}.cbrand::after{transform:scaleX(-1)}
+.ch{font-family:var(--display);font-weight:700;font-size:clamp(2.3rem,6.2vw,5rem);line-height:1.6;max-width:16em;color:#F6EEDA;text-shadow:0 3px 22px rgba(7,20,38,.85),0 0 3px rgba(7,20,38,.6)}
+.csub{font-size:clamp(1.05rem,2.2vw,1.4rem);max-width:34rem;color:var(--ice);text-shadow:0 2px 14px rgba(7,20,38,.9)}
+/* شريط التعليمات + زر المتابعة */
+.cbar{position:absolute;z-index:7;inset-inline:0;bottom:calc(1.3rem + env(safe-area-inset-bottom,0px));display:grid;justify-items:center;gap:.9rem;padding:0 1rem;pointer-events:none;will-change:opacity}
+.cinst{margin:0;text-align:center;font-family:var(--display);font-weight:500;font-size:clamp(1.1rem,2.6vw,1.5rem);line-height:1.5;color:#F6EEDA;padding:.45rem 1.4rem;border-radius:999px;background:rgba(7,20,38,.62);border:1px solid rgba(211,181,138,.4);text-shadow:0 1px 8px rgba(7,20,38,.9);will-change:opacity}
+/* زر نقطة التوقف: مخفي طول الاستكشاف، ويظهر (class ready) لما الكشف يكتمل ونوقف عند نهايته */
+#ccont{pointer-events:auto;font-family:var(--display);font-weight:700;font-size:clamp(1.15rem,2.8vw,1.5rem);padding:.9rem 2.5rem;color:#F6EEDA;background:rgba(7,20,38,.72);border:1px solid rgba(211,181,138,.9);box-shadow:0 0 22px rgba(211,181,138,.3);
+ visibility:hidden;opacity:0;transform:translate3d(0,10px,0);transition:opacity .6s,visibility 0s .6s,background .3s,box-shadow .5s,transform .6s cubic-bezier(.22,1,.36,1)}
+.cbar.ready #ccont{visibility:visible;opacity:1;transform:none;transition:opacity .6s,visibility 0s,background .3s,box-shadow .5s,transform .6s cubic-bezier(.22,1,.36,1)}
+#ccont:hover,.cbar.idle #ccont{background:rgba(211,181,138,.28);border-color:#E9DDBF}
+.cbar.ready #ccont{animation:cnpulse 2.6s ease-in-out infinite}
+@keyframes cnpulse{0%,100%{box-shadow:0 0 18px rgba(211,181,138,.28)}50%{box-shadow:0 0 38px rgba(211,181,138,.62)}}
+@media(prefers-reduced-motion:reduce){.cbar.ready #ccont{animation:none}#ccont{transition:none}}
+/* رحلة النجوم: خطوط سرعة + مجرّتين (تدرّجات CSS خفيفة، transform/opacity فقط) */
+.cwarp{position:absolute;inset:-25%;opacity:0;will-change:transform,opacity;
+ background:repeating-conic-gradient(from 7deg at 50% 50%,rgba(225,235,255,0) 0deg,rgba(225,235,255,.5) .3deg,rgba(225,235,255,0) .75deg,rgba(0,0,0,0) 3.1deg),
+ repeating-conic-gradient(from 31deg at 50% 50%,rgba(211,181,138,0) 0deg,rgba(211,181,138,.42) .25deg,rgba(211,181,138,0) .6deg,rgba(0,0,0,0) 4.7deg);
+ -webkit-mask-image:radial-gradient(circle closest-side,transparent 8%,#000 38%,#000 62%,transparent 100%);mask-image:radial-gradient(circle closest-side,transparent 8%,#000 38%,#000 62%,transparent 100%)}
+.cgal{position:absolute;width:62vmin;height:34vmin;border-radius:50%;opacity:0;will-change:transform,opacity;filter:blur(2px)}
+.cgal.g1{left:12%;top:18%;background:radial-gradient(closest-side,rgba(246,238,218,.55),rgba(150,170,255,.26) 38%,rgba(90,60,170,.14) 66%,transparent 100%)}
+.cgal.g2{right:8%;bottom:14%;background:radial-gradient(closest-side,rgba(255,226,170,.5),rgba(211,181,138,.24) 40%,rgba(60,110,190,.14) 68%,transparent 100%)}
+html.cn-fly{touch-action:pinch-zoom} /* طول الرحلة بس: لا تمرير باللمس */
+#lands:focus{outline:none}
+.cine:not(.cj) .cinst{display:none}
+/* مقدمة الخريطة: نصوصها زخرفية (العنوان المخفي/الظاهر، التعليمات، أسماء المحيطات) → بلا مؤشر نص ولا تظليل عند الحركة أو السحب أو الضغط المزدوج.
+   مقصور على مرحلة الخريطة (.cs) وشريط الهيدر (.top) بس؛ باقي الصفحة ونصوصها المعرفية فضلت قابلة للتحديد. الأزرار والروابط بمؤشر اليد. */
+.cs,.top{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}
+.cs,.top{cursor:default}
+.cs{-webkit-touch-callout:none}
+.cs .btn,.cs button,.top a{cursor:pointer}
+@media(prefers-reduced-motion:reduce){.cui>*{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#lands">تخطَّ المقدمة وتابع الرحلة</a>
+<header class="top">
+  <a class="brand" href="#home">جغرافيا وتاريخ</a>
+</header>
+<main id="main">
+<span id="home" aria-hidden="true"></span>
+<section class="cine" id="cine" aria-labelledby="ch">
+  <div class="cs" id="cs">
+    <div class="cwrap" id="cwrap"><div class="cbox" id="cbox">
+      <div class="cmap cd" id="cdim" aria-hidden="true"><img src="media/hero/map-dim.webp" alt="" decoding="async" fetchpriority="high"></div>
+      <div class="cmap cl" id="clit" aria-hidden="true"><img src="media/hero/map-lit.webp" alt="" decoding="async"></div>
+    </div></div>
+    <div class="cspot" id="cspot" aria-hidden="true"><div class="cin" id="cin"><img src="media/hero/map-lit.webp" alt="" decoding="async" style="display:block;width:100%;height:100%"></div></div>
+    <div class="cvig" aria-hidden="true"></div><div class="cscrim" id="cscrim" aria-hidden="true"></div>
+    <div class="cexit" id="cexit" aria-hidden="true"><div class="cglow" id="cglow"></div><div class="cseam" id="cseam"></div></div>
+    <div class="cstars" id="cstars" aria-hidden="true"><i class="cst" id="cst1"></i><i class="cst" id="cst2"></i><i class="cst" id="cst3"></i><i class="cgal g1" id="cgal1"></i><i class="cgal g2" id="cgal2"></i><i class="cwarp" id="cwarp"></i></div>
+    <div class="cui" id="cui">
+      <p class="cbrand">جغرافيا وتاريخ</p>
+      <h1 class="ch" id="ch">كلُّ رحلةٍ عظيمة تبدأ باكتشاف</h1>
+      <p class="csub">اكتشف العالم، وتتبّع حكايات الأرض، وانطلق في رحلة عبر الزمان والمكان.</p>
+    </div>
+    <div class="cbar" id="cbar">
+      <p class="cinst" id="cinst">حرّك الضوء واكتشف الخريطة</p>
+      <button type="button" class="btn" id="ccont">انطلق عبر النجوم <span aria-hidden="true">✦</span></button>
+    </div>
+  </div>
+</section>
+<script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.getElementById("cine").classList.add("cj")</script>
+<section class="track" id="lands" aria-labelledby="lt">
+  <div class="stage" id="lstage">
+    <video disableremoteplayback disablepictureinpicture id="video" muted playsinline preload="none" tabindex="-1" aria-hidden="true" poster="media/landscapes/journey-poster.jpg" data-src="media/landscapes/journey-scrub.mp4" data-orig="media/landscapes/Scrolling-until-ice.mp4"></video>
+    <div class="stills" id="stills" aria-hidden="true"><img class="still" src="media/landscapes/still-1.jpg" alt=""><img class="still" data-src="media/landscapes/still-2.jpg" alt=""><img class="still" data-src="media/landscapes/still-3.jpg" alt=""><img class="still" data-src="media/landscapes/still-4.jpg" alt=""><img class="still" data-src="media/landscapes/still-5.jpg" alt=""></div>
+    <div class="void" id="void">
+      <canvas id="stars" aria-hidden="true"></canvas>
+      <div class="spot" id="spot" aria-hidden="true"></div>
+      <div class="hero-in" id="heroIn">
+        <div class="tin"><div class="fl"><div class="h1w" id="h1w"><h2 class="h1" id="t" data-t="جغرافيا وتاريخ">جغرافيا وتاريخ</h2></div></div></div>
+        <p class="lead" id="lead">اتعلّم الجغرافيا والتاريخ… لا كدروس تقرؤها، بل عوالم تكتشفها.</p>
+      </div>
+      <div class="orbs" id="orbs">
+        <button type="button" class="orb o1 a-start" data-d="1.1" aria-expanded="false" style="--i:0;--d:5.2s;--dl:-1s"><span class="orb-pop"><span class="orb-in glass"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>دروس مسجّلة</span></span><span class="tip" role="note">شرح مبسّط لكل شهر، تشاهده في أي وقت وتعيده كما تشاء.</span></button>
+        <button type="button" class="orb o2 a-end" data-d="0.8" aria-expanded="false" style="--i:1;--d:6.1s;--dl:-3s"><span class="orb-pop"><span class="orb-in glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>كورسان متكاملان</span></span><span class="tip" role="note">الجغرافيا والتاريخ في منصة واحدة، مرتّبان حسب الشهر والترم.</span></button>
+        <button type="button" class="orb o3 up a-start" data-d="1.3" aria-expanded="false" style="--i:2;--d:5.7s;--dl:-2s"><span class="orb-pop"><span class="orb-in glass"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M8.5 14l2.5 2.5 4.5-5"/></svg>امتحانات تفاعلية</span></span><span class="tip" role="note">اختبر نفسك بعد كل درس، وراجع إجاباتك لتعرف مستواك.</span></button>
+        <button type="button" class="orb o4 up a-end" data-d="0.6" aria-expanded="false" style="--i:3;--d:6.6s;--dl:-4s"><span class="orb-pop"><span class="orb-in glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></svg>شات مع ميس دنيا</span></span><span class="tip" role="note">محادثة خاصة داخل المنصة لأي سؤال، بدون تشتّت.</span></button>
+        <button type="button" class="orb o5 up" data-d="0.9" aria-expanded="false" style="--i:4;--d:5.9s;--dl:-1.5s"><span class="orb-pop"><span class="orb-in glass"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/></svg>تنبيهات وإعلانات</span></span><span class="tip" role="note">رسائل وإعلانات من المعلمة تصل لصفّك مباشرة.</span></button>
+      </div>
+      <div class="hint" id="hint" aria-hidden="true">اكتشف ما وراء الأفق<i></i></div>
+    </div>
+    <div class="intro" id="intro"><h2 id="lt">ما بين البرّ والعصور</h2><p>من قمم الجبال إلى أعماق الغابات… لكل أرض حكاية.</p></div>
+    <div class="phrase" data-a=".02" data-b=".2">هنا تبدأ الحكاية.</div>
+    <div class="phrase" data-a=".5" data-b=".7">تتغيّر الأرض… وتتنوّع الحياة.</div>
+    <div class="phrase" data-a=".85" data-b=".98">لكل بيئة أسرارها.</div>
+    <div class="env glass" id="env" style="border-radius:999px;width:max-content;max-width:94%;margin:0 auto;inset-inline:0"></div>
+    <div class="load" role="status">جاري تحميل المشهد…</div>
+  </div>
+</section>
+
+<section class="track uw-track" id="sea" aria-label="المحيطات">
+  <div class="stage" id="ustage">
+    <video disableremoteplayback disablepictureinpicture id="ovideo" muted playsinline preload="none" tabindex="-1" aria-hidden="true" data-poster="media/ocean/ocean-poster.jpg" data-src="media/ocean/ocean-scrub.mp4"></video>
+    <div class="ostills" id="ostills" aria-hidden="true"><img class="ostill" src="media/ocean/still-1.jpg" alt=""><img class="ostill" data-src="media/ocean/still-2.jpg" alt=""><img class="ostill" data-src="media/ocean/still-3.jpg" alt=""><img class="ostill" data-src="media/ocean/still-4.jpg" alt=""><img class="ostill" data-src="media/ocean/still-5.jpg" alt=""><img class="ostill" data-src="media/ocean/still-6.jpg" alt=""></div>
+    <div class="o-out" id="oout" aria-hidden="true"></div>
+    <div class="uw" id="uw" aria-hidden="true"></div>
+    <div class="load" role="status">جاري تحميل المشهد…</div>
+  </div>
+</section>
+<section class="track" id="hist" aria-labelledby="ht">
+  <div class="stage" id="hstage">
+    <video disableremoteplayback disablepictureinpicture id="hvideo" muted playsinline preload="none" tabindex="-1" aria-hidden="true" poster="media/history/history-poster.jpg" data-src="media/history/history-scrub.mp4" data-orig="media/history/history-original.mp4"></video>
+    <video disableremoteplayback disablepictureinpicture id="hvideo2" muted playsinline preload="none" tabindex="-1" aria-hidden="true" poster="media/history/industrial-poster.jpg" data-src="media/history/industrial-scrub.mp4"></video>
+    <video disableremoteplayback disablepictureinpicture id="hvideo3" muted playsinline preload="none" tabindex="-1" aria-hidden="true" poster="media/history/modern-poster.jpg" data-src="media/history/modern-scrub.mp4"></video>
+    <div class="hstills" id="hstills" aria-hidden="true"><img class="hstill" src="media/history/still-01.jpg" alt=""><img class="hstill" data-src="media/history/still-02.jpg" alt=""><img class="hstill" data-src="media/history/still-03.jpg" alt=""><img class="hstill" data-src="media/history/still-04.jpg" alt=""><img class="hstill" data-src="media/history/still-05.jpg" alt=""><img class="hstill" data-src="media/history/still-06.jpg" alt=""><img class="hstill" data-src="media/history/still-07.jpg" alt=""><img class="hstill" data-src="media/history/still-08.jpg" alt=""><img class="hstill" data-src="media/history/still-09.jpg" alt=""><img class="hstill" data-src="media/history/still-10.jpg" alt=""><img class="hstill" data-src="media/history/still-11.jpg" alt=""><img class="hstill" data-src="media/history/still-12.jpg" alt=""><img class="hstill" data-src="media/history/still-13.jpg" alt=""><img class="hstill" data-src="media/history/still-14.jpg" alt=""><img class="hstill" data-src="media/history/still-15.jpg" alt=""><img class="hstill" data-src="media/history/still-16.jpg" alt=""></div>
+    <div class="h-fade" id="hfade" aria-hidden="true"></div>
+    <div class="h-title" id="htitle"><div><h2 id="ht">من الماء قامت الحضارات</h2><p>رحلة عبر العصور</p></div></div>
+    <nav class="tl" id="tl" aria-label="العصور التاريخية"><div class="tl-bar"></div><div class="tl-fill" id="tlfill"></div><ol id="tlol"></ol></nav>
+    <div class="load" role="status">جاري تحميل المشهد…</div>
+  </div>
+</section>
+<section class="track" id="platform" aria-label="جغرافيا وتاريخ — فيديو المنصة">
+  <div class="stage" id="pstage">
+    <video disableremoteplayback disablepictureinpicture id="pvideo" muted playsinline preload="none" tabindex="-1" aria-hidden="true" poster="media/platform/logo_reveal-poster.jpg" data-src="media/platform/logo_reveal-scrub.mp4" data-orig="media/platform/logo_reveal.mp4"></video>
+  </div>
+</section>
+
+</main>
+<footer class="end">
+  <h2>كل رحلة عظيمة تبدأ بخطوة… فلتبدأ رحلتك الآن.</h2>
+  <a class="btn glass" href="index.html#home">انطلق في رحلتك</a>
+  <nav class="links" aria-label="روابط">
+    <a href="https://www.youtube.com/@Geography-history-re1py2yj8n" target="_blank" rel="noreferrer">يوتيوب</a>
+    <a href="https://www.tiktok.com/@geography_history2" target="_blank" rel="noreferrer">تيك توك</a>
+    <a href="https://wa.me/201551095230" target="_blank" rel="noreferrer">واتساب</a>
+  </nav>
+  <p class="copy">© <span id="yr"></span> الجغرافيا والتاريخ — ميس دنيا نور</p>
+</footer>
+
+<script>
+console.info("geo-landing build: interactive-flashlight + scroll-entrance");
+
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id), clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const narrow=matchMedia("(max-width:820px)").matches;
+const weak=(navigator.hardwareConcurrency||4)<=4||(navigator.deviceMemory||4)<=4;
+const lite=!/[?&]q=high/.test(location.search)&&(reduced||narrow||weak);
+if(lite)document.documentElement.classList.add("lite");
+const stills=reduced||narrow; /* الفيديو بيتحكم فيه السكرول على الأجهزة القديمة كمان؛ الصور الثابتة بس للموبايل وتقليل الحركة */
+$("yr").textContent=new Date().getFullYear();
+
+/* ---------- سماء تفاعلية (canvas 2D خفيف، بتتوقف لما الفراغ يختفي) ---------- */
+const cv=$("stars"),cg=cv.getContext("2d");
+let SW=0,SH=0,STARS=[],PARTS=[],RINGS=[],METEORS=[],lastT=0,nextMeteor=0,lastSpawn=0,tick=0,skyOn=true;
+let px=-9999,py=-9999,pm=false;
+function initSky(){SW=cv.width=innerWidth;SH=cv.height=innerHeight;
+ let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ const n=lite?130:260;STARS=[];
+ for(let i=0;i<n;i++){const z=.25+r()*.75;STARS.push({x:r()*(SW+40)-20,y:r()*SH*.92,z,r:z>.8?1.6:z>.5?1.1:.7,a:.3+r()*.7,sp:.0008+r()*.002,ph:r()*6.28,c:r()<.18?1:0})}
+ nextMeteor=performance.now()+9000;drawSky(performance.now(),true)}
+function drawSky(now,st){
+ cg.clearRect(0,0,SW,SH);
+ const ox=st?0:-cx*34,oy=st?0:-cy*22,live=!st&&pm;let last="";
+ for(const s of STARS){let x=s.x+ox*s.z,y=s.y+oy*s.z;
+  if(live){const dx=x-px,dy=y-py,d2=dx*dx+dy*dy;if(d2<16900){const d=Math.sqrt(d2)||1,f=1-d/130,k=f*f*26*s.z;x+=dx/d*k;y+=dy/d*k}}
+  cg.globalAlpha=st?s.a:s.a*(.6+.4*Math.sin(now*s.sp+s.ph));
+  const col=s.c?"#D3B58A":"#F4F6F8";if(col!==last){cg.fillStyle=col;last=col}
+  if(s.r>=1.5){cg.beginPath();cg.arc(x,y,s.r,0,6.283);cg.fill()}else cg.fillRect(x,y,s.r*1.4,s.r*1.4)}
+ if(st){cg.globalAlpha=1;return}
+ const dt=Math.min(50,now-lastT||16);lastT=now;
+ if(now>nextMeteor&&!METEORS.length){METEORS.push({x:SW*(.35+Math.random()*.65),y:SH*Math.random()*.35,t:0});nextMeteor=now+16000+Math.random()*16000}
+ for(let i=METEORS.length-1;i>=0;i--){const m=METEORS[i];m.t+=dt;if(m.t>750){METEORS.splice(i,1);continue}
+  const hx=m.x-.9*m.t,hy=m.y+.42*m.t,tx=hx+150,ty=hy-70,g=cg.createLinearGradient(hx,hy,tx,ty),A=1-m.t/750;
+  g.addColorStop(0,`rgba(244,246,248,${A.toFixed(2)})`);g.addColorStop(1,"rgba(244,246,248,0)");
+  cg.globalAlpha=1;cg.strokeStyle=g;cg.lineWidth=1.6;cg.beginPath();cg.moveTo(hx,hy);cg.lineTo(tx,ty);cg.stroke()}
+ for(let i=PARTS.length-1;i>=0;i--){const q=PARTS[i];q.t+=dt;if(q.t>=q.life){PARTS.splice(i,1);continue}
+  q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=.985;q.vy*=.985;const k=1-q.t/q.life;
+  cg.globalAlpha=k;cg.fillStyle=q.c;cg.fillRect(q.x,q.y,q.r*k+.5,q.r*k+.5)}
+ cg.globalAlpha=1}
+function burst(){} /* بدون تأثيرات عند الضغط */
+addEventListener("resize",()=>{clearTimeout(initSky.t);initSky.t=setTimeout(initSky,200)});
+
+/* ---------- scene builder ---------- */
+const stage=$("lstage"),env=$("env");
+const ENV=[["الأرض",0],["الجبال",.24],["الغابات",.55],["الصحراء",.7],["الجليد",.85]];
+const chips=ENV.map(([n])=>{const t=document.createElement("span");t.textContent=n;env.appendChild(t);return t});
+const phrases=[...stage.querySelectorAll(".phrase")];
+const intro=$("intro");
+
+/* ---------- فيديو يتحكم فيه السكرول ---------- */
+const vid=$("video"),simgs=[...document.querySelectorAll("#stills .still")];
+let vReady=false,vTried=false,vCur=0,vTarget=0,vFallback=false;
+function tryVideo(){if(vTried)return;vTried=true;
+ if(stills){stage.classList.add("stl");simgs.forEach(i=>{if(i.dataset.src)i.src=i.dataset.src});return}
+ vid.addEventListener("loadedmetadata",()=>{vReady=true;try{vid.currentTime=.001}catch(e){}dirty=true},{once:true});
+ vid.addEventListener("error",()=>{vReady=false;stage.classList.remove("buf");
+  if(!vFallback&&vid.dataset.orig){vFallback=true;vid.src=vid.dataset.orig;vid.load();return}
+  stage.classList.add("stl");simgs.forEach(i=>{if(i.dataset.src&&!i.getAttribute("src"))i.src=i.dataset.src});dirty=true
+ });
+ vid.addEventListener("play",()=>vid.pause()); /* مفيش تشغيل تلقائي أبدًا */
+ vid.addEventListener("waiting",()=>stage.classList.add("buf"));
+ vid.addEventListener("seeked",()=>{stage.classList.remove("buf");dirty=true});
+ vid.addEventListener("canplay",()=>stage.classList.remove("buf"));
+ vid.preload="auto";vid.src=vid.dataset.src;vid.load()}
+
+/* ---------- المحيط: فيديو واحد يتحكم فيه السكرول ---------- */
+const ov=$("ovideo"),ustage=$("ustage"),osts=[...document.querySelectorAll("#ostills .ostill")],oOut=$("oout"),ostillsEl=$("ostills"),uw=$("uw");
+const OFPS=24;let oReady=false,oTried=false,oCur=0,oTarget=0;
+function tryOcean(){if(oTried)return;oTried=true;
+ if(stills){ustage.classList.add("stl");osts.forEach(i=>{if(i.dataset.src)i.src=i.dataset.src});return}
+ ov.addEventListener("loadedmetadata",()=>{oReady=true;try{ov.currentTime=0.001}catch(e){}dirty=true},{once:true});
+ ov.addEventListener("error",()=>{oReady=false;ustage.classList.remove("buf");ustage.classList.add("stl");osts.forEach(i=>{if(i.dataset.src&&!i.getAttribute("src"))i.src=i.dataset.src});dirty=true});
+ ov.addEventListener("play",()=>ov.pause()); /* مفيش تشغيل تلقائي أبدًا */
+ ov.addEventListener("waiting",()=>ustage.classList.add("buf"));
+ ov.addEventListener("seeked",()=>{ustage.classList.remove("buf");dirty=true});
+ ov.addEventListener("canplay",()=>ustage.classList.remove("buf"));
+ ov.poster=ov.dataset.poster;ov.preload="auto";ov.src=ov.dataset.src;ov.load()}
+
+/* ---------- من آخر مشهد جليد إلى المحيط ----------
+   ZW = طول التقريب بعدد الشاشات (لازم يساوي --zw في الـCSS)، TAIL = جزء مسار المحيط اللي بعد ما يظهر ويسبق بداية الفيديو.
+   المشهدان بيتثبّتوا بالـCSS نفسه (sticky)؛ السكرول بس بيتحكم في التقريب وظهور المحيط. */
+const ZW=1.8,TAIL=1.08,ZMAX=.75;
+const lstageEl=$("lstage");
+function applyZoom(){
+ const H=innerHeight,w=clamp((-lt.getBoundingClientRect().top-(lt.offsetHeight-H-ZW*H))/(ZW*H));
+ lstageEl.classList.toggle("zout",w>.02);
+ const ez=w*w*(3-2*w);
+ lstageEl.style.transform=(w>0&&!reduced)?`scale(${(1+ZMAX*ez).toFixed(4)})`:"";
+ const f=clamp((w-.5)/.45),e=f*f*(3-2*f); /* المحيط يظهر في النصف التاني من التقريب */
+ ustage.style.opacity=e.toFixed(3);ustage.style.visibility=e>0?"visible":"hidden";
+ const z=(e>0&&e<1&&!reduced)?`scale(${(1.3-.3*e).toFixed(4)})`:"";ov.style.transform=z;ostillsEl.style.transform=z}
+
+/* ---------- حلقة التحديث الواحدة ---------- */
+const spotEl=$("spot"),orbsEl=$("orbs"),orbEls=[...document.querySelectorAll(".orb")];
+const H=$("h1w"),voidEl=$("void"),heroIn=$("heroIn"),hint=$("hint"),starsEl=$("stars"),stillsEl=$("stills");
+let dirty=true,inL=false,inU=false,inH=false,mx=0,my=0,cx=0,cy=0,vis=false;
+const lt=$("lands"),ut=$("sea");
+let HOLD=.45;const readHold=()=>{const v=parseFloat(getComputedStyle(lt).getPropertyValue("--hold"));HOLD=isFinite(v)?v/100:.45};readHold(); /* مسار تثبيت الفراغ قبل ما يبدأ يخرج (من CSS: --hold) */
+const prog=(el)=>clamp(-el.getBoundingClientRect().top/(el.offsetHeight-innerHeight));
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+ if(e.target===lt){inL=e.isIntersecting;syncVoid();if(inL)setTimeout(tryVideo,700)}else if(e.target===ut)inU=e.isIntersecting;dirty=true}),{rootMargin:"60% 0px"});
+[lt,ut].forEach(x=>io.observe(x));
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){tryOcean();o.disconnect()}},{rootMargin:"300% 0px"}).observe(ut); /* تحميل الفيديو قبل الوصول بحوالي ٣ شاشات */
+/* ---------- الرحلة التاريخية: فيديو واحد يتحكم فيه السكرول ----------
+   الأزمنة (بالثواني) مقاسة من الفيديو نفسه: ٦ مشاهد، بينها تلاشٍ (dissolve) مدته ~٠٫٧ث، ومنتصف كل تلاشٍ هو حد العصر.
+   HA/HR/HX لازم تساوي --ov/--rv/--ex في الـCSS (بوحدة الشاشة). */
+const ERAS=[{s:0,e:10.05,ar:"وادي النيل",en:"The Nile Valley"},{s:10.05,e:20.05,ar:"مصر القديمة",en:"Ancient Egypt"},{s:20.05,e:30.1,ar:"اليونان القديمة",en:"Ancient Greece"},{s:30.1,e:40.05,ar:"روما",en:"Rome"},{s:40.05,e:50.15,ar:"الحضارة الإسلامية",en:"Islamic Civilization"},{s:50.15,e:60.1667,ar:"أوروبا في العصور الوسطى",en:"Medieval Europe"},{s:60.1667,e:70.1667,ar:"الثورة الصناعية",en:"The Industrial Revolution"},{s:70.1667,e:80.1667,ar:"العصر الحديث",en:"The Modern Era"}];
+const STT=[.1,9,10.9,19,20.9,29,30.9,39,40.9,49,50.9,59.9,60.1667,69.1667,70.1667,79.1667]; /* أزمنة الصور الثابتة (موبايل/تقليل الحركة) */
+const HA=.85,HR=.7,HX=.9,HDUR=80.1667,HFPS=30,sm=x=>x*x*(3-2*x);
+/* مقاطع الفيديو (بالزمن العام للتايم لاين): الأول هو الفيديو الأصلي (٦ عصور، ٣٠fps، فيه الـdissolve جاهز)، وبعده مقطعان منفصلان ٢٤fps:
+   الثورة الصناعية والعصر الحديث. w = إيقاع السكرول (١ = نفس إيقاع العصور الأصلية ≈١٠٦vh لكل ١٠ث؛
+   العصر الحديث ١٫٥× عشان تطورات كتير). لازم --vd في الـCSS يتناسب مع مجموع أوزان المقاطع الفعلية. hd = نصف عرض الاختفاء (ثانية) حوالين حد المقطع. */
+const HSEG=[{s:0,e:60.1667,fps:30,w:1},{id:"hvideo2",s:60.1667,e:70.1667,fps:24,w:1,hd:.35},{id:"hvideo3",s:70.1667,e:80.1667,fps:24,w:1.5,hd:.35}];
+const HV_ON=!reduced,HV_MAX=7.5,HV_ACC=80; /* حد أقصى ٧٫٥ ثوانٍ من الفيديو لكل ثانية فعلية، مع هامش يمنع تجاوز ٨ بسبب تفاوت الإطارات. */
+const HLEAD=12; /* بنحمّل المقطع الجاهز التالي قبل بدايته بـ١٢ث (≈١٢٨vh)، مش كلها مرة واحدة */
+const HCUM=[0];HSEG.forEach((g,i)=>HCUM.push(HCUM[i]+(g.e-g.s)*g.w));const HW=HCUM[HSEG.length];
+const fracToT=f=>{const x=clamp(f)*HW;let i=0;while(i<HSEG.length-1&&x>=HCUM[i+1])i++;const g=HSEG[i];return g.s+(x-HCUM[i])/g.w}; /* تقدّم السكرول ← الزمن العام */
+const tToFrac=t=>{let i=0;while(i<HSEG.length-1&&t>=HSEG[i+1].s)i++;const g=HSEG[i];return(HCUM[i]+clamp((t-g.s)/(g.e-g.s))*(g.e-g.s)*g.w)/HW}; /* والعكس (للبوّابات) */
+const hs=$("hist"),hstage=$("hstage"),hv=$("hvideo"),hfade=$("hfade"),htitle=$("htitle"),tlEl=$("tl"),tlFill=$("tlfill"),hstillsEl=$("hstills"),hsts=[...document.querySelectorAll("#hstills .hstill")];
+const tlLis=ERAS.map(e=>{const li=document.createElement("li"),t=document.createElement("span");t.className="tt";t.textContent=/^ar/i.test(document.documentElement.lang||"ar")?e.ar:e.en;li.appendChild(t);$("tlol").appendChild(li);return li});
+let hReady=false,hTried=false,hFallback=false,hCur=0,hTarget=0,inHi=false,tlA=-2,tlF=-1,hNeed=false,hSf=false,tlBase=0,hVel=0,hWas=false,hEverStarted=false,hDir=1,hPrevY=scrollY,hDrawn=-1,hNavUntil=0;
+HSEG[0].el=hv;HSEG.forEach(g=>{if(g.id){g.el=$(g.id);g.src=g.el.dataset.src}g.el.addEventListener("loadstart",()=>{g._ft=null})}); /* إعادة تحميل المصدر تصفّر الموضع: نلغي الـseek المحفوظ */
+function applyTl(t){let a=0;ERAS.forEach((e,i)=>{if(t>=e.s)a=i});
+ if(a!==tlA){tlLis.forEach((li,i)=>{li.classList.toggle("on",i===a);li.classList.toggle("done",i<a);if(i===a)li.setAttribute("aria-current","step");else li.removeAttribute("aria-current")});tlA=a}
+ const e=ERAS[a],f=(a+clamp((t-e.s)/(e.e-e.s)))/ERAS.length; /* التقدّم = موضع الفيديو الفعلي، والنقاط عند بداية كل عصر بالضبط */
+ if(Math.abs(f-tlF)>.0004){tlFill.style.transform=`scaleY(${f.toFixed(4)})`;tlF=f}}
+function setHStills(t){let i=0;while(i<STT.length-2&&t>=STT[i+1])i++;
+ const f=clamp((t-STT[i])/(STT[i+1]-STT[i]));hsts.forEach((im,k)=>{im.style.opacity=(k===i?1-f:k===i+1?f:0).toFixed(3)})}
+
+/* مقاطع العصور الجديدة: تحميل مسبق متدرّج + dissolve مربوط بالسكرول + seek على حدود الإطارات (نفس أسلوب الفيديو الأصلي) داخل نفس حلقة الصفحة */
+function segLoad(g){if(g.ld||stills||!g.el)return;g.ld=1;const el=g.el;
+ el.addEventListener("loadedmetadata",()=>{try{el.currentTime=.001}catch(e){}},{once:true});
+ el.addEventListener("loadeddata",()=>{if(g.ld!==1)return;clearTimeout(g.timer);g.ld=2;dirty=true},{once:true});
+ el.addEventListener("error",()=>{if(g.ld!==1)return;clearTimeout(g.timer);g.ld=3;dirty=true});
+ g.timer=setTimeout(()=>{if(g.ld===1){g.ld=3;try{el.pause()}catch(e){}dirty=true}},15000);
+ el.addEventListener("play",()=>el.pause()); /* مفيش تشغيل تلقائي أبدًا */
+ el.addEventListener("seeked",()=>{dirty=true});
+ el.preload="auto";el.src=g.src;el.load()}
+/* لا نعبر إلى مقطع جديد قبل أن يصبح جاهزًا؛ عند فشل التحميل نسمح بالمرور على الصور الاحتياطية. */
+function hLimit(next){
+ for(let i=1;i<HSEG.length;i++){
+  const g=HSEG[i],edge=g.s-(g.hd||0);
+  if(!g.ld&&next>=g.s-HLEAD&&next<=g.e+HLEAD)segLoad(g);
+  if(g.ld!==2&&g.ld!==3){
+   const backEdge=g.e+(HSEG[i+1]?.hd||0);
+   if(hCur<=edge&&next>edge)return {t:Math.max(hCur,edge-.002),blocked:true};
+   if(hCur>=backEdge&&next<backEdge)return {t:Math.min(hCur,backEdge+.002),blocked:true};
+  }
+ }
+ return {t:next,blocked:false};
+}
+/* التايم لاين يختفي تدريجيًا عند خروج مشهد التاريخ، لا عند ظهور مشهد كتاب غير موجود. */
+function tlPaint(){const v=tlBase;tlEl.style.opacity=v.toFixed(3);tlEl.style.visibility=v>0?"inherit":"hidden"}
+function hSegTick(t){ /* التحميل والظهور والـseek كلها تتبع رأس التشغيل الفعلي، لا هدف السكرول البعيد. */
+ let need=false,bad=false;
+ HSEG.forEach((g,i)=>{if(!i){g.op=1;return}
+  if(!g.ld&&t>=g.s-HLEAD&&t<=g.e+HLEAD)segLoad(g); /* تحميل مسبق حول رأس التشغيل في الاتجاهين */
+  let op=sm(clamp((t-(g.s-g.hd))/(2*g.hd)));
+  if(g.ld===3){if(t>=g.s-g.hd&&t<=g.e+(HSEG[i+1]?HSEG[i+1].hd+HSEG[i+1].s-g.e:1e9))bad=true;op=0} /* فشل التحميل: صور ثابتة بدل الفيديو */
+  else if(g.ld!==2){if(t>=g.s-g.hd-.03&&t<=g.e+(HSEG[i+1]?HSEG[i+1].hd:0))need=true;op=0} /* لسه مش جاهز: السابق يفضل ظاهر (آخر إطار) والمؤشر يظهر، من غير إطار أسود */
+  g.op=op});
+ HSEG.forEach((g,i)=>{const cov=i<HSEG.length-1&&HSEG[i+1].op>=.999,vis=!cov&&(i===0||g.op>.001);
+  if(g.vis!==vis){g.vis=vis;g.el.style.visibility=vis?"inherit":"hidden"}
+  if(i){const o=+g.op.toFixed(3);if(g._o!==o){g._o=o;g.el.style.opacity=o}}
+  const rdy=i?g.ld===2:hReady,el=g.el;if(!vis||!rdy||!el.duration)return;
+  const lt=clamp(t-g.s,0,g.e-g.s),ft=Math.min(el.duration-.05,Math.round(lt*g.fps)/g.fps+.002);
+  if(g._ft!==ft&&!el.seeking){g._ft=ft;el.currentTime=ft}});
+ if(need!==hNeed){hNeed=need;hstage.classList.toggle("buf2",need)}
+ if(bad!==hSf){hSf=bad;hstage.classList.toggle("sf",bad);if(bad)hsts.forEach(im=>{if(im.dataset.src&&!im.getAttribute("src"))im.src=im.dataset.src})}
+ if(bad||hstage.classList.contains("stl"))setHStills(t);
+}
+function tryHist(){if(hTried)return;hTried=true;
+ if(stills){hstage.classList.add("stl");hsts.forEach(i=>{if(i.dataset.src)i.src=i.dataset.src});return}
+ hv.addEventListener("loadedmetadata",()=>{hReady=true;try{hv.currentTime=.001}catch(e){}dirty=true},{once:true});
+ hv.addEventListener("error",()=>{hReady=false;hstage.classList.remove("buf","buf2");
+  if(!hFallback&&hv.dataset.orig){hFallback=true;hv.src=hv.dataset.orig;hv.load();return}
+  hstage.classList.add("stl");hsts.forEach(i=>{if(i.dataset.src&&!i.getAttribute("src"))i.src=i.dataset.src});dirty=true
+ });
+ hv.addEventListener("play",()=>hv.pause()); /* مفيش تشغيل تلقائي أبدًا */
+ hv.addEventListener("waiting",()=>hstage.classList.add("buf"));
+ hv.addEventListener("seeked",()=>{hstage.classList.remove("buf");dirty=true});
+ hv.addEventListener("canplay",()=>hstage.classList.remove("buf"));
+ hv.preload="auto";hv.src=hv.dataset.src;hv.load()}
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){tryHist();o.disconnect()}},{rootMargin:"300% 0px"}).observe(hs);
+new IntersectionObserver(es=>es.forEach(e=>{inHi=e.isIntersecting;dirty=true}),{rootMargin:"60% 0px"}).observe(hs);
+/* مراحل المسار (s = المسافة من بداية تثبيت المشهد): [0..HA] غطاء كحلي يبلع المحيط ويظهر العنوان → [HA..HA+HR] الغطاء ينقشع على لقطة الفجر الأولى
+   → الفيديو نفسه (التايم لاين يظهر) → تثبيت آخر إطار ثم خروج ناعم إلى كحلي الفوتر */
+let HDELAY=170;const readDelay=()=>{HDELAY=parseFloat(getComputedStyle(hs).getPropertyValue("--delay"))||170};readDelay();
+function applyHist(){
+ const VH=innerHeight,delay=HDELAY/100*VH,s=-hs.getBoundingClientRect().top-delay,total=hs.offsetHeight-VH-delay,A=HA*VH,R=HR*VH,X=HX*VH;
+ hstage.style.visibility=s>=0?"visible":"hidden";if(s<0){hTarget=0;return}
+ const cin=sm(clamp(s/(.6*A))),rev=sm(clamp((s-A-.08*R)/(.92*R))),ex=sm(clamp((s-(total-.62*X))/(.62*X))),cov=Math.max(1-rev,ex);
+ hstage.style.opacity=cin.toFixed(3);hfade.style.opacity=cov.toFixed(3);uw.style.pointerEvents=cov>.4?"none":"";
+ const tin=sm(clamp((s-.5*A)/(.5*A))),tout=sm(clamp((s-A)/(.55*R)));
+ htitle.style.opacity=(tin*(1-tout)).toFixed(3);if(!reduced)htitle.style.transform=`translate3d(0,${(((1-tin)*2.5)-tout*2.5).toFixed(2)}vh,0)`;
+ hTarget=clamp((s-(A+R))/(total-X-(A+R)));
+ tlBase=sm(clamp((s-A-.45*R)/(.5*R)))*(1-ex);tlPaint();
+ if(!reduced){const z=rev<1?`scale(${(1.08-.08*rev).toFixed(4)})`:"";HSEG.forEach(g=>g.el.style.transform=z);hstillsEl.style.transform=z}
+ if(!stills&&!hReady)applyTl(fracToT(hTarget));tlPaint()}
+
+/* ---------- فيديو المنصة (بدل مشهد الغروب): يتحكم فيه السكرول بالكامل ----------
+   مسار مثبّت: [0..PL_IN] الكحلي (نهاية رحلة التاريخ) يتحوّل لأول إطار بالـfade ← الفيديو يتقدّم مع السكرول (للأمام والخلف، بلا أي تشغيل تلقائي) ← يثبت على آخر إطار PL_HOLD ← خروج ناعم لكحلي الفوتر.
+   نفس أسلوب المحيط: ملف scrub (إطار مفتاحي كل إطارين؛ الأصلي احتياطي) + seek واحد في كل مرة داخل حلقة الصفحة الواحدة، فمفيش تكديس طلبات مع السكرول السريع. */
+const pl=$("platform"),pstage=$("pstage"),pv=$("pvideo");
+const PL_IN=.9,PL_OUT=.9,PL_HOLD=.35,PLFPS=24; /* بالشاشات */
+let plSrc=0,plReady=false,plFb=false,plCur=0,plTarget=0,inP=false,plShown=null,plVis=null; /* plSrc: ٠ لسه، ١ تحميل بدأ، ٣ فشل (يفضل الإطار الأول ثابت) */
+function plLoad(){if(plSrc||reduced)return;plSrc=1; /* تقليل الحركة: الإطار الأول ثابت بس */
+ pv.addEventListener("loadedmetadata",()=>{plReady=true;try{pv.currentTime=.001}catch(e){}dirty=true},{once:true});
+ pv.addEventListener("error",()=>{plReady=false;if(!plFb&&pv.dataset.orig){plFb=true;pv.src=pv.dataset.orig;pv.load();return}plSrc=3;dirty=true});
+ pv.addEventListener("play",()=>pv.pause()); /* مفيش تشغيل تلقائي أبدًا */
+ pv.addEventListener("seeked",()=>{dirty=true});
+ pv.preload="auto";pv.src=pv.dataset.src;pv.load()}
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){plLoad();o.disconnect()}},{rootMargin:"300% 0px"}).observe(pl); /* تحميل قبل الوصول بحوالي ٣ شاشات */
+new IntersectionObserver(es=>es.forEach(e=>{inP=e.isIntersecting;dirty=true}),{rootMargin:"60% 0px"}).observe(pl);
+function applyPlat(){
+ const VH=innerHeight,r=pl.getBoundingClientRect(),s=-r.top,total=Math.max(1,pl.offsetHeight-VH),IN=PL_IN*VH,OUT=PL_OUT*VH;
+ const op=+Math.min(sm(clamp(s/IN)),1-sm(clamp((s-(total-OUT))/OUT))).toFixed(3);
+ if(plShown!==op){plShown=op;pv.style.opacity=op}
+ const vis=op>.002&&r.top<VH&&r.bottom>0; /* المشهد كله hidden لما يكون برّه الشاشة أو شفاف: مستحيل يغطّي اللي بعده */
+ if(plVis!==vis){plVis=vis;pstage.style.visibility=vis?"visible":"hidden";pv.style.display=vis?"":"none"} /* وعنصر الفيديو نفسه display:none برّه الشاشة: بعض المتصفحات بترسم طبقة الفيديو فوق أي حاجة */
+ plTarget=clamp((s-IN)/Math.max(1,total-OUT-PL_HOLD*VH-IN))} /* تقدّم الفيديو: يبدأ لما الـfade يخلص، ويخلص قبل الخروج بـPL_HOLD */
+/* ---------- هيرو الخريطة المخفية: كشّاف تفاعلي + كشف مربوط بالسكرول ----------
+   الخريطة (WebP) طبقتين: خافتة (تحت الظلام) ومضاءة. الكشّاف نافذة بقطر ثابت (CN_D) مُقنّعة بتدرّج ناعم بتتحرّك بـtransform بس،
+   والخريطة المضاءة بداخلها بتتحرّك عكسها (بإزاحة صحيحة للنافذة) فتفضل مطابقة للخافتة بالبكسل.
+   مفيش أي مؤقّت بيكشف الخريطة: الكشف كله دالة في السكرول داخل مسار مثبّت (R = CN_RF من المسار ≈ ١٢٠vh) فيرجع كما كان لما تطلع للخلف،
+   وبعده الخروج للفراغ. زر «متابعة» بيسكرول (سلس) لنهاية الكشف ثم للمرحلة التالية. جوّه نفس حلقة الصفحة (مفيش حلقة جديدة). */
+const CNL=[{"t":"المحيط الأطلسي","x":35.93,"y":31.3,"k":"o"},{"t":"المحيط الهندي","x":69.36,"y":70.96,"k":"o"},{"t":"المحيط الهادئ","x":12.4,"y":52,"k":"o"},{"t":"المحيط المتجمد الشمالي","x":55.21,"y":2.1,"k":"o"},{"t":"المحيط الجنوبي","x":52.65,"y":96.66,"k":"o"},{"t":"أفريقيا","x":51.56,"y":55.12,"k":"c"},{"t":"آسيا","x":73.12,"y":23.43,"k":"c"},{"t":"أوروبا","x":51.34,"y":18.58,"k":"c"},{"t":"أمريكا الشمالية","x":17.8,"y":24.14,"k":"c"},{"t":"أمريكا الجنوبية","x":26.72,"y":65.91,"k":"c"},{"t":"أستراليا","x":86.09,"y":75.3,"k":"c"},{"t":"خط الاستواء","x":26.56,"y":56.2,"k":"l"},{"t":"مدار السرطان","x":27.84,"y":39.55,"k":"l"},{"t":"مدار الجدي","x":30.77,"y":73.27,"k":"l"}];
+const cnStage=$("cs"),cnWrap=$("cwrap"),cnBox=$("cbox"),cnDim=$("cdim"),cnLit=$("clit"),cnSpot=$("cspot"),cnIn=$("cin"),cnScrim=$("cscrim"),cnExit=$("cexit"),cnGlow=$("cglow"),cnUi=$("cui"),cnTrack=$("cine"),cnBar=$("cbar"),cnInst=$("cinst"),cnBtn=$("ccont");
+[cnLit,cnIn].forEach(c=>{const d=document.createElement("div");d.className="clbls";d.setAttribute("aria-hidden","true");d.style.cssText="position:absolute;inset:0";
+ CNL.forEach(l=>{const s=document.createElement("span");s.className="cl-"+l.k;s.textContent=l.t;s.style.left=l.x+"%";s.style.top=l.y+"%";d.appendChild(s)});c.appendChild(d)});
+const cnAR=matchMedia("(pointer:coarse)").matches,E3=x=>x*x*(3-2*x),CN_D=300,CN_RATIO=1.9884,CN_RF=.63;
+const cnJS=cnTrack.classList.contains("cj");
+let cnState="exploring",cnJe=0,cnT0=0,cnDA=3000,cnDB=1800,cnY0=0,cnY1=0,cnSafe=0,cnUser=false,cnHadFocus=false,cnLis=false,cnTY=0; /* exploring → checkpoint → travelling → arrived */
+let cnMoved=false,cnPX=0,cnPY=0,cnSX=0,cnSY=0,cnBX=0,cnBY=0,cnW=1,cnH=1,cnK=1,cnLX=-1,cnLY=-1,cnLK=-1,cnSpotVis=true,cnInView=false,cnExitP=0,cnRv=0,cnRev=false,cnIdle=false,cnLastAct=performance.now(),cnScrimB=0;
+const cnO=(el,v)=>{v=+v.toFixed(3);if(el._o!==v){el._o=v;el.style.opacity=v}};
+function cnGeom(){ /* هندسة الخريطة بالحساب (مش من getBoundingClientRect) عشان ما تتأثرش بتحويلات الخروج */
+ cnW=cnStage.clientWidth||innerWidth;cnH=cnStage.clientHeight||innerHeight;
+ const bw=Math.max(cnW,cnH*CN_RATIO),bh=bw/CN_RATIO;
+ cnBX=(cnW-bw)/2;cnBY=(cnH-bh)/2;
+ cnSpot.style.width=cnSpot.style.height=CN_D+"px";
+ cnIn.style.width=bw+"px";cnIn.style.height=bh+"px";cnStage.style.setProperty("--mw",bw+"px");
+ if(!cnMoved){cnSX=cnPX=cnW/2;cnSY=cnPY=cnH*.52}
+ cnLX=-1}
+function cnPlace(k){const S=CN_D,X=Math.round(cnSX-S/2),Y=Math.round(cnSY-S/2); /* X,Y صحيحين: النافذة والخريطة بداخلها بيتحرّكوا بنفس الإزاحة بالضبط */
+ cnSpot.style.transform=`translate3d(${X}px,${Y}px,0) scale(${k.toFixed(3)})`;
+ cnIn.style.transform=`translate3d(${(S/2+(cnBX-X-S/2)/k).toFixed(2)}px,${(S/2+(cnBY-Y-S/2)/k).toFixed(2)}px,0) scale(${(1/k).toFixed(4)})`}
+function cnScrimSet(){cnO(cnScrim,cnScrimB*(1-E3(clamp(cnExitP/.5))))}
+const cnStars=$("cstars"),cnC1=$("cst1"),cnC2=$("cst2"),cnC3=$("cst3"),cnSeam=$("cseam"),cnG1=$("cgal1"),cnG2=$("cgal2"),cnWarp=$("cwarp");let cnStOn=false,cnStDone=false,cnFl=0;
+function cnStarsInit(){ /* بلاطات النجوم: تتولّد مرة واحدة وقت الخمول بنفس ألوان وكثافة نجوم الفراغ (أبيض + ١٨٪ رملي) عشان الانتقال يدوب فيه */
+ if(cnStDone)return;cnStDone=true;
+ const dpr=Math.min(cnAR?1.25:1.5,devicePixelRatio||1),k=lite?.55:1;let sd=11;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ const mk=(el,W,H,n,rad,aMin,glow)=>{const c=document.createElement("canvas");c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);const g=c.getContext("2d");g.scale(dpr,dpr);
+  for(let i=0;i<n;i++){const x=r()*W,y=r()*H,a=aMin+r()*(1-aMin),warm=r()<.18,rr=rad*(.75+r()*.5),col=warm?"#D3B58A":"#F4F6F8";
+   for(const ox of[-W,0,W])for(const oy of[-H,0,H]){const X=x+ox,Y=y+oy;if(X<-8||X>W+8||Y<-8||Y>H+8)continue; /* نسخ ملفوفة عند الحواف: البلاطات تتكرّر من غير قطع */
+    if(glow){const gr=g.createRadialGradient(X,Y,0,X,Y,rr*4);gr.addColorStop(0,warm?"rgba(211,181,138,.5)":"rgba(185,206,219,.45)");gr.addColorStop(1,"rgba(185,206,219,0)");g.globalAlpha=a*.8;g.fillStyle=gr;g.beginPath();g.arc(X,Y,rr*4,0,6.283);g.fill()}
+    g.globalAlpha=a;g.fillStyle=col;g.beginPath();g.arc(X,Y,rr,0,6.283);g.fill()}}
+  const put=u=>{el.style.backgroundImage=`url(${u})`;el.style.backgroundSize=W+"px "+H+"px"};
+  if(c.toBlob)c.toBlob(b=>b&&put(URL.createObjectURL(b)));else put(c.toDataURL("image/png"))};
+ mk(cnC1,520,440,Math.round(25*k),.55,.3,false);   /* بعيدة ودقيقة */
+ mk(cnC2,700,580,Math.round(30*k),.9,.4,false);    /* متوسطة */
+ mk(cnC3,1000,760,Math.round(12*k),1.5,.6,true)}    /* قليلة وأسطع بهالة ناعمة */
+(window.requestIdleCallback||(f=>setTimeout(f,900)))(cnStarsInit,{timeout:2500});
+function cnStarsUpdate(ex){
+ cnO(cnSeam,E3(clamp((ex-.55)/.45)));
+ const on=ex>.1;if(on!==cnStOn){cnStOn=on;cnStars.classList.toggle("on",on)}
+ if(!on)return;
+ cnO(cnC1,E3(clamp((ex-.22)/.5)));cnO(cnC2,E3(clamp((ex-.3)/.5)));cnO(cnC3,E3(clamp((ex-.42)/.5))); /* القريبة الألمع بتظهر آخرًا */
+ const f=cnFl; /* f = تقدّم الرحلة (٠..١) وقت الضغط على الزر فقط؛ خارجها ٠ فيفضل الشكل الأصلي المربوط بالسكرول */
+ if(!reduced){cnC1.style.transform=`translate3d(0,${(-ex*5).toFixed(2)}vh,0) scale(${(1+.7*f).toFixed(3)})`;
+  cnC2.style.transform=`translate3d(0,${(-ex*10).toFixed(2)}vh,0) scale(${(1+.05*ex+1.6*f).toFixed(3)})`;
+  cnC3.style.transform=`translate3d(0,${(-ex*14).toFixed(2)}vh,0) scale(${(1+.12*ex+3.2*f).toFixed(3)})`;
+  /* عمق: خطوط سرعة من المركز + مجرّتين بتقرّب وتعدّي على الجنب */
+  const bell=Math.sin(Math.PI*clamp(f*1.05));cnO(cnWarp,.8*bell*(f>0?1:0));cnWarp.style.transform=`scale(${(.55+1.9*f*f).toFixed(3)}) rotate(${(f*14).toFixed(2)}deg)`;
+  cnO(cnG1,.85*Math.sin(Math.PI*clamp((f-.05)/.75)));cnG1.style.transform=`translate3d(${(-f*38).toFixed(1)}vw,${(-f*16).toFixed(1)}vh,0) scale(${(.35+3.4*f*f).toFixed(3)}) rotate(-18deg)`;
+  cnO(cnG2,.8*Math.sin(Math.PI*clamp((f-.25)/.75)));cnG2.style.transform=`translate3d(${(f*40).toFixed(1)}vw,${(f*18).toFixed(1)}vh,0) scale(${(.3+3.6*f*f).toFixed(3)}) rotate(22deg)`}} /* عمق: كل طبقة أسرع من اللي وراها */
+function cnLight(now,dt){ /* بيتنادى من حلقة الصفحة: الضوء يلحق الماوس/الإصبع، ومن غير حركة يتهادى وحده */
+ if(!cnJS||!cnInView||!cnSpotVis)return;
+ let tx=cnPX,ty=cnPY;
+ if(!cnMoved){const t=now/1000,w=cnW,h=cnH,A=cnAR?w*.3:Math.min(w,h)*.11;tx=w/2+Math.sin(t*.55)*A*(cnAR?1:1.5);ty=h*.5+Math.cos(t*.43)*A*(cnAR?1.8:.8)}
+ cnSX=damp(cnSX,tx,15,dt);cnSY=damp(cnSY,ty,15,dt);
+ if(Math.abs(cnSX-cnLX)<.05&&Math.abs(cnSY-cnLY)<.05&&cnK===cnLK)return;
+ cnLX=cnSX;cnLY=cnSY;cnLK=cnK;cnPlace(cnK)}
+function applyCine(){
+ const VH=innerHeight,r=cnTrack.getBoundingClientRect();
+ cnInView=!(r.bottom<-.2*VH||r.top>VH);if(!cnInView)return;
+ const total=Math.max(1,cnTrack.offsetHeight-VH),R=cnJS?total*CN_RF:0,held=cnState==="exploring"||cnState==="checkpoint",s=held?Math.min(clamp(-r.top,0,total),R):clamp(-r.top,0,total); /* في الاستكشاف/نقطة التوقف الكشف مقصور على R حتى لو حصل تجاوز لإطار واحد */
+ const rv=R>0?clamp(s/R):1,q=(a,b)=>clamp((rv-a)/(b-a));let ex=clamp((s-R)/Math.max(1,total-R));if(cnState==="travelling")ex=Math.max(ex,cnJe); /* الرحلة: ex بيتحرّك بالزمن مش بالسكرول */
+ cnRv=rv;cnExitP=ex;
+ /* ١) الكشف (rv): خافتة تضيء ← مضاءة تغطّي ← الكشّاف يكبر ويخبو ← النص يظهر */
+ cnO(cnDim,rv<.45?.1+.32*E3(q(0,.45)):.42+.58*E3(q(.45,.85)));cnDim.style.display=rv>=.9?"none":"";
+ cnO(cnLit,E3(q(.4,.9)));
+ cnK=1+.75*E3(q(.55,.9));const so=1-E3(q(.8,.95));cnO(cnSpot,so);cnSpotVis=so>.001;cnSpot.style.display=cnSpotVis?"":"none";
+ cnScrimB=.72*E3(q(.85,1));
+ if(rv>=.93&&!cnRev){cnRev=true;cnUi.classList.add("rev")}else if(rv<.86&&cnRev){cnRev=false;cnUi.classList.remove("rev")}
+ cnO(cnInst,1-clamp((rv-.2)/.35));
+ /* ٢) الخروج للفراغ (ex) */
+ const bo=1-clamp(ex/.2);cnO(cnBar,bo);cnBar.style.visibility=bo<.01?"hidden":"";
+ const rdy=held&&rv>=(cnBar.classList.contains("ready")?.95:.985);if(rdy!==cnBar.classList.contains("ready"))cnBar.classList.toggle("ready",rdy);
+ cnO(cnUi,1-clamp(ex/.35));cnO(cnWrap,1-.92*E3(clamp((ex-.2)/.55)));cnO(cnExit,E3(clamp((ex-.35)/.5)));cnScrimSet();cnStarsUpdate(ex);
+ if(!reduced){cnUi.style.transform=`translate3d(0,${(-4*clamp(ex/.35)).toFixed(2)}vh,0)`;cnWrap.style.transform=`scale(${(1+.6*E3(ex)).toFixed(4)})`;
+  cnGlow.style.transform=`translate3d(0,${((1-E3(clamp((ex-.1)/.65)))*45).toFixed(1)}vh,0)`}}
+cnGeom();addEventListener("resize",()=>{cnGeom();dirty=true});
+if(cnJS){ /* ماوس/قلم: pointer events. لمس: touch events (passive) عشان الضوء يتبع الإصبع والسكرول الرأسي يفضل شغّال طبيعي */
+ const onPt=e=>{if(e.pointerType==="touch")return;cnPX=e.clientX;cnPY=e.clientY;cnMoved=true;cnLastAct=performance.now()};
+ cnStage.addEventListener("pointermove",onPt,{passive:true});cnStage.addEventListener("pointerdown",onPt,{passive:true});
+ const onTc=e=>{const t=e.touches&&e.touches[0];if(!t||(e.target.closest&&e.target.closest("#ccont")))return;cnPX=t.clientX;cnPY=t.clientY;cnMoved=true;cnLastAct=performance.now()};
+ cnStage.addEventListener("touchstart",onTc,{passive:true});cnStage.addEventListener("touchmove",onTc,{passive:true})}
+/* ---------- نقطة التوقف + رحلة النجوم (آلة حالات: exploring → checkpoint → travelling → arrived) ----------
+   exploring/checkpoint: السكرول للأمام ممنوع بعد نهاية الكشف (Yc)؛ للخلف حرّ. المنع بـ: wheel/touchmove (غير passive، بس طول ما الحالة مش arrived) + مفاتيح التمرير
+   + scroll listener الأصلي كشبكة أمان (سحب الشريط، Find، إلخ). مفيش overflow:hidden ولا touch-action بيمنع الرجوع للخلف.
+   travelling: الزر بدأ الرحلة: ex بيتحرّك بالزمن جوّه حلقة الصفحة (مفيش حلقة جديدة) ثم نزول سلس للفراغ. arrived: كل شيء بيرجع طبيعي والمستمعات بتتشال. */
+const cnRoot=document.documentElement;
+const cnCheckY=()=>Math.round(cnTrack.getBoundingClientRect().top+scrollY+Math.max(1,cnTrack.offsetHeight-innerHeight)*(cnJS?CN_RF:0));
+const cnJump=y=>scrollTo({top:y,left:0,behavior:"instant"});
+const cnDelta=e=>e.deltaMode===1?e.deltaY*16:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;
+function cnEnforce(){
+ if(cnState==="travelling")return;
+ const y=scrollY,yc=cnCheckY();
+ if(cnState==="arrived"){if(y<yc-4){cnState="exploring";cnJe=cnFl=0;cnListen(true);dirty=true}}
+ else if(y>yc+1){ if(!cnUser)cnArrive(true); /* موضع مُسترجع (reload/رابط) قبل أي تفاعل: مش تخطّي */ else cnJump(yc) }
+ if(cnState!=="arrived")cnState=scrollY>=yc-2?"checkpoint":"exploring"}
+const cnWH=e=>{ if(e.ctrlKey)return;
+ if(cnState==="travelling"){e.preventDefault();return}
+ const dy=cnDelta(e);if(cnState==="arrived"||dy<=0)return;
+ const yc=cnCheckY(),y=scrollY;if(y>=yc-1||y+dy>=yc){e.preventDefault();if(y!==yc)cnJump(yc)}};
+const cnTS=e=>{if(e.touches[0])cnTY=e.touches[0].clientY};
+const cnTM=e=>{const t=e.touches[0];if(!t||!e.cancelable)return;const fwd=t.clientY<cnTY;cnTY=t.clientY;
+ if(cnState==="travelling"){e.preventDefault();return}
+ if(cnState!=="arrived"&&fwd&&scrollY>=cnCheckY()-1)e.preventDefault()};
+const cnKD=e=>{ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ const k=e.key,tg=e.target,tag=tg&&tg.tagName,typing=tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||(tg&&tg.isContentEditable),act=tag==="BUTTON"||tag==="A"||tag==="SUMMARY";
+ const sp=k===" "||k==="Spacebar",scrollKey=k==="ArrowDown"||k==="ArrowUp"||k==="PageDown"||k==="PageUp"||k==="Home"||k==="End"||sp;
+ if(typing||!scrollKey)return;
+ if(cnState==="travelling"){e.preventDefault();return}
+ if(cnState==="arrived")return;
+ const fwd=k==="ArrowDown"||k==="PageDown"||k==="End"||(sp&&!e.shiftKey);if(!fwd||(sp&&act))return; /* المسافة على زر = تفعيله */
+ const yc=cnCheckY(),y=scrollY,step=k==="ArrowDown"?48:innerHeight*.88;
+ if(k==="End"||y>=yc-1||y+step>=yc){e.preventDefault();if(y<yc-1&&k!=="End")scrollTo({top:yc,behavior:reduced?"instant":"smooth"});else if(y!==yc)cnJump(yc)}};
+function cnListen(on){if(on===cnLis)return;cnLis=on;const m=on?"addEventListener":"removeEventListener";
+ window[m]("wheel",cnWH,{passive:false});window[m]("touchmove",cnTM,{passive:false});window[m]("touchstart",cnTS,{passive:true});window[m]("keydown",cnKD)}
+["wheel","touchstart","keydown","pointerdown"].forEach(t=>addEventListener(t,()=>{cnUser=true},{passive:true,capture:true}));
+function cnGo(){
+ if(cnState==="travelling"||cnState==="arrived"||!cnBar.classList.contains("ready"))return;
+ const yc=cnCheckY(),now=performance.now();if(scrollY!==yc)cnJump(yc);
+ cnHadFocus=document.activeElement===cnBtn;
+ cnState="travelling";cnY0=yc;cnY1=Math.round(lt.getBoundingClientRect().top+scrollY);
+ cnDA=reduced?450:3000;cnDB=reduced?0:1800;cnT0=now;cnJe=cnFl=0;
+ cnRoot.classList.add("cn-fly");gLockUntil=0;clearTimeout(gSafe); /* البوّابات العامة مقفولة طول الرحلة */
+ gOff=hNavUntil=now+cnDA+cnDB+1200;clearTimeout(cnSafe);cnSafe=setTimeout(()=>cnArrive(),cnDA+cnDB+2500); /* شبكة أمان: الوصول مضمون حتى لو الحلقة وقفت */
+ cnLastAct=now;dirty=true}
+function cnJourneyTick(now){ /* بيتنادى من حلقة الصفحة الوحيدة */
+ if(cnState!=="travelling")return;
+ const t=now-cnT0;dirty=true;
+ if(t<cnDA){const j=clamp(t/cnDA);cnJe=E3(j);cnFl=Math.pow(j,1.5);if(Math.abs(scrollY-cnY0)>1)cnJump(cnY0)} /* المرحلة ١: مكانك، الخريطة تعتم والنجوم تتحرّك */
+ else{cnJe=1;cnFl=1;if(cnDB<=0)return cnArrive();
+  const u=clamp((t-cnDA)/cnDB);cnJump(Math.round(cnY0+(cnY1-cnY0)*E3(u)));if(u>=1)cnArrive()}} /* المرحلة ٢: عبور سلس لهيدر الفراغ */
+function cnArrive(silent){
+ if(cnState==="arrived")return;
+ clearTimeout(cnSafe);cnState="arrived";cnJe=cnFl=0;
+ cnRoot.classList.remove("cn-fly");gLockUntil=0;cnListen(false);cnBar.classList.remove("ready");
+ const now=performance.now();gOff=hNavUntil=now+(silent?1500:900);
+ if(!silent){cnJump(Math.round(lt.getBoundingClientRect().top+scrollY));if(cnHadFocus){lt.setAttribute("tabindex","-1");lt.focus({preventScroll:true})}}
+ cnHadFocus=false;dirty=true}
+cnBtn.addEventListener("click",cnGo);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&cnState==="travelling")cnArrive()}); /* Esc: تخطّي الرحلة */
+addEventListener("focusin",e=>{ /* تركيز عنصر بعد الخريطة (Tab/قارئ شاشة) = تنقّل مقصود، مش تمرير */
+ const t=e.target;if(cnState==="arrived"||!t||t.nodeType!==1||cnTrack.contains(t))return;
+ if(cnTrack.compareDocumentPosition(t)&Node.DOCUMENT_POSITION_FOLLOWING)cnArrive(true)});
+cnListen(true);
+addEventListener("scroll",()=>{dirty=true;cnLastAct=performance.now();cnEnforce()},{passive:true});addEventListener("resize",()=>{readHold();readDelay();dirty=true;gateSoon();cnEnforce()});
+addEventListener("load",cnEnforce);
+let lastMove=0,hov=false,sc=1;
+if(!reduced){
+ addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;lastMove=performance.now();px=e.clientX;py=e.clientY;pm=e.pointerType==="mouse";
+  if(pm&&inH&&inL){
+   if(!lite&&lastMove-lastSpawn>55&&PARTS.length<40){lastSpawn=lastMove;PARTS.push({x:px,y:py,vx:(Math.random()-.5)*.03,vy:.02+Math.random()*.03,t:0,life:650,r:1.5+Math.random()*1.5,c:Math.random()<.5?"#D3B58A":"#F4F6F8"})}}},{passive:true});
+ document.documentElement.addEventListener("pointerleave",()=>{pm=false});
+ voidEl.addEventListener("pointerdown",e=>{if(!e.target.closest(".orb"))closeOrbs();if(e.target.closest("a,button"))return;burst(e.clientX,e.clientY,lite?8:14)});
+ H.addEventListener("pointerenter",()=>{hov=true;H.classList.add("hov")});
+ H.addEventListener("pointerleave",()=>{hov=false;H.classList.remove("hov")});
+ H.addEventListener("pointerdown",()=>{hov=true;H.classList.add("hov");setTimeout(()=>{hov=false;H.classList.remove("hov")},900)});
+}
+let sx=innerWidth/2,sy=innerHeight*.4,lastActive=-1,lastPh="",lastF=performance.now(),ipT=0,ipS=0,ipDrawn=-1,pNow=0;
+const damp=(a,b,l,dt)=>a+(b-a)*(1-Math.exp(-l*dt)); /* تنعيم مستقل عن معدل الإطارات */
+let voidOff=false;
+function syncVoid(){const off=!inL||ipS>=.999;if(off!==voidOff){voidOff=off;voidEl.classList.toggle("off",off)}}
+function applyIntro(){
+ const ip=ipS,p=pNow,e=ip*ip*(3-2*ip);inH=ip<.999;skyOn=ip<.92;
+ const vo=1-clamp((ip-.12)/.88);voidEl.style.opacity=(vo*vo*(3-2*vo)).toFixed(3);voidEl.style.visibility=ip>=.999?"hidden":"visible";syncVoid();
+ const ho=(1-clamp(ip/.55)).toFixed(3);heroIn.style.opacity=ho;orbsEl.style.opacity=ho;orbsEl.style.visibility=ip>.6?"hidden":"visible";hint.style.opacity=(1-clamp(ip/.2)).toFixed(3);
+ if(!reduced){
+  heroIn.style.transform=`translate3d(0,${(-ip*7).toFixed(2)}vh,0) scale(${(1+ip*.9).toFixed(3)})`;
+  starsEl.style.transform=`scale(${(1+ip*.35).toFixed(3)})`;orbsEl.style.transform=`scale(${(1+ip*1.4).toFixed(3)})`;
+  const z=ip<1?`scale(${(1+.1*(1-e)).toFixed(4)})`:"";vid.style.transform=z;stillsEl.style.transform=z}
+ env.style.opacity=clamp((ip-.85)/.15).toFixed(3);
+ intro.style.opacity=(clamp((ip-.75)/.25)*(1-clamp(p/.09))).toFixed(3)}
+function frame(){
+ if(!document.hidden){
+  const nowF=performance.now(),dt=Math.min(.05,(nowF-lastF)/1000),yNow=scrollY,dyNow=yNow-hPrevY;lastF=nowF;if(dyNow)hDir=Math.sign(dyNow);hPrevY=yNow;gateTick(nowF);cnJourneyTick(nowF);cnLight(nowF,dt);if(cnJS&&cnInView){const idle=cnRv<.98&&nowF-cnLastAct>6000;if(idle!==cnIdle){cnIdle=idle;cnBar.classList.toggle("idle",idle)}}
+  if(inL){ipS=Math.abs(ipT-ipS)<.0004?ipT:damp(ipS,ipT,11,dt);if(ipS!==ipDrawn){ipDrawn=ipS;applyIntro()}}
+  if(inH&&inL){ if(!reduced){const now=performance.now(),idle=now-lastMove>2500;
+   const tx=idle?Math.sin(now/2600)*.28:mx,ty=idle?Math.cos(now/3200)*.2:my;
+   cx=damp(cx,tx,7,dt);cy=damp(cy,ty,7,dt);sc=damp(sc,hov?1.06:1,9,dt);
+   H.style.transform=`translate3d(${(cx*46).toFixed(1)}px,${(cy*30).toFixed(1)}px,${hov?70:30}px) rotateY(${(cx*26).toFixed(2)}deg) rotateX(${(-cy*18).toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+   H.style.setProperty("--lx",(50+cx*90).toFixed(0)+"%");H.style.setProperty("--ly",(40+cy*90).toFixed(0)+"%");
+   orbEls.forEach(o=>{o.style.transform=`translate3d(${(-cx*o._d*40).toFixed(1)}px,${(-cy*o._d*28).toFixed(1)}px,0)`});
+   const tx2=pm?px:(.5+cx)*innerWidth,ty2=pm?py:(.5+cy)*innerHeight,l2=pm?30:4;
+   sx=damp(sx,tx2,l2,dt);sy=damp(sy,ty2,l2,dt);spotEl.style.transform=`translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0)`;
+   tick++;if(skyOn&&((tick&1)===0||now-lastMove<220))drawSky(now,false); /* تلألؤ النجوم بطيء (٢–٨ث): نص المعدّل يكفي، وبنرجع للمعدّل الكامل وقت حركة الماوس */}}
+  if(inL&&vReady&&vid.duration){ /* تتبّع ناعم: seek واحد في كل مرة، ومن غير تكديس طلبات */
+   const t=vTarget*vid.duration;vCur=damp(vCur,t,13,dt);if(Math.abs(t-vCur)<.02)vCur=t;
+   if(!vid.seeking&&Math.abs(vid.currentTime-vCur)>.03)vid.currentTime=vCur}
+  if(inU&&oReady&&ov.duration){ /* نفس الفكرة: seek واحد في كل مرة، على حدود الإطارات، ويقف تمامًا لما السكرول يقف */
+   const t=oTarget*ov.duration;oCur=damp(oCur,t,12,dt);if(Math.abs(t-oCur)<.02)oCur=t;
+   const ft=Math.min(ov.duration-.05,Math.round(oCur*OFPS)/OFPS);
+   if(!ov.seeking&&Math.abs(ov.currentTime-ft)>.01)ov.currentTime=ft}
+  if(plReady&&pv.duration){ /* فيديو المنصة: نفس الفكرة، seek واحد في كل مرة ويقف تمامًا لما السكرول يقف */
+   const t=plTarget*pv.duration;if(inP){plCur=damp(plCur,t,12,dt);if(Math.abs(t-plCur)<.02)plCur=t}else plCur=t; /* برّه نطاق المشهد (الهدف ثابت ٠ أو ١): من غير تنعيم، فما يفضلش إطار قديم لما ترجع بسرعة */
+   const ft=Math.min(pv.duration-.05,Math.round(plCur*PLFPS)/PLFPS);
+   if(!pv.seeking&&Math.abs(pv.currentTime-ft)>.01)pv.currentTime=ft}
+  if(inHi){ /* رأس التشغيل (hCur) بيلحق هدف السكرول بسرعة محدودة: لو الزائر سحب بعيد/بسرعة الفيديو بيعدّي على كل العصور بالترتيب وبيلحق، مش بيقفز. السكرول نفسه طبيعي ومش متلمس. */
+    const t=fracToT(hTarget);
+    if(!hWas){
+     if(!hEverStarted){hCur=(!HV_ON||gDrag||nowF<hNavUntil)?t:(hDir<0?HSEG[HSEG.length-1].e:0);hEverStarted=true}
+     else if(!HV_ON||gDrag||nowF<hNavUntil)hCur=t;
+     hVel=0;hWas=true;
+    }else if(!HV_ON||gDrag||nowF<hNavUntil){hCur=t;hVel=0} /* تنقّل مقصود أو تقليل الحركة: من غير تأخير */
+    else{const d=t-hCur,dd=Math.max(dt,.001);let w=clamp(d*(1-Math.exp(-12*dd))/dd,-HV_MAX,HV_MAX);const br=Math.sqrt(2*HV_ACC*Math.abs(d));if(Math.abs(w)>br)w=Math.sign(d)*br; /* السرعة الطبيعية بحدّها الأقصى، ومفيش تجاوز للهدف (فرملة) */
+     hVel+=clamp(w-hVel,-HV_ACC*dd,HV_ACC*dd);hVel=clamp(hVel,-HV_MAX,HV_MAX);
+     const limited=hLimit(hCur+hVel*dd);hCur=limited.t;if(limited.blocked)hVel=0;
+     if(!limited.blocked&&Math.abs(t-hCur)<.02&&Math.abs(hVel)<.3){hCur=t;hVel=0}}
+    if(stills){if(hCur!==hDrawn){hDrawn=hCur;setHStills(hCur);applyTl(hCur);tlPaint()}} /* الموبايل/تقليل الحركة: نفس رأس التشغيل للصور الثابتة */
+    else{hSegTick(hCur);if(hReady)applyTl(hCur)}}
+  else{hWas=false;hVel=0}
+  if(dirty){
+   applyZoom();applyHist();applyPlat();applyCine();
+   if(inL){
+    /* مرحلتان على نفس المسار: ip = عبور الفراغ (أول ~1.1 شاشة)، وp = الفيديو نفسه */
+    const sc0=Math.max(0,-lt.getBoundingClientRect().top),D=innerHeight*(HOLD+1.1); /* تثبيت (HOLD) ثم ١٫١ شاشة خروج ثم الفيديو */
+    ipT=clamp((sc0-HOLD*innerHeight)/(1.1*innerHeight));const p=clamp((sc0-D)/(lt.offsetHeight-innerHeight-D-ZW*innerHeight));vTarget=p;pNow=p;ipDrawn=-1;
+    let a=0;ENV.forEach(([,st],i)=>{if(p>=st)a=i});
+    if(a!==lastActive){chips.forEach((c,i)=>c.classList.toggle("on",i===a));lastActive=a}
+    phrases.forEach(el=>el.classList.toggle("on",p>=+el.dataset.a&&p<=+el.dataset.b));
+    if(stills||stage.classList.contains("stl")){const f=p*(simgs.length-1);simgs.forEach((im,i)=>{im.style.opacity=clamp(1-Math.abs(f-i)).toFixed(3)})}}
+   if(inU){const H=innerHeight,total=ut.offsetHeight-H,tail=TAIL*H,base=total-tail;
+    const off=clamp(-ut.getBoundingClientRect().top,0,total),u=(off-tail)/base; /* u=0 لما المحيط يكون ظهر بالكامل */
+    oTarget=clamp((u-.03)/.73);                       /* الفيديو كله بين ٣٪ و٧٦٪ من مساره، وبعدها يثبت على آخر إطار */
+    const x=clamp((u-.86)/.14);oOut.style.opacity=(x*x*(3-2*x)).toFixed(3); /* خروج ناعم إلى لون الفوتر */
+    if(stills||ustage.classList.contains("stl")){const f=oTarget*(osts.length-1);osts.forEach((im,i)=>{im.style.opacity=clamp(1-Math.abs(f-i)).toFixed(3)})}
+    uw.classList.toggle("on",u>.74)}
+   dirty=false}
+ }
+ requestAnimationFrame(frame)}
+const closeOrbs=()=>orbEls.forEach(x=>{x.classList.remove("open");x.setAttribute("aria-expanded","false")});
+orbEls.forEach(o=>{o._d=+o.dataset.d;o.addEventListener("click",()=>{
+ const was=o.classList.contains("open");closeOrbs();
+ if(!was){o.classList.add("open");o.setAttribute("aria-expanded","true");const r=o.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,lite?6:10)}})});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeOrbs();if(e.key==="Home"||e.key==="End")gOff=hNavUntil=performance.now()+2500}); /* Home/End تنقّل مقصود: البوّابات تسيبه */
+const leadEl=$("lead");if(leadEl&&!reduced)leadEl.innerHTML=leadEl.textContent.trim().split(/\s+/).map((w,i)=>`<span class="w" style="--i:${i}">${w}</span>`).join(" ");
+initSky();
+/* دخول الفراغ التلقائي: مرة واحدة لما مرحلة الفراغ تدخل الشاشة (مش عند تحميل الصفحة، ومش مربوط بالسكرول). .go بيفضل فبتفضل العناصر ظاهرة ومفيش إعادة تشغيل */
+voidEl.classList.add("arm");
+const goVoid=()=>voidEl.classList.add("go");
+if(reduced||!("IntersectionObserver" in window))goVoid();
+else{const vio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){goVoid();vio.disconnect()}},{threshold:.3});vio.observe($("lstage"))}
+
+/* ---------- بوّابات المشاهد: بتبطّئ الحركة السريعة جدًا بس ----------
+   مفيش scroll-snap (جرّبته: بيحبس عجلة الماوس عند النقطة ومبيوقفش الـfling) ولا اعتراض لعجلة الماوس أو اللمس.
+   الحلقة الواحدة بتقيس سرعة السكرول: لو حركة سريعة جدًا (فوق GT_V شاشة/ثانية) عدّت على بوّابة = بداية مشهد مهم، بنرجّع الموضع بنعومة
+   عند البوّابة ونجمّد السكرول ~٠٫٦ث عشان زخم العجلة/اللمس يخلص. السكرول العادي/البطيء والأسهم و Home/End وسحب الشريط والروابط الداخلية
+   ما بيتأثروش. بعد إيقافين خلال ٦ ثواني بنسيب الزائر يعدّي (واضح إنه مستعجل). لتعطيلها للمقارنة: أضف ‎?gates=off‎ للرابط. وبتتعطّل مع تقليل الحركة. */
+const GATES_ON=!reduced&&!/[?&]gates=off/.test(location.search);
+const GT_V=2.6,GT_LOCK=600,GT_REARM=.35,GT_MAX=2,GT_WIN=6000;
+let GY=[],GArm=[],gPrevY=scrollY,gPrevT=performance.now(),gOff=0,gLockUntil=0,gLockT0=0,gLastWheel=0,gHist=[],gDrag=false,gTm=0,gSafe=0,gBuf=[];
+function gateBuild(){
+ if(!GATES_ON)return;
+ const VH=innerHeight,Y=scrollY,top=el=>el.getBoundingClientRect().top+Y,g=[];
+ /* نقطة توقف الخريطة خارج البوّابات العامة عمدًا: لها آلة حالات خاصة (cnEnforce) والرحلة بالزر */
+ const l0=top(lt),D=VH*(HOLD+1.1),S=lt.offsetHeight-VH-D-ZW*VH;
+ g.push(l0);[.05,.24,.55,.7,.85,1].forEach(p=>g.push(l0+D+p*S)); /* الفراغ، بداية الرحلة، الجبال، الغابات، الصحراء، الجليد، بداية الغوص */
+ const s0=top(ut),base=ut.offsetHeight-VH-TAIL*VH;[0,.4,.76].forEach(u=>g.push(s0+TAIL*VH+u*base)); /* المحيط: الوصول، المنتصف، النهاية */
+ const h0=top(hs),ht=hs.offsetHeight-VH,A=HA*VH,R=HR*VH,X=HX*VH;g.push(h0+A);
+ ERAS.forEach(e=>g.push(h0+A+R+tToFrac(e.s)*(ht-X-(A+R)))); /* التاريخ: العنوان ثم بدايات العصور الثمانية */
+ g.push(top(pl)+(PL_IN+.04)*VH); /* فيديو المنصة: بداية تقدّم الفيديو */
+ const maxY=document.documentElement.scrollHeight-VH;
+ GY=g.filter(y=>isFinite(y)&&y>20&&y<maxY-20).sort((a,b)=>a-b).filter((y,i,a)=>!i||y-a[i-1]>.25*VH);
+ GArm=GY.map(()=>true)}
+const gateSoon=()=>{clearTimeout(gTm);gTm=setTimeout(gateBuild,180)};
+window.__geoGates=()=>GY.slice(); /* للفحص (QA) فقط */
+function gateTick(now){
+ const y=scrollY,py=gPrevY,dtF=now-gPrevT;gPrevY=y;gPrevT=now;
+ if(!GATES_ON)return;
+ const de=document.documentElement;
+ if(gLockUntil){ /* التجميد: ٠٫٦ث على الأقل، ويمتد (حتى ١٫٤ث) لو زخم الترك باد/العجلة لسه واصل */
+  if(now<gLockUntil||(now-gLastWheel<140&&now-gLockT0<1400))return;
+  gLockUntil=0;gPrevY=scrollY;gBuf.length=0;return}
+ gBuf.push(now,y);while(gBuf.length>4&&now-gBuf[0]>220)gBuf.splice(0,2); /* آخر ~٢٢٠ms من المواضع (وبنحتفظ دايمًا بالإطار السابق حتى لو الإطارات بطيئة) */
+ if(gDrag||now<gOff||y===py||!GY.length)return;
+ const VH=innerHeight,d=y-py;
+ for(let i=0;i<GY.length;i++)if(!GArm[i]&&Math.abs(y-GY[i])>GT_REARM*VH)GArm[i]=true; /* بتتسلّح تاني لما تبعد عنها */
+ /* السرعة على نافذة ~١٥٠ms مش على إطار واحد: ضغطة عجلة واحدة (حتى لو قفزت مرة واحدة) = بطيئة، ودوران سريع متواصل أو فلينج = سريع */
+ let k=0;while(k+2<gBuf.length-2&&now-gBuf[k+2]>=150)k+=2; /* المرجع = أقرب عينة عمرها ≥١٥٠ms (أو الأقدم المتاح)، ومش العينة الحالية أبدًا */
+ const span=gBuf.length>=4?now-gBuf[k]:0,v=span>=70?Math.abs(y-gBuf[k+1])/(span/1000):0;
+ const big=Math.abs(d)>=.3*VH&&dtF<=100; /* قفزة كبيرة في إطار واحد (٣٠٪ من الشاشة+) = حركة سريعة حتى لو قصيرة؛ ضغطة العجلة العادية ~١٢٪ */
+ if(Math.abs(d)>1.8*VH||(v<GT_V*VH&&!big))return; /* قفزة برمجية (مش حركة يد) أو سرعة عادية */
+ let hit=-1; /* ±2px: لو واقفين على البوّابة أصلًا (حتى بفارق كسر بكسل) ما تتحسبش «عدّينا عليها» */
+ if(d>0){for(let i=0;i<GY.length;i++)if(GArm[i]&&GY[i]>py+2&&GY[i]<=y){hit=i;break}}
+ else{for(let i=GY.length-1;i>=0;i--)if(GArm[i]&&GY[i]<py-2&&GY[i]>=y){hit=i;break}}
+ if(hit<0)return;
+ gHist=gHist.filter(t=>now-t<GT_WIN);
+ if(gHist.length>=GT_MAX){gOff=now+2500;gHist=[];return} /* مستعجل بوضوح: عدّي */
+ gHist.push(now);GArm[hit]=false;
+ gLockT0=now;gLockUntil=now+GT_LOCK;clearTimeout(gSafe); /* منع الإدخال مؤقتًا من غير تغيير overflow أو smooth-scroll */
+ cnJump(GY[hit])}
+const gateInputLocked=()=>!!gLockUntil&&(performance.now()<gLockUntil||(performance.now()-gLastWheel<140&&performance.now()-gLockT0<1400));
+addEventListener("wheel",e=>{gLastWheel=performance.now();if(gateInputLocked()&&!gDrag&&e.cancelable)e.preventDefault()},{passive:false});
+addEventListener("touchmove",e=>{if(gateInputLocked()&&!gDrag&&e.cancelable){gLastWheel=performance.now();e.preventDefault()}},{passive:false});
+addEventListener("keydown",e=>{if(!gateInputLocked())return;const k=e.key;if(["ArrowDown","ArrowUp","PageDown","PageUp","Home","End"," ","Spacebar"].includes(k)&&!e.ctrlKey&&!e.metaKey&&!e.altKey)e.preventDefault()},{capture:true});
+addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;gOff=hNavUntil=performance.now()+1200;
+ if(cnState!=="arrived"){const id=decodeURIComponent((a.getAttribute("href")||"").slice(1)),el=id&&document.getElementById(id);if(el&&!cnTrack.contains(el)&&el.getBoundingClientRect().top+scrollY>cnCheckY()+4)cnArrive(true)}},true); /* رابط «تخطَّ المقدمة» = تنقّل مقصود */
+addEventListener("pointerdown",e=>{const w=innerWidth-document.documentElement.clientWidth;if(w>0&&(e.clientX>innerWidth-w||e.clientX<w))gDrag=true},true); /* سحب شريط التمرير = تنقّل مقصود */
+addEventListener("pointerup",()=>{if(gDrag){gDrag=false;gOff=hNavUntil=performance.now()+400}},true);
+addEventListener("load",gateBuild);gateBuild();
+cnEnforce(); /* بعد تعريف كل متغيّرات البوّابات (TDZ) */
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
